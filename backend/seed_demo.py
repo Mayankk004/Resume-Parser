@@ -41,7 +41,14 @@ DEMO_RESUMES = [
         "education": [{"Degree": "B.Tech in Computer Science", "Institution": "IIIT Delhi", "Year": "2023"}],
         "certifications": [{"Name": "AWS Certified Developer - Associate", "Issuer": "Amazon Web Services"}],
         "projects": [
-            {"Name": "Semantic Doc Search", "Description": "RAG retrieval service using pgvector HNSW and FastAPI."}
+            {
+                "Name": "Semantic Doc Search: Hybrid RAG Retrieval Service",
+                "Description": "Built a FastAPI + PostgreSQL pgvector (HNSW cosine index) retrieval engine indexing 50k+ PDF/Markdown chunks with Gemini 768-dim embeddings, Redis query caching, and BM25+vector reciprocal rank fusion, cutting p95 query latency to 48ms with 93% top-5 recall.",
+            },
+            {
+                "Name": "Distributed Task & Webhook Worker",
+                "Description": "Designed an idempotent async job processor using Python, Redis Streams, and Docker Compose with exponential-backoff retries, dead-letter queues, and Prometheus metrics handling 15k+ jobs/hour.",
+            },
         ],
         "gpa": "8.7",
         "model_type": "gemini",
@@ -67,7 +74,14 @@ DEMO_RESUMES = [
         "education": [{"Degree": "B.E. in Information Technology", "Institution": "NIT Surathkal", "Year": "2022"}],
         "certifications": [{"Name": "Meta Front-End Developer", "Issuer": "Coursera"}],
         "projects": [
-            {"Name": "Analytics Workbench", "Description": "Interactive SaaS dashboard in React, TypeScript, and Recharts."}
+            {
+                "Name": "Analytics Workbench: Real-Time SaaS Telemetry Dashboard",
+                "Description": "Built a multi-tenant analytics portal in React, TypeScript, and Recharts with virtualized 100k-row tables, optimistic filter updates, and GraphQL persisted queries, reducing initial bundle size by 42% and achieving 98 Lighthouse Performance.",
+            },
+            {
+                "Name": "Accessible Design System & Component Kit",
+                "Description": "Authored 35+ WCAG AA-compliant UI primitives in React, Tailwind CSS, and Storybook with automated Jest + React Testing Library visual/unit suites adopted across 4 product teams.",
+            },
         ],
         "gpa": "8.9",
         "model_type": "gemini",
@@ -93,7 +107,14 @@ DEMO_RESUMES = [
         "education": [{"Degree": "M.S. in Artificial Intelligence", "Institution": "University of California, San Diego", "Year": "2023"}],
         "certifications": [{"Name": "DeepLearning.AI Generative AI Specialization", "Issuer": "DeepLearning.AI"}],
         "projects": [
-            {"Name": "Clinical QA RAG", "Description": "Dense + sparse hybrid medical document retrieval with PyTorch."}
+            {
+                "Name": "Clinical QA RAG: Hybrid Medical Retrieval & Citation Engine",
+                "Description": "Engineered a domain-tuned RAG pipeline in PyTorch, LangChain, and FastAPI combining dense BGE embeddings with sparse BM25 + cross-encoder reranking across 120k clinical guidelines, achieving 94% citation precision and strict out-of-scope refusal.",
+            },
+            {
+                "Name": "Fine-Tuned Biomedical NER Extractor",
+                "Description": "Trained a LoRA-adapted transformer model via Hugging Face and MLflow on 85k annotated PubMed abstracts, improving entity F1 score by 7.4 points over zero-shot baselines with quantized ONNX inference.",
+            },
         ],
         "gpa": "3.9",
         "model_type": "gemini",
@@ -118,7 +139,14 @@ DEMO_RESUMES = [
         "education": [{"Degree": "MBA in Marketing & Operations", "Institution": "Symbiosis Pune", "Year": "2021"}],
         "certifications": [{"Name": "HubSpot Revenue Operations", "Issuer": "HubSpot Academy"}],
         "projects": [
-            {"Name": "B2B Account Expansion", "Description": "Increased regional logistics wallet share by 28% across key accounts."}
+            {
+                "Name": "B2B Enterprise Account Expansion Playbook",
+                "Description": "Redesigned outbound prospecting and renewal workflows in Salesforce and HubSpot across 60+ regional logistics accounts at DTDC, growing annual recurring wallet share by 28% and cutting onboarding turnaround from 14 days to 5 days.",
+            },
+            {
+                "Name": "CSAT & SLA Escalation Analytics Tracker",
+                "Description": "Built automated Excel/CRM cohort dashboards tracking ticket resolution SLAs and NPS feedback across 3 regional hubs, improving key-account retention to 94%.",
+            },
         ],
         "gpa": "3.7",
         "model_type": "gemini",
@@ -146,7 +174,14 @@ DEMO_RESUMES = [
             {"Name": "AWS Certified Solutions Architect", "Issuer": "AWS"},
         ],
         "projects": [
-            {"Name": "Zero-Downtime Canary Pipeline", "Description": "Automated GitHub Actions + ArgoCD deployment pipeline."}
+            {
+                "Name": "Zero-Downtime Canary Deployment Platform",
+                "Description": "Built a GitOps delivery pipeline with GitHub Actions, ArgoCD, and Kubernetes Rollouts using automated Prometheus error-rate gates and instant rollback, reducing deployment failures by 65% across 25 microservices.",
+            },
+            {
+                "Name": "Multi-Region Terraform Infrastructure Modules",
+                "Description": "Codified VPCs, EKS clusters, IAM least-privilege policies, and Grafana observability stacks across AWS and GCP in reusable Terraform modules, cutting new environment provisioning time from 2 days to 18 minutes.",
+            },
         ],
         "gpa": "3.8",
         "model_type": "gemini",
@@ -171,7 +206,14 @@ DEMO_RESUMES = [
         "education": [{"Degree": "B.Tech in Data Science", "Institution": "IIT Guwahati", "Year": "2022"}],
         "certifications": [{"Name": "Google Professional Data Engineer", "Issuer": "Google Cloud"}],
         "projects": [
-            {"Name": "Lakehouse ETL Framework", "Description": "Orchestrated incremental Snowflake models using Airflow and dbt."}
+            {
+                "Name": "Lakehouse Incremental ETL & CDC Framework",
+                "Description": "Built an end-to-end streaming and batch pipeline using Kafka, Apache Spark, Airflow, and dbt into Snowflake and BigQuery with automated Great Expectations data-quality checks, reducing warehouse compute cost by 34%.",
+            },
+            {
+                "Name": "Real-Time Clickstream Session Aggregator",
+                "Description": "Implemented stateful PySpark Structured Streaming jobs computing 5-minute rolling funnels and anomaly alerts over 40M+ daily events with sub-minute freshness.",
+            },
         ],
         "gpa": "8.6",
         "model_type": "gemini",
@@ -196,7 +238,14 @@ DEMO_RESUMES = [
         "education": [{"Degree": "B.S. in Computer Science", "Institution": "Georgia Tech", "Year": "2023"}],
         "certifications": [{"Name": "PostgreSQL Associate", "Issuer": "EDB"}],
         "projects": [
-            {"Name": "Collaborative Issue Tracker", "Description": "Full-stack TypeScript + FastAPI app with role-based auth."}
+            {
+                "Name": "Collaborative Issue Tracker & Sprint Workspace",
+                "Description": "Developed a full-stack SaaS project tracker using React, TypeScript, FastAPI, and PostgreSQL with RBAC permissions, WebSocket live updates, and full-text search deployed across Vercel and Render.",
+            },
+            {
+                "Name": "Automated Invoice & Webhook Billing Portal",
+                "Description": "Built a Node.js + PostgreSQL billing service with idempotent webhook handling, PDF receipt generation, and role-scoped audit logs serving 1,200+ monthly active workspaces.",
+            },
         ],
         "gpa": "3.85",
         "model_type": "gemini",
