@@ -12,6 +12,7 @@ __pycache__/
 # Local dev databases & temp files
 backend/data/
 backend/uploads/
+backend/eval/.cache/
 *.db
 *.sqlite
 *.sqlite3

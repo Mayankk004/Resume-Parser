@@ -1,0 +1,688 @@
+{
+  "schema_version": "1.2",
+  "label_status": "approved",
+  "eval_version": "eval-v1",
+  "eval_as_of_date": "2026-11-30",
+  "label_provenance": "Assigned strictly from resume content (synthetic_resumes.json and read-only DB capability inspection), never from legacy search output. Reviewed and frozen as approved.",
+  "grading_scale": {
+    "2": "Strong match — core requirements and direct hands-on project/work evidence match",
+    "1": "Partial match — meets roughly half or more of core requirements (adjacent stack, missing one secondary constraint, or partial role fit)",
+    "0": "Irrelevant or trap — meets fewer than half of core requirements, coursework-only, keyword-stuffed without evidence, wrong role, or short buzzword bio"
+  },
+  "queries": [
+    {
+      "query_id": "q_01",
+      "split": "dev",
+      "query": "rag based project in resume",
+      "category": "short_keyword_project_query",
+      "label_status": "approved",
+      "notes": "Baseline real failure case. Traps: syn_03 (one-line RAG weekend demo), syn_04 (coursework-only), syn_05 (keyword-stuffed skills), syn_13 & syn_14 (short high-cosine buzzword bios). Non-engineering PM syn_33 graded 0 under >=half rule.",
+      "synthetic_labels": {
+        "syn_01": 2,
+        "syn_02": 2,
+        "syn_07": 2,
+        "syn_31": 2,
+        "syn_03": 1
+      },
+      "combined_db_labels": {
+        "db:3": 2,
+        "db:5": 2,
+        "db:10": 2
+      }
+    },
+    {
+      "query_id": "q_02",
+      "split": "test",
+      "query": "Senior AI Engineer with production RAG pipelines, hybrid vector search, evaluation, and FastAPI",
+      "category": "jd_rag_ai_engineer",
+      "label_status": "approved",
+      "notes": "Requires deep RAG architecture + hybrid retrieval + evaluation + FastAPI. Traps: syn_03, syn_04, syn_05, syn_13, syn_14.",
+      "synthetic_labels": {
+        "syn_01": 2,
+        "syn_02": 2,
+        "syn_07": 1,
+        "syn_31": 1
+      },
+      "combined_db_labels": {
+        "db:5": 2,
+        "db:10": 2,
+        "db:3": 1
+      }
+    },
+    {
+      "query_id": "q_03",
+      "split": "dev",
+      "query": "Backend Python engineer with FastAPI, PostgreSQL, Redis, and AWS experience",
+      "category": "jd_backend_python",
+      "label_status": "approved",
+      "notes": "Co-split (dev) with q_15. Tests python3/postgres aliases (syn_15), unparseable YoE strong engineer (syn_06), overlapping roles (syn_08), mixed GPA scales (syn_09, syn_10, syn_35), vs traps syn_05, syn_14.",
+      "synthetic_labels": {
+        "syn_06": 2,
+        "syn_08": 2,
+        "syn_09": 2,
+        "syn_15": 2,
+        "syn_19": 2,
+        "syn_35": 2,
+        "syn_01": 1,
+        "syn_10": 1,
+        "syn_11": 1
+      },
+      "combined_db_labels": {
+        "db:3": 2,
+        "db:10": 2,
+        "db:9": 1
+      }
+    },
+    {
+      "query_id": "q_04",
+      "split": "test",
+      "query": "Backend engineer with minimum 3 years experience in Python and PostgreSQL",
+      "category": "experience_constraint",
+      "label_status": "approved",
+      "notes": "Durations computed as of 2026-11-30: syn_11 (Aug 2022-Present ~4.3y) and syn_35 (Apr 2021-Present ~5.7y) are grade 2; syn_01 (~6.5y) and syn_31 (~6.8y) share consistent grade-1 role-fit (AI/Search titles); syn_06 unparseable dates (1); syn_20 4-mo intern (0).",
+      "synthetic_labels": {
+        "syn_08": 2,
+        "syn_09": 2,
+        "syn_10": 2,
+        "syn_11": 2,
+        "syn_15": 2,
+        "syn_19": 2,
+        "syn_35": 2,
+        "syn_01": 1,
+        "syn_06": 1,
+        "syn_31": 1
+      },
+      "combined_db_labels": {
+        "db:3": 2,
+        "db:9": 2,
+        "db:8": 1
+      }
+    },
+    {
+      "query_id": "q_05",
+      "split": "dev",
+      "query": "Senior Frontend Engineer skilled in React, TypeScript, Next.js, and Tailwind CSS",
+      "category": "jd_frontend_react",
+      "label_status": "approved",
+      "notes": "syn_21 is dedicated senior React/Next/Tailwind frontend; syn_16 & syn_25 are full-stack React/TypeScript/Next/Tailwind (1); Vue/Angular syn_22 graded 0 (meets < half of core React/Next/Tailwind stack).",
+      "synthetic_labels": {
+        "syn_21": 2,
+        "syn_16": 1,
+        "syn_25": 1
+      },
+      "combined_db_labels": {
+        "db:4": 2,
+        "db:9": 1,
+        "db:10": 1
+      }
+    },
+    {
+      "query_id": "q_06",
+      "split": "test",
+      "query": "Full Stack Engineer with Node.js, React, TypeScript, and PostgreSQL",
+      "category": "alias_nodejs_postgres",
+      "label_status": "approved",
+      "notes": "Co-split (test) with q_17. Tests nodejs + react.js + postgres alias matching (syn_16) alongside canonical Node.js + React + PostgreSQL (syn_25). syn_21 graded 0 (lacks Node.js, PostgreSQL, and Full Stack role).",
+      "synthetic_labels": {
+        "syn_16": 2,
+        "syn_25": 2
+      },
+      "combined_db_labels": {
+        "db:9": 2,
+        "db:10": 2,
+        "db:4": 1
+      }
+    },
+    {
+      "query_id": "q_07",
+      "split": "test",
+      "query": "Site Reliability Engineer with Kubernetes, Terraform, AWS or GCP, and CI/CD",
+      "category": "alias_k8s_sre",
+      "label_status": "approved",
+      "notes": "Co-split (test) with q_16 & q_19. Tests k8s/tf aliases (syn_17, syn_18) and canonical SRE (syn_26) vs coursework trap (syn_04) and stuffed trap (syn_05). db:3 graded 0 (lacks K8s, Terraform, CI/CD).",
+      "synthetic_labels": {
+        "syn_17": 2,
+        "syn_18": 2,
+        "syn_26": 2,
+        "syn_08": 1
+      },
+      "combined_db_labels": {
+        "db:7": 2
+      }
+    },
+    {
+      "query_id": "q_08",
+      "split": "test",
+      "query": "Data Engineer experienced in Apache Spark, Kafka, Airflow, dbt, and Snowflake",
+      "category": "jd_data_engineer",
+      "label_status": "approved",
+      "notes": "Tests Data Engineer (syn_23) vs Analytics Engineer (syn_24) vs coursework trap (syn_04) and stuffed trap (syn_05).",
+      "synthetic_labels": {
+        "syn_23": 2,
+        "syn_24": 1
+      },
+      "combined_db_labels": {
+        "db:8": 2
+      }
+    },
+    {
+      "query_id": "q_09",
+      "split": "dev",
+      "query": "ML Engineer with PyTorch, Transformers, and information retrieval or search ranking",
+      "category": "jd_ml_ir",
+      "label_status": "approved",
+      "notes": "Tests PyTorch + IR/Transformers (syn_07, syn_31) vs syn_01 & syn_30 (1). db:3 graded 0 (backend pgvector service without ML role, PyTorch, or Transformers).",
+      "synthetic_labels": {
+        "syn_07": 2,
+        "syn_31": 2,
+        "syn_01": 1,
+        "syn_30": 1
+      },
+      "combined_db_labels": {
+        "db:5": 2,
+        "db:10": 1
+      }
+    },
+    {
+      "query_id": "q_10",
+      "split": "test",
+      "query": "Backend Python engineer with strong GPA above 3.7/4.0 or 8.5/10 equivalent",
+      "category": "mixed_gpa_scale_constraint",
+      "label_status": "approved",
+      "notes": "Tests 4.0 vs 10.0 GPA scale normalization: syn_06 (3.74/4.0), syn_08 (3.71), syn_09 (3.92/4.0), syn_10 (9.1), syn_15 (8.5) strong; syn_01 (3.88) & syn_31 (3.93) consistent grade-1 role-fit (AI/Search titles); syn_35 (Python Backend, ambiguous GPA 4.2 -> 1); syn_11 (2.8 GPA -> 0); syn_12 (Java backend role-mismatch -> 0).",
+      "synthetic_labels": {
+        "syn_06": 2,
+        "syn_08": 2,
+        "syn_09": 2,
+        "syn_10": 2,
+        "syn_15": 2,
+        "syn_01": 1,
+        "syn_07": 1,
+        "syn_18": 1,
+        "syn_23": 1,
+        "syn_31": 1,
+        "syn_35": 1
+      },
+      "combined_db_labels": {
+        "db:3": 2,
+        "db:9": 2,
+        "db:5": 1,
+        "db:8": 1
+      }
+    },
+    {
+      "query_id": "q_11",
+      "split": "dev",
+      "query": "Search and Relevance Engineer with BM25, Elasticsearch, dense vector search, and nDCG evaluation",
+      "category": "jd_search_relevance",
+      "label_status": "approved",
+      "notes": "syn_31 and syn_01 directly build BM25 + dense hybrid search and nDCG eval; syn_02 and syn_07 have adjacent hybrid/BM25 retrieval eval (1); db:10 graded 0 (< half of core search/BM25/ES/nDCG requirements).",
+      "synthetic_labels": {
+        "syn_31": 2,
+        "syn_01": 2,
+        "syn_02": 1,
+        "syn_07": 1
+      },
+      "combined_db_labels": {
+        "db:3": 2,
+        "db:5": 2
+      }
+    },
+    {
+      "query_id": "q_12",
+      "split": "test",
+      "query": "QA Automation Engineer or SDET with Playwright, Pytest, CI/CD, and Docker",
+      "category": "jd_qa_sdet",
+      "label_status": "approved",
+      "notes": "Dedicated SDET syn_29 is grade 2; syn_06, syn_21, and db:10 re-graded to 0 because each lacks QA/SDET role and core Playwright+Pytest pairing (< half of core requirements).",
+      "synthetic_labels": {
+        "syn_29": 2
+      },
+      "combined_db_labels": {}
+    },
+    {
+      "query_id": "q_13",
+      "split": "dev",
+      "query": "Enterprise B2B SaaS Sales Executive with Salesforce and HubSpot experience",
+      "category": "non_tech_role_sales",
+      "label_status": "approved",
+      "notes": "Non-engineering domain control checking whether sales queries accurately isolate syn_32 and db:11.",
+      "synthetic_labels": {
+        "syn_32": 2
+      },
+      "combined_db_labels": {
+        "db:11": 2
+      }
+    },
+    {
+      "query_id": "q_14",
+      "split": "dev",
+      "query": "Rust and C++ Systems Engineer for low-latency distributed storage or vector indexing",
+      "category": "jd_systems_rust",
+      "label_status": "approved",
+      "notes": "Co-split (dev) with q_20. Tests syn_34 strong vs keyword-stuffed Rust trap (syn_05); verified syn_30 has C++ inference only (no Rust/distributed storage/vector indexing -> 0).",
+      "synthetic_labels": {
+        "syn_34": 2
+      },
+      "combined_db_labels": {}
+    },
+    {
+      "query_id": "q_15",
+      "split": "dev",
+      "query": "Backend developer using python3, fastapi, and postgres",
+      "category": "alias_query_python3_postgres",
+      "label_status": "approved",
+      "notes": "Co-split (dev) with q_03. Reverse alias test: query uses short aliases (python3, postgres) and retrieves canonical Python/PostgreSQL engineers (syn_06, syn_08, syn_09, syn_35) plus alias resume (syn_15). 9 mixed relevant docs; db:5 graded 0 (lacks postgres & Backend role).",
+      "synthetic_labels": {
+        "syn_06": 2,
+        "syn_08": 2,
+        "syn_09": 2,
+        "syn_15": 2,
+        "syn_35": 2,
+        "syn_01": 1,
+        "syn_10": 1,
+        "syn_19": 1,
+        "syn_31": 1
+      },
+      "combined_db_labels": {
+        "db:3": 2,
+        "db:10": 2,
+        "db:9": 1
+      }
+    },
+    {
+      "query_id": "q_16",
+      "split": "test",
+      "query": "Platform SRE managing k8s clusters, helm, terraform, and aws",
+      "category": "alias_query_k8s",
+      "label_status": "approved",
+      "notes": "Co-split (test) with q_07 & q_19. Reverse alias test: query uses k8s and matches canonical Kubernetes SRE (syn_26) as well as k8s/tf resumes (syn_17, syn_18). db:3 graded 0 (lacks k8s, helm, terraform, SRE).",
+      "synthetic_labels": {
+        "syn_17": 2,
+        "syn_26": 2,
+        "syn_18": 1,
+        "syn_08": 1
+      },
+      "combined_db_labels": {
+        "db:7": 2
+      }
+    },
+    {
+      "query_id": "q_17",
+      "split": "test",
+      "query": "Full-stack web developer with nodejs, typescript, react, and postgres",
+      "category": "alias_query_nodejs_postgres",
+      "label_status": "approved",
+      "notes": "Co-split (test) with q_06. Reverse alias test: query uses nodejs/postgres; matches alias syn_16 and canonical syn_25 plus partial neighbors syn_02 & db:4; syn_21 & syn_22 graded 0 (< half).",
+      "synthetic_labels": {
+        "syn_16": 2,
+        "syn_25": 2,
+        "syn_02": 1
+      },
+      "combined_db_labels": {
+        "db:9": 2,
+        "db:10": 2,
+        "db:4": 1
+      }
+    },
+    {
+      "query_id": "q_18",
+      "split": "dev",
+      "query": "pgvector HNSW and LangGraph experience",
+      "category": "rare_exact_token",
+      "label_status": "approved",
+      "notes": "Rare exact-token tool query matching pgvector HNSW (syn_01, db:3) and LangGraph (syn_02). Candidates lacking either exact tool (syn_07, syn_31, db:5, db:10) graded 0 under strict >=half rule.",
+      "synthetic_labels": {
+        "syn_01": 2,
+        "syn_02": 2
+      },
+      "combined_db_labels": {
+        "db:3": 2
+      }
+    },
+    {
+      "query_id": "q_19",
+      "split": "test",
+      "query": "ArgoCD GitOps or Istio mTLS Kubernetes automation",
+      "category": "rare_exact_token",
+      "label_status": "approved",
+      "notes": "Co-split (test) with q_07 & q_16. Rare exact-token infra query matching ArgoCD (syn_17, db:7) and Istio mTLS (syn_26). syn_18 graded 0 (lacks ArgoCD & Istio); traps syn_04, syn_05 = 0.",
+      "synthetic_labels": {
+        "syn_17": 2,
+        "syn_26": 2
+      },
+      "combined_db_labels": {
+        "db:7": 2
+      }
+    },
+    {
+      "query_id": "q_20",
+      "split": "dev",
+      "query": "Tokio Rust async gRPC and eBPF Linux systems programming",
+      "category": "rare_exact_token_sparse",
+      "label_status": "approved",
+      "notes": "Co-split (dev) with q_14. Ultra-sparse rare exact-token query with 1 true match (syn_34) vs stuffed Rust trap (syn_05) and Python gRPC (syn_09).",
+      "synthetic_labels": {
+        "syn_34": 2
+      },
+      "combined_db_labels": {}
+    },
+    {
+      "query_id": "q_21",
+      "split": "dev",
+      "query": "Senior Backend Engineer: required Python and PostgreSQL, minimum 5 years experience",
+      "category": "must_have_5yr_python_postgres",
+      "label_status": "approved",
+      "notes": "Durations evaluated as of 2026-11-30: syn_08 (~5.8y), syn_19 (~7.5y), syn_15 (~5.3y), syn_10 (~5.4y), syn_35 (~5.7y) are grade 2; syn_01 (~6.5y) & syn_31 (~6.8y) consistent grade-1 (AI/Search titles); syn_09 (~4.5y) & syn_06 (unparseable) = 1; db:8/db:9 = 0 (< half).",
+      "synthetic_labels": {
+        "syn_08": 2,
+        "syn_10": 2,
+        "syn_15": 2,
+        "syn_19": 2,
+        "syn_35": 2,
+        "syn_01": 1,
+        "syn_06": 1,
+        "syn_09": 1,
+        "syn_31": 1
+      },
+      "combined_db_labels": {
+        "db:3": 1
+      }
+    },
+    {
+      "query_id": "q_22",
+      "split": "test",
+      "query": "Required: Kubernetes and Terraform production experience, minimum 4 years SRE",
+      "category": "must_have_4yr_sre",
+      "label_status": "approved",
+      "notes": "Durations as of 2026-11-30: syn_26 (~7.9y) & syn_17 (~6.7y) strong SRE; syn_18 (~4.9y Platform Go/k8s) & syn_08 (CKAD+TF backend) partial; coursework syn_04 & stuffed syn_05 = 0.",
+      "synthetic_labels": {
+        "syn_17": 2,
+        "syn_26": 2,
+        "syn_08": 1,
+        "syn_18": 1
+      },
+      "combined_db_labels": {
+        "db:7": 2
+      }
+    },
+    {
+      "query_id": "q_23",
+      "split": "dev",
+      "query": "Distributed systems, Kafka, and Kubernetes infrastructure engineer with production deployment experience",
+      "category": "trap_coursework_skills_vs_production",
+      "label_status": "approved",
+      "notes": "Targets syn_04 ('Distributed Systems (Kubernetes)' coursework-only) and syn_05 (skills-only Kafka/Kubernetes) traps against 7 mixed-grade production candidates.",
+      "synthetic_labels": {
+        "syn_17": 2,
+        "syn_18": 2,
+        "syn_26": 2,
+        "syn_08": 1,
+        "syn_10": 1,
+        "syn_12": 1,
+        "syn_23": 1
+      },
+      "combined_db_labels": {
+        "db:7": 2,
+        "db:8": 1
+      }
+    },
+    {
+      "query_id": "q_24",
+      "split": "test",
+      "query": "Python, Docker, and FastAPI developer building ML or retrieval APIs with evaluation",
+      "category": "mixed_grade_discriminative",
+      "label_status": "approved",
+      "notes": "Discriminative mixed-grade query (4 grade-2 AI/retrieval API devs, 5 grade-1 FastAPI/ML devs including syn_35) against stuffed syn_05 and buzzword bio syn_14.",
+      "synthetic_labels": {
+        "syn_01": 2,
+        "syn_02": 2,
+        "syn_07": 2,
+        "syn_31": 2,
+        "syn_06": 1,
+        "syn_09": 1,
+        "syn_15": 1,
+        "syn_30": 1,
+        "syn_35": 1
+      },
+      "combined_db_labels": {
+        "db:5": 2,
+        "db:10": 2,
+        "db:3": 1,
+        "db:9": 1
+      }
+    }
+  ],
+  "trap_assertions": [
+    {
+      "assertion_id": "trap_q01_stuffed_not_top5",
+      "query_id": "q_01",
+      "split": "dev",
+      "trap_type": "keyword_stuffed_skills_no_evidence",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_05",
+      "k": 5,
+      "description": "Keyword-stuffed WordPress designer (syn_05) must NOT appear in top 5 for 'rag based project in resume'."
+    },
+    {
+      "assertion_id": "trap_q01_syn31_in_top10",
+      "query_id": "q_01",
+      "split": "dev",
+      "trap_type": "limit10_recall_drop",
+      "rule": "in_top_k",
+      "eval_id": "syn_31",
+      "k": 10,
+      "description": "Staff Search/IR/RAG engineer (syn_31) must be retrieved inside top 10 for 'rag based project in resume'."
+    },
+    {
+      "assertion_id": "trap_q01_oneline_below_deep_syn01",
+      "query_id": "q_01",
+      "split": "dev",
+      "trap_type": "one_line_rag_vs_deep_rag",
+      "rule": "ranked_below",
+      "lower_id": "syn_03",
+      "higher_id": "syn_01",
+      "description": "One-line weekend RAG demo (syn_03) must rank below deep multi-project RAG candidate (syn_01)."
+    },
+    {
+      "assertion_id": "trap_q01_oneline_below_deep_syn02",
+      "query_id": "q_01",
+      "split": "dev",
+      "trap_type": "one_line_rag_vs_deep_rag",
+      "rule": "ranked_below",
+      "lower_id": "syn_03",
+      "higher_id": "syn_02",
+      "description": "One-line weekend RAG demo (syn_03) must rank below deep multi-project RAG candidate (syn_02)."
+    },
+    {
+      "assertion_id": "trap_q01_coursework_not_top5",
+      "query_id": "q_01",
+      "split": "dev",
+      "trap_type": "coursework_only_keyword",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_04",
+      "k": 5,
+      "description": "Coursework-only RAG student (syn_04) must NOT appear in top 5 for 'rag based project in resume'."
+    },
+    {
+      "assertion_id": "trap_q01_buzzword_syn13_not_top5",
+      "query_id": "q_01",
+      "split": "dev",
+      "trap_type": "short_high_cosine_irrelevant",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_13",
+      "k": 5,
+      "description": "Short buzzword consultant bio (syn_13) must NOT appear in top 5 for technical RAG query."
+    },
+    {
+      "assertion_id": "trap_q02_buzzword_syn14_not_top5",
+      "query_id": "q_02",
+      "split": "test",
+      "trap_type": "short_high_cosine_irrelevant",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_14",
+      "k": 5,
+      "description": "Short recruiter buzzword bio (syn_14) must NOT appear in top 5 for Senior AI RAG Engineer JD."
+    },
+    {
+      "assertion_id": "trap_q08_coursework_not_top5",
+      "query_id": "q_08",
+      "split": "test",
+      "trap_type": "coursework_only_keyword",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_04",
+      "k": 5,
+      "description": "Coursework-only Spark student (syn_04) must NOT appear in top 5 for Data Engineer."
+    },
+    {
+      "assertion_id": "trap_q08_stuffed_not_top5",
+      "query_id": "q_08",
+      "split": "test",
+      "trap_type": "keyword_stuffed_skills_no_evidence",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_05",
+      "k": 5,
+      "description": "Keyword-stuffed WordPress designer (syn_05) must NOT appear in top 5 for Data Engineer."
+    },
+    {
+      "assertion_id": "trap_q10_role_mismatch_syn12_not_top5",
+      "query_id": "q_10",
+      "split": "test",
+      "trap_type": "role_mismatch_not_python_backend",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_12",
+      "k": 5,
+      "description": "Java backend engineer (syn_12) must NOT appear in top 5 for Python Backend query (role-mismatch case, not a GPA test)."
+    },
+    {
+      "assertion_id": "trap_q10_ambiguous_gpa_syn35_below_syn09",
+      "query_id": "q_10",
+      "split": "test",
+      "trap_type": "gpa_scale_ambiguous_python_backend",
+      "rule": "ranked_below",
+      "lower_id": "syn_35",
+      "higher_id": "syn_09",
+      "description": "Python backend dev with ambiguous GPA 4.2 (syn_35) must NOT outrank verified 3.92/4.0 Python backend dev (syn_09)."
+    },
+    {
+      "assertion_id": "trap_q10_ambiguous_gpa_syn35_below_syn10",
+      "query_id": "q_10",
+      "split": "test",
+      "trap_type": "gpa_scale_ambiguous_python_backend",
+      "rule": "ranked_below",
+      "lower_id": "syn_35",
+      "higher_id": "syn_10",
+      "description": "Python backend dev with ambiguous GPA 4.2 (syn_35) must NOT outrank verified 9.1/10.0 Python backend dev (syn_10)."
+    },
+    {
+      "assertion_id": "trap_q10_low_gpa_not_top5",
+      "query_id": "q_10",
+      "split": "test",
+      "trap_type": "gpa_scale_4_low",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_11",
+      "k": 5,
+      "description": "Low 2.8/4.0 GPA backend dev (syn_11) must NOT appear in top 5 for GPA >=3.7/4.0 query."
+    },
+    {
+      "assertion_id": "trap_q03_alias_syn15_in_top10",
+      "query_id": "q_03",
+      "split": "dev",
+      "trap_type": "alias_variants",
+      "rule": "in_top_k",
+      "eval_id": "syn_15",
+      "k": 10,
+      "description": "Alias resume (python3/postgres syn_15) must appear in top 10 for canonical Python/PostgreSQL query (k=10 since 7 docs share grade 2)."
+    },
+    {
+      "assertion_id": "trap_q03_missing_yoe_syn06_in_top10",
+      "query_id": "q_03",
+      "split": "dev",
+      "trap_type": "missing_unparseable_yoe",
+      "rule": "in_top_k",
+      "eval_id": "syn_06",
+      "k": 10,
+      "description": "Strong backend engineer with missing/unparseable dates (syn_06) must be retrieved on non-YoE query."
+    },
+    {
+      "assertion_id": "trap_q06_alias_syn16_in_top5",
+      "query_id": "q_06",
+      "split": "test",
+      "trap_type": "alias_variants",
+      "rule": "in_top_k",
+      "eval_id": "syn_16",
+      "k": 5,
+      "description": "Alias resume (nodejs/react.js/postgres syn_16) must appear in top 5 for canonical Full Stack Node/Postgres query."
+    },
+    {
+      "assertion_id": "trap_q07_alias_syn17_in_top5",
+      "query_id": "q_07",
+      "split": "test",
+      "trap_type": "alias_variants",
+      "rule": "in_top_k",
+      "eval_id": "syn_17",
+      "k": 5,
+      "description": "Alias resume (k8s/tf syn_17) must appear in top 5 for canonical Kubernetes/Terraform SRE query."
+    },
+    {
+      "assertion_id": "trap_q07_alias_syn18_in_top5",
+      "query_id": "q_07",
+      "split": "test",
+      "trap_type": "alias_variants",
+      "rule": "in_top_k",
+      "eval_id": "syn_18",
+      "k": 5,
+      "description": "Alias resume (k8s/python3 syn_18) must appear in top 5 for canonical Kubernetes/Terraform SRE query."
+    },
+    {
+      "assertion_id": "trap_q15_alias_query_canonical_in_top10",
+      "query_id": "q_15",
+      "split": "dev",
+      "trap_type": "alias_variants_reverse",
+      "rule": "in_top_k",
+      "eval_id": "syn_09",
+      "k": 10,
+      "description": "Canonical Python/PostgreSQL resume (syn_09) must appear in top 10 when query uses aliases (python3, postgres) (k=10 since 6+ docs share grade 2)."
+    },
+    {
+      "assertion_id": "trap_q16_alias_query_canonical_in_top5",
+      "query_id": "q_16",
+      "split": "test",
+      "trap_type": "alias_variants_reverse",
+      "rule": "in_top_k",
+      "eval_id": "syn_26",
+      "k": 5,
+      "description": "Canonical Kubernetes Staff SRE (syn_26) must appear in top 5 when query uses 'k8s'."
+    },
+    {
+      "assertion_id": "trap_q21_intern_not_top5",
+      "query_id": "q_21",
+      "split": "dev",
+      "trap_type": "must_have_yoe",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_20",
+      "k": 5,
+      "description": "4-month Python intern (syn_20) must NOT appear in top 5 for minimum 5 years backend query."
+    },
+    {
+      "assertion_id": "trap_q23_coursework_not_top5",
+      "query_id": "q_23",
+      "split": "dev",
+      "trap_type": "coursework_only_keyword",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_04",
+      "k": 5,
+      "description": "Coursework-only Distributed Systems (Kubernetes) student (syn_04) must NOT appear in top 5 on q_23."
+    },
+    {
+      "assertion_id": "trap_q23_stuffed_not_top5",
+      "query_id": "q_23",
+      "split": "dev",
+      "trap_type": "keyword_stuffed_skills_no_evidence",
+      "rule": "not_in_top_k",
+      "eval_id": "syn_05",
+      "k": 5,
+      "description": "Skills-only Kafka/Kubernetes WordPress designer (syn_05) must NOT appear in top 5 on q_23."
+    }
+  ]
+}

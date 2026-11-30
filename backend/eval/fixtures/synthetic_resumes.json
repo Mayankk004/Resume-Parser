@@ -1,0 +1,1195 @@
+[
+  {
+    "fixture_id": "syn_01",
+    "trap_tags": ["deep_multi_project_rag"],
+    "name": "Nadia Vance",
+    "email": "nadia.vance@synthetic.example.com",
+    "phone_number": "+1-555-0101",
+    "gpa": "3.88",
+    "skills": {
+      "AI & Retrieval": ["RAG", "LangChain", "LlamaIndex", "Hybrid Search", "Cross-Encoder Reranking", "Qdrant", "pgvector", "OpenAI Embeddings"],
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "Pytest"]
+    },
+    "work_experience": [
+      {
+        "company": "Veritas Legal AI",
+        "position": "Senior AI Engineer",
+        "duration": "Jan 2023 - Present",
+        "description": "Architected multi-tenant RAG pipelines over 4M legal contracts with semantic chunking, BM25 + dense vector RRF fusion, Cohere reranking, and strict inline citation grounding; reduced hallucination rate by 64% across 200-query eval benchmarks."
+      },
+      {
+        "company": "Northstar Analytics",
+        "position": "Machine Learning Engineer",
+        "duration": "Jun 2020 - Dec 2022",
+        "description": "Built FastAPI NLP inference services, automated offline RAGAS evaluation harnesses, and fine-tuned domain embedding models for financial filing search."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.S. in Computer Science",
+        "institution": "State Tech University",
+        "year": "2020"
+      }
+    ],
+    "certifications": ["AWS Certified Machine Learning - Specialty"],
+    "projects": [
+      {
+        "name": "ContractIQ Production RAG Platform",
+        "description": "End-to-end hybrid RAG platform combining pgvector HNSW embeddings, sparse BM25 inverted index, parent-child document chunking, and cross-encoder reranking with 98% citation faithfulness across 50k PDFs."
+      },
+      {
+        "name": "EvalBench Automated RAG Harness",
+        "description": "Built continuous evaluation framework computing nDCG@10, context recall, and LLM-as-judge groundedness across 8 chunking strategies and 3 embedding models."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_02",
+    "trap_tags": ["deep_multi_project_rag"],
+    "name": "Tariq Haddad",
+    "email": "tariq.haddad@synthetic.example.com",
+    "phone_number": "+1-555-0102",
+    "gpa": "3.82",
+    "skills": {
+      "AI & Search": ["RAG", "LangGraph", "Vector Databases", "ChromaDB", "pgvector", "FastAPI", "Python", "Evaluation"],
+      "Infrastructure": ["Docker", "PostgreSQL", "Next.js", "TypeScript"]
+    },
+    "work_experience": [
+      {
+        "company": "MedScribe Health",
+        "position": "LLM Application Engineer",
+        "duration": "Mar 2022 - Present",
+        "description": "Engineered clinical retrieval-augmented generation workflows with metadata filtering, query rewriting, and FastAPI streaming endpoints serving 12k daily clinician queries."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Engineering",
+        "institution": "Midwest Polytechnic Institute",
+        "year": "2021"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "PolicyVault Citations RAG",
+        "description": "Production FastAPI + pgvector RAG system indexing SOC2 policies with section-aware markdown splitting, hybrid lexical-semantic retrieval, and explicit refusal handling."
+      },
+      {
+        "name": "Agentic Support Triage RAG",
+        "description": "Multi-step LangGraph RAG assistant routing tickets between structured SQL lookup and semantic runbook chunks with telemetry tracing."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_03",
+    "trap_tags": ["one_line_rag_mention"],
+    "name": "Caleb Morrison",
+    "email": "caleb.morrison@synthetic.example.com",
+    "phone_number": "+1-555-0103",
+    "gpa": "3.65",
+    "skills": {
+      "Mobile": ["Swift", "SwiftUI", "UIKit", "Combine", "CoreData", "Xcode", "TestFlight"],
+      "Tools": ["Git", "REST APIs", "Firebase", "RAG"]
+    },
+    "work_experience": [
+      {
+        "company": "PocketTrail Labs",
+        "position": "iOS Software Engineer",
+        "duration": "Jul 2021 - Present",
+        "description": "Built offline-first trail navigation features in SwiftUI, CoreLocation GPS tracking, and MapKit vector overlays for 300k active iOS users."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Software Engineering",
+        "institution": "Pacific Coast College",
+        "year": "2021"
+      }
+    ],
+    "certifications": ["Apple App Store Accessibility Workshop"],
+    "projects": [
+      {
+        "name": "TrailMate iOS App",
+        "description": "Native SwiftUI fitness tracker with HealthKit integration and CoreData sync."
+      },
+      {
+        "name": "Weekend Notes Helper",
+        "description": "Built a quick weekend demo calling a hosted RAG API endpoint."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_04",
+    "trap_tags": ["coursework_only_keyword"],
+    "name": "Hana Takahashi",
+    "email": "hana.takahashi@synthetic.example.com",
+    "phone_number": "+1-555-0104",
+    "gpa": "3.79",
+    "skills": {
+      "Languages": ["Java", "C", "SQL", "HTML", "CSS"],
+      "Relevant Coursework": ["Information Retrieval (RAG)", "Distributed Systems (Kubernetes)", "Apache Spark & Big Data", "Machine Learning"]
+    },
+    "work_experience": [
+      {
+        "company": "Campus IT Helpdesk",
+        "position": "Student Systems Assistant",
+        "duration": "Sep 2023 - May 2024",
+        "description": "Imaged Windows/macOS lab workstations, reset student directory passwords, and documented printer maintenance workflows."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science (Coursework: RAG, Kubernetes, Spark, Distributed Databases)",
+        "institution": "Northern Valley University",
+        "year": "2024"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "Library Book Checkout CLI",
+        "description": "Menu-driven Java console application backed by a local SQLite table for tracking student book loans."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_05",
+    "trap_tags": ["keyword_stuffed_skills_no_evidence"],
+    "name": "Derek Okafor",
+    "email": "derek.okafor@synthetic.example.com",
+    "phone_number": "+1-555-0105",
+    "gpa": "3.2",
+    "skills": {
+      "Buzzwords": ["RAG", "LangChain", "PyTorch", "Kubernetes", "Terraform", "Apache Spark", "Kafka", "FastAPI", "PostgreSQL", "Go", "Rust", "Next.js", "GraphQL", "Docker"],
+      "CMS & Design": ["WordPress", "Elementor", "Wix", "Shopify", "CSS"]
+    },
+    "work_experience": [
+      {
+        "company": "BrightPage Marketing Studio",
+        "position": "Web Designer",
+        "duration": "Feb 2022 - Present",
+        "description": "Customized WordPress and Shopify templates for local retail clients, updated banner graphics, and configured contact forms."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.A. in Digital Media",
+        "institution": "Metro Arts College",
+        "year": "2021"
+      }
+    ],
+    "certifications": ["HubSpot Content Marketing"],
+    "projects": [
+      {
+        "name": "Bakery Storefront Redesign",
+        "description": "Built promotional landing pages using Wix and Shopify Liquid themes with custom CSS."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_06",
+    "trap_tags": ["missing_unparseable_yoe"],
+    "name": "Gavin Kowalski",
+    "email": "gavin.kowalski@synthetic.example.com",
+    "phone_number": "+1-555-0106",
+    "gpa": "3.74",
+    "skills": {
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Redis", "Docker", "AWS"],
+      "Testing": ["Pytest", "Alembic"]
+    },
+    "work_experience": [
+      {
+        "company": "LedgerStream Systems",
+        "position": "Backend Software Engineer",
+        "duration": "Current",
+        "description": "Designed idempotent payment webhook ingestion APIs in FastAPI and PostgreSQL, optimized composite indexes cutting p99 latency from 420ms to 38ms, and containerized workers on AWS ECS."
+      },
+      {
+        "company": "FleetRoute Logistics",
+        "position": "Software Developer",
+        "duration": "Several years",
+        "description": "Built asynchronous dispatch microservices in Python, Celery, Redis, and PostgreSQL handling 180k daily GPS events."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Great Lakes University",
+        "year": "N/A"
+      }
+    ],
+    "certifications": ["AWS Certified Developer - Associate"],
+    "projects": [
+      {
+        "name": "Async Webhook Relay",
+        "description": "High-throughput FastAPI + PostgreSQL LISTEN/NOTIFY event dispatcher with exponential backoff retries."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_07",
+    "trap_tags": ["missing_unparseable_yoe"],
+    "name": "Meera Subramanian",
+    "email": "meera.subramanian@synthetic.example.com",
+    "phone_number": "+1-555-0107",
+    "gpa": "8.8 / 10.0",
+    "skills": {
+      "ML & NLP": ["PyTorch", "Transformers", "RAG", "Faiss", "Scikit-learn", "Python", "FastAPI"],
+      "Data": ["PostgreSQL", "Pandas", "Docker"]
+    },
+    "work_experience": [
+      {
+        "company": "Lexicon Research Lab",
+        "position": "NLP Engineer",
+        "duration": "",
+        "description": "Trained bi-encoder retrieval models in PyTorch and deployed hybrid RAG question answering endpoints with FastAPI and Faiss."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.Tech in Data Science",
+        "institution": "Deccan Institute of Technology",
+        "year": "Unknown"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "Multi-Hop Scientific QA",
+        "description": "Dense + BM25 retrieval pipeline with PyTorch reranker achieving 0.84 MRR on PubMed subsets."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_08",
+    "trap_tags": ["overlapping_roles_yoe"],
+    "name": "Mateo Villalobos",
+    "email": "mateo.villalobos@synthetic.example.com",
+    "phone_number": "+1-555-0108",
+    "gpa": "3.71",
+    "skills": {
+      "Backend": ["Python", "Django", "FastAPI", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
+      "Cloud": ["AWS", "Terraform", "GitHub Actions"]
+    },
+    "work_experience": [
+      {
+        "company": "PulseGrid Cloud",
+        "position": "Senior Backend Engineer",
+        "duration": "Jan 2021 - Present",
+        "description": "Led core billing and metering APIs in Python/FastAPI and PostgreSQL serving 40M monthly API requests with zero-downtime schema migrations."
+      },
+      {
+        "company": "Independent Consulting",
+        "position": "Backend Architect (Part-time)",
+        "duration": "Jun 2021 - Jun 2024",
+        "description": "Advised seed-stage startups on PostgreSQL performance tuning, Redis rate limiting, and Docker CI/CD pipelines."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Southwest State University",
+        "year": "2019"
+      }
+    ],
+    "certifications": ["CKAD: Certified Kubernetes Application Developer"],
+    "projects": [
+      {
+        "name": "PgGuard Migration Linter",
+        "description": "CLI tool detecting lock-heavy Postgres DDL statements in CI pull requests."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_09",
+    "trap_tags": ["gpa_scale_4_high"],
+    "name": "Claire Pemberton",
+    "email": "claire.pemberton@synthetic.example.com",
+    "phone_number": "+1-555-0109",
+    "gpa": "3.92/4.0",
+    "skills": {
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "AWS"],
+      "Architecture": ["Microservices", "gRPC", "Pytest"]
+    },
+    "work_experience": [
+      {
+        "company": "Cobalt FinTech",
+        "position": "Backend Engineer",
+        "duration": "Jun 2022 - Present",
+        "description": "Built multi-currency ledger services using Python, FastAPI, PostgreSQL, and Redis distributed locks with 99.99% SLA."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.S. in Computer Science",
+        "institution": "Eastern Seaboard University",
+        "year": "2022"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "Distributed Rate Limiter",
+        "description": "Sliding-window Redis + Lua rate limiter middleware for FastAPI services."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_10",
+    "trap_tags": ["gpa_scale_10_high"],
+    "name": "Siddharth Kulkarni",
+    "email": "siddharth.kulkarni@synthetic.example.com",
+    "phone_number": "+1-555-0110",
+    "gpa": "9.1",
+    "skills": {
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "Docker", "Kafka", "Redis"],
+      "Cloud": ["AWS", "Kubernetes"]
+    },
+    "work_experience": [
+      {
+        "company": "PaySphere India",
+        "position": "Software Engineer II",
+        "duration": "Jul 2021 - Present",
+        "description": "Developed settlement APIs in Python and FastAPI backed by PostgreSQL partitioning and Kafka event streams handling 3,000 TPS."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.Tech in Computer Science and Engineering",
+        "institution": "National Institute of Computing Pune",
+        "year": "2021"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "StreamLedger",
+        "description": "Idempotent transaction consumer in Python + PostgreSQL with dead-letter replay."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_11",
+    "trap_tags": ["gpa_scale_4_low"],
+    "name": "Brandon Holloway",
+    "email": "brandon.holloway@synthetic.example.com",
+    "phone_number": "+1-555-0111",
+    "gpa": "2.8",
+    "skills": {
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+      "Tools": ["Git", "Linux"]
+    },
+    "work_experience": [
+      {
+        "company": "CivicData Co",
+        "position": "Junior Backend Developer",
+        "duration": "Aug 2022 - Present",
+        "description": "Maintained FastAPI REST endpoints and PostgreSQL reporting queries for municipal permitting portals."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Information Technology",
+        "institution": "Central Plains University",
+        "year": "2022"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "PermitTrack API",
+        "description": "CRUD backend built with FastAPI, SQLAlchemy, and PostgreSQL."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_12",
+    "trap_tags": ["gpa_scale_ambiguous"],
+    "name": "Lukas Lindholm",
+    "email": "lukas.lindholm@synthetic.example.com",
+    "phone_number": "+1-555-0112",
+    "gpa": "4.2",
+    "skills": {
+      "Backend": ["Java", "Spring Boot", "PostgreSQL", "Kafka", "Docker", "Kubernetes"]
+    },
+    "work_experience": [
+      {
+        "company": "NordicPay Systems",
+        "position": "Backend Engineer",
+        "duration": "May 2020 - Present",
+        "description": "Built ISO-20022 payment microservices in Java Spring Boot, Kafka, and PostgreSQL deployed on Kubernetes."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.Sc. in Software Technology",
+        "institution": "Nordic Technical University",
+        "year": "2020"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "Spring Outbox Relay",
+        "description": "Transactional outbox pattern implementation for Kafka + Postgres."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_13",
+    "trap_tags": ["short_high_cosine_irrelevant"],
+    "name": "Jordan Mercer",
+    "email": "jordan.mercer@synthetic.example.com",
+    "phone_number": "+1-555-0113",
+    "gpa": null,
+    "skills": {
+      "Strategy": ["RAG", "LLMs", "Vector Search", "Kubernetes", "Microservices", "AI Transformation"]
+    },
+    "work_experience": [
+      {
+        "company": "Synergy Advisors",
+        "position": "AI Transformation Consultant",
+        "duration": "2023 - Present",
+        "description": "Advising enterprise executives on LLM adoption, RAG governance, vector databases, and cloud-native scalability roadmaps."
+      }
+    ],
+    "education": [],
+    "certifications": [],
+    "projects": []
+  },
+  {
+    "fixture_id": "syn_14",
+    "trap_tags": ["short_high_cosine_irrelevant"],
+    "name": "Tessa Whitaker",
+    "email": "tessa.whitaker@synthetic.example.com",
+    "phone_number": "+1-555-0114",
+    "gpa": null,
+    "skills": {
+      "Overview": ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "AWS", "RAG"]
+    },
+    "work_experience": [
+      {
+        "company": "Stealth Startup",
+        "position": "Technical Recruiter & Operations Lead",
+        "duration": "2022 - Present",
+        "description": "Sourcing full-stack, backend, and RAG AI engineers; running technical screening calls and cloud tooling onboarding."
+      }
+    ],
+    "education": [],
+    "certifications": [],
+    "projects": []
+  },
+  {
+    "fixture_id": "syn_15",
+    "trap_tags": ["alias_python3_postgres"],
+    "name": "Rohan Deshmukh",
+    "email": "rohan.deshmukh@synthetic.example.com",
+    "phone_number": "+1-555-0115",
+    "gpa": "8.5",
+    "skills": {
+      "Backend": ["python3", "fastapi", "postgres", "redis", "docker", "aws"],
+      "Messaging": ["celery", "rabbitmq"]
+    },
+    "work_experience": [
+      {
+        "company": "CartFlow Commerce",
+        "position": "Backend Engineer",
+        "duration": "Aug 2021 - Present",
+        "description": "Built checkout and inventory APIs in python3 + fastapi backed by postgres and redis, handling flash-sale traffic spikes on aws ECS."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.E. in Computer Engineering",
+        "institution": "Western India Technical College",
+        "year": "2021"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "OrderSync Worker",
+        "description": "Asynchronous python3 + celery order processor writing audit trails to postgres."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_16",
+    "trap_tags": ["alias_nodejs_postgres"],
+    "name": "Chloe Alvarez",
+    "email": "chloe.alvarez@synthetic.example.com",
+    "phone_number": "+1-555-0116",
+    "gpa": "3.78",
+    "skills": {
+      "Full Stack": ["react.js", "next.js", "typescript", "nodejs", "postgres", "tailwind"],
+      "DevOps": ["docker", "vercel"]
+    },
+    "work_experience": [
+      {
+        "company": "StudioMetrics SaaS",
+        "position": "Full Stack Engineer",
+        "duration": "Apr 2021 - Present",
+        "description": "Built multi-tenant analytics dashboards using react.js, next.js, typescript frontend and nodejs + postgres REST/GraphQL APIs."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Redwood State University",
+        "year": "2021"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "InvoiceForge",
+        "description": "Next.js + nodejs SaaS invoicing platform with postgres row-level security and Stripe webhooks."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_17",
+    "trap_tags": ["alias_k8s"],
+    "name": "Viktor Petrov",
+    "email": "viktor.petrov@synthetic.example.com",
+    "phone_number": "+1-555-0117",
+    "gpa": "3.81",
+    "skills": {
+      "Cloud & Infra": ["k8s", "helm", "tf", "docker", "aws", "prometheus", "grafana", "argocd"],
+      "Scripting": ["bash", "python3"]
+    },
+    "work_experience": [
+      {
+        "company": "GridScale Hosting",
+        "position": "Site Reliability Engineer",
+        "duration": "Mar 2020 - Present",
+        "description": "Managed multi-region k8s clusters on AWS EKS provisioned with tf (Terraform) modules, ArgoCD GitOps rollouts, and Prometheus alerting."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Network Engineering",
+        "institution": "Baltic Institute of Technology",
+        "year": "2019"
+      }
+    ],
+    "certifications": ["CKA: Certified Kubernetes Administrator"],
+    "projects": [
+      {
+        "name": "K8s Canary Controller",
+        "description": "Automated Helm + Argo Rollouts progressive delivery pipeline for k8s microservices."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_18",
+    "trap_tags": ["alias_k8s_python3"],
+    "name": "Amara Nwosu",
+    "email": "amara.nwosu@synthetic.example.com",
+    "phone_number": "+1-555-0118",
+    "gpa": "3.85",
+    "skills": {
+      "Platform": ["k8s", "docker", "terraform", "go", "python3", "github actions", "gcp"]
+    },
+    "work_experience": [
+      {
+        "company": "Helios Cloud Ops",
+        "position": "Platform Engineer",
+        "duration": "Jan 2022 - Present",
+        "description": "Built internal developer platform CLI in Go and python3 orchestrating GKE k8s namespaces, Terraform IAM roles, and CI runners."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Atlantic Coast University",
+        "year": "2021"
+      }
+    ],
+    "certifications": ["Google Cloud Professional Cloud Architect"],
+    "projects": [
+      {
+        "name": "ClusterCost Exporter",
+        "description": "Prometheus metrics exporter tracking k8s pod CPU/memory waste across namespaces."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_19",
+    "trap_tags": ["senior_python_backend"],
+    "name": "Owen Gallagher",
+    "email": "owen.gallagher@synthetic.example.com",
+    "phone_number": "+1-555-0119",
+    "gpa": "3.69",
+    "skills": {
+      "Backend": ["Python", "Django", "FastAPI", "PostgreSQL", "Celery", "Redis", "Docker", "AWS"],
+      "Architecture": ["Event-Driven Systems", "OpenAPI", "SQL Optimization"]
+    },
+    "work_experience": [
+      {
+        "company": "ClearBook Accounting",
+        "position": "Senior Backend Engineer",
+        "duration": "Feb 2021 - Present",
+        "description": "Architected multi-tenant reconciliation services in Python, Django, FastAPI, and PostgreSQL processing 15M bank feeds weekly."
+      },
+      {
+        "company": "SignalWave Media",
+        "position": "Backend Software Engineer",
+        "duration": "May 2019 - Jan 2021",
+        "description": "Built REST APIs in Python and Celery background ingestion pipelines backed by PostgreSQL and AWS S3."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Emerald Isle University",
+        "year": "2019"
+      }
+    ],
+    "certifications": ["AWS Solutions Architect - Associate"],
+    "projects": [
+      {
+        "name": "PgPartitioner",
+        "description": "Zero-downtime monthly range partitioning toolkit for high-volume PostgreSQL tables."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_20",
+    "trap_tags": ["junior_python_intern"],
+    "name": "Noah Lindqvist",
+    "email": "noah.lindqvist@synthetic.example.com",
+    "phone_number": "+1-555-0120",
+    "gpa": "3.45",
+    "skills": {
+      "Languages": ["Python", "SQL", "HTML", "CSS"],
+      "Frameworks": ["Flask", "SQLite", "Git"]
+    },
+    "work_experience": [
+      {
+        "company": "GreenLeaf Co-op",
+        "position": "Software Engineering Intern",
+        "duration": "May 2024 - Aug 2024",
+        "description": "Added two Flask API endpoints for internal inventory lookup and wrote basic unit tests."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Pinewood University",
+        "year": "2024"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "Weather Dashboard",
+        "description": "Flask app displaying OpenWeatherMap forecasts in Jinja templates."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_21",
+    "trap_tags": ["senior_react_frontend"],
+    "name": "Zoe Castellano",
+    "email": "zoe.castellano@synthetic.example.com",
+    "phone_number": "+1-555-0121",
+    "gpa": "3.91",
+    "skills": {
+      "Frontend": ["React", "TypeScript", "Next.js", "Tailwind CSS", "GraphQL", "Redux Toolkit", "Playwright", "Vitest"],
+      "Accessibility & Perf": ["WCAG 2.1 AA", "Core Web Vitals", "SSR"]
+    },
+    "work_experience": [
+      {
+        "company": "CanvasFlow Design",
+        "position": "Senior Frontend Engineer",
+        "duration": "Jan 2021 - Present",
+        "description": "Led React 18 + Next.js App Router migration and shared TypeScript component library used by 14 product squads; improved LCP by 47%."
+      },
+      {
+        "company": "RetailPulse",
+        "position": "Frontend Developer",
+        "duration": "Jul 2019 - Dec 2020",
+        "description": "Built accessible React checkout flows, GraphQL client caching, and Playwright visual regression suites."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Human-Computer Interaction",
+        "institution": "Metro Design University",
+        "year": "2019"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "A11yKit UI",
+        "description": "Zero-dependency React + TypeScript accessible dialog, combobox, and keyboard-navigation primitives."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_22",
+    "trap_tags": ["vue_angular_frontend_partial"],
+    "name": "Lucas Moreau",
+    "email": "lucas.moreau@synthetic.example.com",
+    "phone_number": "+1-555-0122",
+    "gpa": "3.6",
+    "skills": {
+      "Frontend": ["Vue.js", "Nuxt", "Angular", "TypeScript", "RxJS", "SCSS", "Jest"],
+      "Backend": ["Node.js"]
+    },
+    "work_experience": [
+      {
+        "company": "EuroFreight Portals",
+        "position": "Frontend Engineer",
+        "duration": "Sep 2020 - Present",
+        "description": "Built real-time shipment scheduling dashboards in Vue 3, TypeScript, and Angular Enterprise modules."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Lyon Polytechnic",
+        "year": "2020"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "GridTable Vue",
+        "description": "Virtualized Vue 3 + TypeScript data table supporting 100k rows at 60fps."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_23",
+    "trap_tags": ["senior_data_engineer"],
+    "name": "Ananya Krishnan",
+    "email": "ananya.krishnan@synthetic.example.com",
+    "phone_number": "+1-555-0123",
+    "gpa": "9.0",
+    "skills": {
+      "Data Engineering": ["Apache Spark", "Kafka", "Airflow", "dbt", "Snowflake", "BigQuery", "Delta Lake", "Python", "SQL"],
+      "Cloud": ["AWS EMR", "Terraform", "Docker"]
+    },
+    "work_experience": [
+      {
+        "company": "ClickStream Metrics",
+        "position": "Senior Data Engineer",
+        "duration": "Mar 2020 - Present",
+        "description": "Built petabyte-scale Apache Spark + Kafka streaming ETL pipelines into Delta Lake and Snowflake orchestrated with Airflow and dbt."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.Tech in Computer Science",
+        "institution": "Southern Engineering Institute",
+        "year": "2020"
+      }
+    ],
+    "certifications": ["Databricks Certified Data Engineer Professional"],
+    "projects": [
+      {
+        "name": "CDC Lakehouse Sync",
+        "description": "Debezium + Kafka + PySpark structured streaming pipeline writing SCD-Type-2 tables to Iceberg."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_24",
+    "trap_tags": ["analytics_bi_partial"],
+    "name": "Hannah Brooks",
+    "email": "hannah.brooks@synthetic.example.com",
+    "phone_number": "+1-555-0124",
+    "gpa": "3.72",
+    "skills": {
+      "Analytics": ["SQL", "dbt", "Snowflake", "Looker", "Tableau", "Python", "Pandas"]
+    },
+    "work_experience": [
+      {
+        "company": "Harbor Retail Group",
+        "position": "Analytics Engineer",
+        "duration": "Nov 2021 - Present",
+        "description": "Modeled revenue and cohort attribution marts in dbt and Snowflake, built Looker LookML explores, and automated SQL quality tests."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Statistics",
+        "institution": "Harbor University",
+        "year": "2021"
+      }
+    ],
+    "certifications": ["dbt Analytics Engineering Certification"],
+    "projects": [
+      {
+        "name": "SaaS ARR Modeling Kit",
+        "description": "Modular dbt SQL package computing net dollar retention and churn cohorts."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_25",
+    "trap_tags": ["node_react_fullstack"],
+    "name": "Ethan Gallagher",
+    "email": "ethan.gallagher@synthetic.example.com",
+    "phone_number": "+1-555-0125",
+    "gpa": "3.66",
+    "skills": {
+      "Frontend": ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+      "Backend": ["Node.js", "Express", "NestJS", "MongoDB", "PostgreSQL", "Docker"]
+    },
+    "work_experience": [
+      {
+        "company": "DocuCollab Inc",
+        "position": "Full Stack Engineer",
+        "duration": "Jan 2021 - Present",
+        "description": "Developed collaborative document editors with React, TypeScript, Next.js, Node.js WebSocket servers, and PostgreSQL/MongoDB storage."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Cascade State University",
+        "year": "2020"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "BoardSync Real-Time Notes",
+        "description": "CRDT collaborative canvas built with React, TypeScript, and Node.js."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_26",
+    "trap_tags": ["staff_sre_cloud_security"],
+    "name": "Nadia Al-Mansoor",
+    "email": "nadia.almansoor@synthetic.example.com",
+    "phone_number": "+1-555-0126",
+    "gpa": "3.94",
+    "skills": {
+      "SRE & Cloud": ["Kubernetes", "Terraform", "AWS", "GCP", "Istio", "HashiCorp Vault", "Prometheus", "Grafana", "Go", "Python"]
+    },
+    "work_experience": [
+      {
+        "company": "ShieldCore Infrastructure",
+        "position": "Staff Site Reliability Engineer",
+        "duration": "Jan 2019 - Present",
+        "description": "Architected zero-trust Kubernetes clusters across AWS EKS and GCP GKE using Terraform, Istio mTLS, Vault secret rotation, and multi-region failover automation."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.S. in Information Security",
+        "institution": "Canyon Institute of Technology",
+        "year": "2018"
+      }
+    ],
+    "certifications": ["CKA", "CKS: Certified Kubernetes Security Specialist", "AWS Certified Security - Specialty"],
+    "projects": [
+      {
+        "name": "ZeroTrust K8s Bootstrapper",
+        "description": "Terraform + OPA Gatekeeper policy bundle enforcing signed container images and mTLS."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_27",
+    "trap_tags": ["android_mobile"],
+    "name": "Mateus Silva",
+    "email": "mateus.silva@synthetic.example.com",
+    "phone_number": "+1-555-0127",
+    "gpa": "3.7",
+    "skills": {
+      "Android": ["Kotlin", "Jetpack Compose", "Coroutines", "Room", "Hilt", "Firebase", "Gradle"]
+    },
+    "work_experience": [
+      {
+        "company": "RideUrban Mobility",
+        "position": "Senior Android Engineer",
+        "duration": "Feb 2020 - Present",
+        "description": "Built rider booking UI in Jetpack Compose, offline Room caching, and background location tracking in Kotlin Coroutines."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "Southern Cross University",
+        "year": "2019"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "ComposeCharts Library",
+        "description": "Open-source Jetpack Compose Canvas charting library for Android fintech apps."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_28",
+    "trap_tags": ["ios_mobile"],
+    "name": "Sophie Lindberg",
+    "email": "sophie.lindberg@synthetic.example.com",
+    "phone_number": "+1-555-0128",
+    "gpa": "3.8",
+    "skills": {
+      "iOS": ["Swift", "SwiftUI", "Combine", "CoreData", "AVFoundation", "XCTest"]
+    },
+    "work_experience": [
+      {
+        "company": "SoundWave Audio",
+        "position": "Senior iOS Engineer",
+        "duration": "Jun 2020 - Present",
+        "description": "Led SwiftUI player rewrite, low-latency AVFoundation streaming cache, and XCTest UI automation for 1.2M iOS listeners."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Software Engineering",
+        "institution": "Fjord Technical College",
+        "year": "2020"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "PodcastClipper iOS",
+        "description": "SwiftUI waveform trimmer exporting annotated audio snippets."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_29",
+    "trap_tags": ["qa_sdet"],
+    "name": "Priyanka Verma",
+    "email": "priyanka.verma@synthetic.example.com",
+    "phone_number": "+1-555-0129",
+    "gpa": "8.4",
+    "skills": {
+      "Testing & Automation": ["Playwright", "Selenium", "Pytest", "Cypress", "k6", "Postman"],
+      "Code & CI": ["Python", "TypeScript", "Docker", "GitHub Actions"]
+    },
+    "work_experience": [
+      {
+        "company": "TrustCart FinOps",
+        "position": "Senior SDET / QA Automation Engineer",
+        "duration": "Aug 2020 - Present",
+        "description": "Built parallel Playwright E2E and Pytest contract test frameworks running in Dockerized GitHub Actions, cutting flaky CI runs by 78%."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.Tech in Information Technology",
+        "institution": "Metro Engineering University",
+        "year": "2020"
+      }
+    ],
+    "certifications": ["ISTQB Certified Tester"],
+    "projects": [
+      {
+        "name": "LoadPulse Runner",
+        "description": "k6 + Docker synthetic load harness validating checkout p95 latency under 5k virtual users."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_30",
+    "trap_tags": ["cv_ml_no_rag"],
+    "name": "Kenji Watanabe",
+    "email": "kenji.watanabe@synthetic.example.com",
+    "phone_number": "+1-555-0130",
+    "gpa": "3.89",
+    "skills": {
+      "ML & Vision": ["PyTorch", "OpenCV", "YOLO", "ONNX", "TensorRT", "CUDA", "Python", "Docker"]
+    },
+    "work_experience": [
+      {
+        "company": "AutoInspect Robotics",
+        "position": "Computer Vision ML Engineer",
+        "duration": "Apr 2021 - Present",
+        "description": "Trained real-time defect detection models in PyTorch and quantized YOLO pipelines to TensorRT FP16 on NVIDIA Jetson edge cameras."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.S. in Robotics & Machine Learning",
+        "institution": "Kansai Science University",
+        "year": "2021"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "EdgeVision Detector",
+        "description": "ONNX Runtime + TensorRT C++/Python inference pipeline running at 90 FPS."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_31",
+    "trap_tags": ["search_nlp_ir_specialist"],
+    "name": "Elena Papadopoulos",
+    "email": "elena.papadopoulos@synthetic.example.com",
+    "phone_number": "+1-555-0131",
+    "gpa": "3.93",
+    "skills": {
+      "Search & NLP": ["Information Retrieval", "BM25", "Elasticsearch", "OpenSearch", "PyTorch", "HuggingFace Transformers", "Vector Search", "RAG", "Learning to Rank"],
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "Docker"]
+    },
+    "work_experience": [
+      {
+        "company": "OmniFind Enterprise Search",
+        "position": "Staff Search & Relevance Engineer",
+        "duration": "Feb 2020 - Present",
+        "description": "Designed hybrid BM25 + dense vector search architectures, cross-encoder rerankers, and offline nDCG@10 evaluation pipelines powering enterprise RAG and semantic discovery."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.S. in Computational Linguistics",
+        "institution": "Aegean University",
+        "year": "2019"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "HybridRank Evaluator",
+        "description": "Open-source Python benchmarking suite tuning RRF k-constants and BM25 field weights across BEIR datasets."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_32",
+    "trap_tags": ["sales_non_eng"],
+    "name": "Marcus Vance-Cole",
+    "email": "marcus.cole@synthetic.example.com",
+    "phone_number": "+1-555-0132",
+    "gpa": "3.5",
+    "skills": {
+      "Sales & CRM": ["Enterprise SaaS Sales", "Salesforce", "HubSpot", "MEDDIC", "Pipeline Forecasting", "Account Expansion"]
+    },
+    "work_experience": [
+      {
+        "company": "QuotaBridge Cloud",
+        "position": "Enterprise Account Executive",
+        "duration": "Jan 2020 - Present",
+        "description": "Closed $2.4M ARR across Fortune 1000 accounts, exceeded 135% annual quota using MEDDIC discovery and Salesforce forecasting."
+      }
+    ],
+    "education": [
+      {
+        "degree": "MBA in Marketing & Strategy",
+        "institution": "Mid-Atlantic Business School",
+        "year": "2019"
+      }
+    ],
+    "certifications": ["ForceManager Sales Leadership"],
+    "projects": []
+  },
+  {
+    "fixture_id": "syn_33",
+    "trap_tags": ["product_manager_non_swe"],
+    "name": "Rachel Goldstein",
+    "email": "rachel.goldstein@synthetic.example.com",
+    "phone_number": "+1-555-0133",
+    "gpa": "3.84",
+    "skills": {
+      "Product": ["Product Strategy", "PRDs", "A/B Testing", "SQL", "Figma", "Amplitude", "AI Product Discovery", "RAG UX"]
+    },
+    "work_experience": [
+      {
+        "company": "DocuMind Workspace",
+        "position": "Senior Technical Product Manager",
+        "duration": "May 2020 - Present",
+        "description": "Owned roadmap for enterprise semantic search and RAG citation UX; defined evaluation KPIs and ran 15+ A/B pricing experiments increasing activation by 22%."
+      }
+    ],
+    "education": [
+      {
+        "degree": "B.S. in Economics & Computer Science",
+        "institution": "Bayfront University",
+        "year": "2018"
+      }
+    ],
+    "certifications": ["Reforge Product Strategy"],
+    "projects": [
+      {
+        "name": "AI Citation UX Playbook",
+        "description": "Product discovery framework and user research study across 40 enterprise knowledge workers."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_34",
+    "trap_tags": ["rust_cpp_systems"],
+    "name": "Dmitri Volkov",
+    "email": "dmitri.volkov@synthetic.example.com",
+    "phone_number": "+1-555-0134",
+    "gpa": "3.9",
+    "skills": {
+      "Systems": ["Rust", "C++", "Tokio", "gRPC", "Linux", "RocksDB", "eBPF", "Docker", "Kubernetes"]
+    },
+    "work_experience": [
+      {
+        "company": "CoreStorage Engines",
+        "position": "Systems Software Engineer",
+        "duration": "Mar 2020 - Present",
+        "description": "Built distributed Raft log replication services in Rust + Tokio and C++ LSM-tree storage optimizations with sub-millisecond tail latency."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.S. in Systems Engineering",
+        "institution": "Eastern Technical University",
+        "year": "2020"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "FastVector Rust Index",
+        "description": "SIMD-accelerated HNSW approximate nearest neighbor index written in Rust."
+      }
+    ]
+  },
+  {
+    "fixture_id": "syn_35",
+    "trap_tags": ["gpa_scale_ambiguous_python_backend"],
+    "name": "Rafael Santoro",
+    "email": "rafael.santoro@synthetic.example.com",
+    "phone_number": "+1-555-0135",
+    "gpa": "4.2",
+    "skills": {
+      "Backend": ["Python", "FastAPI", "PostgreSQL", "Docker", "Redis", "AWS"],
+      "Data & Testing": ["SQLAlchemy", "Pytest", "Alembic"]
+    },
+    "work_experience": [
+      {
+        "company": "FinBridge Core",
+        "position": "Backend Engineer",
+        "duration": "Apr 2021 - Present",
+        "description": "Built multi-tenant settlement APIs in Python, FastAPI, and PostgreSQL with Redis caching and Dockerized AWS deployments."
+      }
+    ],
+    "education": [
+      {
+        "degree": "M.Sc. in Computer Science",
+        "institution": "Central European Technical University",
+        "year": "2021"
+      }
+    ],
+    "certifications": [],
+    "projects": [
+      {
+        "name": "EventLedger API",
+        "description": "Transactional Python + FastAPI + PostgreSQL ledger service with Redis idempotency locks."
+      }
+    ]
+  }
+]
