@@ -20,10 +20,30 @@ _MUST_HAVE_MARKERS = re.compile(
 )
 
 _MIN_YEARS_RE = re.compile(
-    r"(?:minimum|min(?:imum)?|at\s+least|>=)\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?|yoe)\b"
-    r"|(\d+(?:\.\d+)?)\+\s*(?:years?|yrs?)\s*(?:of\s+)?(?:experience\s+)?(?:required|must|minimum)",
+    r"(?:minimum|min(?:imum)?|at\s+least|>=|over)\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?|yoe)\b"
+    r"|(\d+(?:\.\d+)?)\s*\+\s*(?:years?|yrs?|yoe)\b"
+    r"|(\d+(?:\.\d+)?)\s*(?:yrs|yoe)\b"
+    r"|(\d+(?:\.\d+)?)\s*years?\s+(?:of\s+)?(?:[\w-]+\s+)?experience\b",
     re.IGNORECASE,
 )
+
+# Web/JS context required before bare prose word 'express' maps to canonical 'express'
+_EXPRESS_CONTEXT_SKILLS: Set[str] = {
+    "node.js",
+    "javascript",
+    "typescript",
+    "react",
+    "next.js",
+    "vue.js",
+    "angular",
+    "html",
+    "css",
+    "graphql",
+    "rest api",
+    "mongodb",
+}
+_EXPLICIT_EXPRESS_RE = re.compile(r"\bexpress(?:\.js|\s+js|js)\b", re.IGNORECASE)
+_COURSEWORK_TAG_RE = re.compile(r"\bcoursework\b", re.IGNORECASE)
 
 _GPA_EXPR_RE = re.compile(
     r"(\d+(?:\.\d+)?)\s*(?:/\s*(\d+(?:\.\d+)?)|out\s+of\s+(\d+(?:\.\d+)?))?\s*(%)?",
@@ -116,22 +136,37 @@ def extract_canonical_skills_from_text(text: str, allow_short_prose: bool = Fals
 
 
 def _iter_skill_strings(skills_field: Any, include_coursework: bool = False) -> Iterable[str]:
+    def _yield_clean(raw_val: Any) -> Iterable[str]:
+        text = str(raw_val or "").strip()
+        if not text:
+            return
+        if not include_coursework:
+            # Split multi-skill strings outside parentheses so "Python, Java (coursework)" keeps Python
+            # without breaking parenthetical labels like "Authentication (JWT, 2FA)".
+            parts = re.split(r"[,;|]+(?![^()]*\))", text) if re.search(r"[,;|]", text) else [text]
+            for part in parts:
+                seg = part.strip()
+                if seg and not _COURSEWORK_TAG_RE.search(seg):
+                    yield seg
+        else:
+            yield text
+
     if isinstance(skills_field, dict):
         for cat, items in skills_field.items():
             if not include_coursework and "coursework" in str(cat).lower():
                 continue
             if isinstance(items, list):
                 for item in items:
-                    yield str(item)
+                    yield from _yield_clean(item)
             elif items:
-                yield str(items)
+                yield from _yield_clean(items)
     elif isinstance(skills_field, list):
         for item in skills_field:
-            yield str(item)
+            yield from _yield_clean(item)
     elif isinstance(skills_field, str) and skills_field.strip():
-        for part in re.split(r"[,;|]+", skills_field):
+        for part in re.split(r"[,;|]+(?![^()]*\))", skills_field):
             if part.strip():
-                yield part.strip()
+                yield from _yield_clean(part.strip())
 
 
 def _extract_item_text(items: Any) -> List[str]:
@@ -146,12 +181,45 @@ def _extract_item_text(items: Any) -> List[str]:
     return texts
 
 
+def _has_explicit_express(resume_data: Dict[str, Any]) -> bool:
+    for raw_skill in _iter_skill_strings(resume_data.get("skills"), include_coursework=False):
+        if normalize_skill_token(raw_skill) == "express":
+            return True
+    for section_key in ("work_experience", "projects", "certifications"):
+        for text in _extract_item_text(resume_data.get(section_key)):
+            if _EXPLICIT_EXPRESS_RE.search(text):
+                return True
+    return False
+
+
+def _filter_contextual_express(
+    skills_set: Set[str],
+    resume_data: Dict[str, Any],
+    context_pool: Optional[Set[str]] = None,
+) -> Set[str]:
+    """Drop false-positive bare prose 'express' unless supported by Express.js or web-stack context."""
+    if "express" not in skills_set:
+        return skills_set
+    pool = context_pool if context_pool is not None else skills_set
+    if _has_explicit_express(resume_data) or (pool & _EXPRESS_CONTEXT_SKILLS):
+        return skills_set
+    return {s for s in skills_set if s != "express"}
+
+
 def extract_evidenced_skills(resume_data: Dict[str, Any]) -> Set[str]:
     """Return canonical skills directly evidenced inside work_experience or projects."""
     evidenced: Set[str] = set()
     for section_key in ("work_experience", "projects"):
         for text in _extract_item_text(resume_data.get(section_key)):
             evidenced.update(extract_canonical_skills_from_text(text, allow_short_prose=False))
+    if "express" in evidenced:
+        all_skills_ctx: Set[str] = set(evidenced)
+        for raw_skill in _iter_skill_strings(resume_data.get("skills"), include_coursework=False):
+            norm = normalize_skill_token(raw_skill)
+            if norm:
+                all_skills_ctx.add(norm)
+            all_skills_ctx.update(extract_canonical_skills_from_text(raw_skill, allow_short_prose=True))
+        evidenced = _filter_contextual_express(evidenced, resume_data, context_pool=all_skills_ctx)
     return evidenced
 
 
@@ -159,7 +227,7 @@ def extract_canonical_skills(resume_data: Dict[str, Any]) -> List[str]:
     """Extract sorted canonical skill list from Skills, Work Experience, Projects, and Certifications."""
     canonical: Set[str] = set()
 
-    # 1. Explicit Skills section (excluding explicit 'Coursework' categories)
+    # 1. Explicit Skills section (excluding explicit 'Coursework' categories or '(coursework)' items)
     for raw_skill in _iter_skill_strings(resume_data.get("skills"), include_coursework=False):
         norm = normalize_skill_token(raw_skill)
         if norm:
@@ -172,6 +240,7 @@ def extract_canonical_skills(resume_data: Dict[str, Any]) -> List[str]:
         for text in _extract_item_text(resume_data.get(section_key)):
             canonical.update(extract_canonical_skills_from_text(text, allow_short_prose=False))
 
+    canonical = _filter_contextual_express(canonical, resume_data, context_pool=canonical)
     return sorted(canonical)
 
 
@@ -205,13 +274,13 @@ def _parse_single_date(token: str, is_end: bool, as_of: date) -> Optional[int]:
         if mo is not None:
             return int(m_text.group(2)) * 12 + mo
 
-    # Year only ("2022")
+    # Year only ("2022") -> conservative mid-year estimate instead of full Jan-Dec span
     m_year = re.fullmatch(r"((?:19|20)\d{2})", cleaned)
     if m_year:
         y = int(m_year.group(1))
-        mo = 12 if is_end else 1
+        mo = 6 if is_end else 7
         cap = as_of.year * 12 + as_of.month
-        return min(y * 12 + mo, cap) if is_end else (y * 12 + mo)
+        return min(y * 12 + mo, cap) if is_end else min(y * 12 + mo, cap)
 
     return None
 
@@ -248,10 +317,19 @@ def compute_years_of_experience(
             raw_text = str(entry or "")
 
         for match in _DURATION_RANGE_RE.finditer(raw_text):
-            start_m = _parse_single_date(match.group(1), is_end=False, as_of=as_of)
-            end_m = _parse_single_date(match.group(2), is_end=True, as_of=as_of)
+            raw_start, raw_end = match.group(1), match.group(2)
+            start_m = _parse_single_date(raw_start, is_end=False, as_of=as_of)
+            end_m = _parse_single_date(raw_end, is_end=True, as_of=as_of)
             if start_m is None or end_m is None:
                 continue
+            # Same-year year-only range (e.g. "2022 - 2022") stays valid as a mid-year interval
+            if (
+                end_m < start_m
+                and re.fullmatch(r"\s*(?:19|20)\d{2}\s*", raw_start)
+                and re.fullmatch(r"\s*(?:19|20)\d{2}\s*", raw_end)
+                and raw_start.strip() == raw_end.strip()
+            ):
+                end_m = start_m
             end_m = min(end_m, cap_month)
             if start_m > cap_month or end_m < start_m:
                 continue
@@ -348,40 +426,97 @@ def compute_phase2_fields(
     }
 
 
-def _extract_gpa_constraint(prompt_text: str, raw_gpa_field: Any) -> Tuple[Optional[float], bool]:
-    """Extract normalized min GPA constraint on 4.0 scale and whether phrasing is explicit."""
+def _extract_gpa_constraints(
+    prompt_text: str,
+    raw_gpa_field: Any,
+) -> Tuple[Optional[float], Dict[str, float], bool]:
+    """Extract normalized min GPA fallback, per-scale thresholds, and explicitness."""
     lower = (prompt_text or "").lower()
     explicit = False
     candidates: List[float] = []
+    per_scale: Dict[str, float] = {}
 
     if re.search(r"\b(gpa|cgpa)\b", lower):
         clause_match = re.search(
-            r"(?:gpa|cgpa)\s*(?:must\s+be|required|of|>=|>|above|at\s+least|min(?:imum)?)?\s*([^\.;\n]+)",
+            r"(?:gpa|cgpa)\s*(?:must\s+be|required|of|>=|>|above|at\s+least|min(?:imum)?)?\s*((?:[^;\n]|(?<!\d)\.(?!\d))+)",
             lower,
         )
-        clause = clause_match.group(1) if clause_match else lower
+        clause = clause_match.group(1) if clause_match else ""
+        # Handle "3.7 GPA" phrasing where number precedes the keyword
+        if not re.search(r"\d", clause):
+            pre_match = re.search(
+                r"(?:above|at\s+least|min(?:imum)?|>=|>)?\s*(\d+(?:\.\d+)?(?:\s*/\s*(?:4(?:\.0)?|10(?:\.0)?|100(?:\.0)?))?)\s*\+?\s*(?:gpa|cgpa)",
+                lower,
+            )
+            if pre_match:
+                clause = pre_match.group(1)
+
         explicit = bool(re.search(r"\b(above|min(?:imum)?|at\s+least|must|required)\b|>=|>", lower))
         for m in re.finditer(
-            r"(\d+(?:\.\d+)?)\s*(?:/\s*(4(?:\.0)?|10(?:\.0)?|100(?:\.0)?)|out\s+of\s+(4(?:\.0)?|10(?:\.0)?))?",
+            r"(\d+(?:\.\d+)?)\s*(?:/\s*(4(?:\.0)?|10(?:\.0)?|100(?:\.0)?)|out\s+of\s+(4(?:\.0)?|10(?:\.0)?))?\s*(%)?",
             clause,
         ):
+            if re.match(r"^\s*(?:years?|yrs?|yoe|months?)\b", clause[m.end():], re.IGNORECASE):
+                continue
             val = float(m.group(1))
             denom = m.group(2) or m.group(3)
-            expr = f"{val}/{denom}" if denom else str(val)
-            norm, _ = normalize_gpa(expr)
-            if norm is not None:
+            pct = m.group(4)
+            expr = f"{val}/{denom}" if denom else (f"{val}%" if pct else str(val))
+            norm, scale_label = normalize_gpa(expr)
+            if norm is not None and scale_label is not None:
                 candidates.append(norm)
+                raw_thresh = val if (denom or pct) else round((norm / 4.0) * float(scale_label), 3)
+                if scale_label in per_scale:
+                    per_scale[scale_label] = min(per_scale[scale_label], raw_thresh)
+                else:
+                    per_scale[scale_label] = raw_thresh
 
     if not candidates and raw_gpa_field not in (None, "", "0", "0.0"):
-        norm, _ = normalize_gpa(raw_gpa_field)
+        norm, scale_label = normalize_gpa(raw_gpa_field)
         if norm is not None:
             candidates.append(norm)
+            if scale_label is not None:
+                per_scale[scale_label] = round((norm / 4.0) * float(scale_label), 3)
             explicit = bool(_MUST_HAVE_MARKERS.search(lower))
 
     if not candidates:
-        return None, False
+        return None, {}, False
     # If alternatives exist (e.g. "3.7/4.0 or 8.5/10"), taking min honors "or"
-    return min(candidates), explicit
+    return min(candidates), per_scale, explicit
+
+
+def _extract_gpa_constraint(prompt_text: str, raw_gpa_field: Any) -> Tuple[Optional[float], bool]:
+    """Extract normalized min GPA constraint on 4.0 scale and whether phrasing is explicit."""
+    norm, _, explicit = _extract_gpa_constraints(prompt_text, raw_gpa_field)
+    return norm, explicit
+
+
+def evaluate_gpa_against_requirement(
+    cand_norm: float,
+    cand_scale: Optional[str],
+    min_gpa_norm: float,
+    min_gpa_by_scale: Optional[Dict[str, float]] = None,
+) -> Tuple[bool, float, str]:
+    """Compare candidate GPA on its own scale when explicitly requested, else on 4.0 scale.
+
+    Returns (passed, excess_on_4_scale, formatted_comparison_label).
+    """
+    if cand_scale and min_gpa_by_scale and cand_scale in min_gpa_by_scale:
+        thresh = float(min_gpa_by_scale[cand_scale])
+        scale_num = float(cand_scale)
+        cand_own = round((cand_norm / 4.0) * scale_num, 3)
+        passed = cand_own >= thresh
+        excess_4 = (cand_own - thresh) * (4.0 / scale_num)
+        if passed:
+            return True, excess_4, f"{cand_own:g}/{cand_scale} >= {thresh:g}/{cand_scale}"
+        return False, excess_4, f"gpa_normalized ({cand_own:g}/{cand_scale}) < minimum {thresh:g}/{cand_scale}"
+
+    thresh_4 = float(min_gpa_norm)
+    passed = cand_norm >= thresh_4
+    excess_4 = cand_norm - thresh_4
+    if passed:
+        return True, excess_4, f"{cand_norm:.2f}/4.0 ({cand_scale}) >= {thresh_4:.2f}"
+    return False, excess_4, f"gpa_normalized {cand_norm:.2f}/4.0 < minimum {thresh_4:.2f}/4.0"
 
 
 def _extract_required_skill_clauses(prompt_text: str) -> List[str]:
@@ -439,12 +574,12 @@ def decompose_query_v2(
             all_skills_ordered.append(s)
     nice_skills = [s for s in all_skills_ordered if s not in set(must_skills)]
 
-    # 3. Minimum years of experience detection ("minimum N years" -> must_have)
+    # 3. Minimum years of experience detection ("N+ years", "N yrs", "N years experience", "minimum N years" -> must_have)
     min_years_must: Optional[float] = None
     min_years_nice: Optional[float] = None
     m_yoe = _MIN_YEARS_RE.search(prompt_clean)
     if m_yoe:
-        num_str = m_yoe.group(1) or m_yoe.group(2)
+        num_str = next((g for g in m_yoe.groups() if g), None)
         if num_str:
             min_years_must = float(num_str)
     else:
@@ -452,21 +587,25 @@ def decompose_query_v2(
         if m_pref:
             min_years_nice = float(m_pref.group(1))
 
-    # 4. GPA constraint detection
-    gpa_val, gpa_explicit = _extract_gpa_constraint(prompt_clean, extracted_prompt_info.get("gpa"))
+    # 4. GPA constraint detection (preserving per-scale thresholds when stated)
+    gpa_val, gpa_scales, gpa_explicit = _extract_gpa_constraints(prompt_clean, extracted_prompt_info.get("gpa"))
     min_gpa_must = gpa_val if gpa_explicit else None
     min_gpa_nice = gpa_val if (gpa_val is not None and not gpa_explicit) else None
+    min_gpa_scales_must = gpa_scales if (gpa_explicit and gpa_scales) else {}
+    min_gpa_scales_nice = gpa_scales if (gpa_val is not None and not gpa_explicit and gpa_scales) else {}
 
     return {
         "must_have": {
             "skills": must_skills,
             "min_years": min_years_must,
             "min_gpa_normalized": min_gpa_must,
+            "min_gpa_by_scale": min_gpa_scales_must,
         },
         "nice_to_have": {
             "skills": nice_skills,
             "min_years": min_years_nice,
             "min_gpa_normalized": min_gpa_nice,
+            "min_gpa_by_scale": min_gpa_scales_nice,
             "work_experience": list(extracted_prompt_info.get("work_experience") or []),
             "education": list(extracted_prompt_info.get("education") or []),
             "certifications": list(extracted_prompt_info.get("certifications") or []),

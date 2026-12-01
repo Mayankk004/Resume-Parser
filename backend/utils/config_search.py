@@ -78,6 +78,14 @@ PRESERVED_TECH_TOKENS: FrozenSet[str] = frozenset({
     "vector search",
 })
 
+# Generic standalone role/seniority titles excluded from standalone lexical/phrase matching
+GENERIC_ROLE_WORDS: FrozenSet[str] = frozenset({
+    "engineer", "engineers", "developer", "developers", "dev", "devs",
+    "programmer", "programmers", "coder", "coders",
+    "senior", "sr", "junior", "jr", "staff", "lead", "principal",
+    "intern", "associate", "guy", "type",
+})
+
 # Stopwords stripped at both index and query time
 BM25_STOPWORDS: FrozenSet[str] = frozenset({
     "a", "an", "and", "are", "as", "at", "based", "be", "building", "by",

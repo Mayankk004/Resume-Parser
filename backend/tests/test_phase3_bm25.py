@@ -59,6 +59,48 @@ class TestTechTokenizer(unittest.TestCase):
         self.assertIn("node.js", toks)
         self.assertIn("apache_spark", toks)
 
+    def test_generic_role_words_excluded_while_specific_titles_preserved(self) -> None:
+        kernel_toks = tokenize_tech_text("Rust Kernel Developer", include_phrases=True, is_query=True)
+        self.assertIn("rust", kernel_toks)
+        self.assertIn("kernel", kernel_toks)
+        self.assertIn("kernel_engineer", kernel_toks)
+        self.assertNotIn("developer", kernel_toks)
+        self.assertNotIn("engineer", kernel_toks)
+
+        backend_cand = _make_resume(
+            10,
+            "Backend Dev",
+            skills={"Backend": ["Python", "FastAPI", "PostgreSQL"]},
+            work_experience=[{"position": "Senior Backend Engineer", "description": "Built APIs in Python."}],
+            projects=[],
+        )
+        sre_cand = _make_resume(
+            11,
+            "SRE Dev",
+            skills={"Infra": ["Kubernetes", "Terraform"]},
+            work_experience=[{"position": "Site Reliability Engineer", "description": "Managed Kubernetes clusters."}],
+            projects=[],
+        )
+        data_cand = _make_resume(
+            12,
+            "Data Eng",
+            skills={"Data": ["Spark", "Kafka", "Airflow"]},
+            work_experience=[{"position": "Data Engineer", "description": "Built Spark ETL pipelines."}],
+            projects=[],
+        )
+
+        idx = FieldWeightedBM25Index([(10, backend_cand), (11, sre_cand), (12, data_cand)])
+        kernel_hits = idx.search("rust kernel developer")
+        self.assertTrue(all(h.score == 0.0 and not h.matched_terms for h in kernel_hits))
+
+        sre_hits = idx.search("kubernetes terraform SRE type")
+        self.assertEqual([h.doc_id for h in sre_hits if h.score > 0], [11])
+        self.assertIn("sre", sre_hits[0].matched_terms)
+
+        data_hits = idx.search("data engineer spark kafka")
+        self.assertEqual(data_hits[0].doc_id, 12)
+        self.assertIn("data engineer", data_hits[0].matched_terms)
+
 
 class TestFieldWeightedBM25(unittest.TestCase):
     def test_project_and_experience_evidence_outranks_skills_only_and_coursework(self) -> None:

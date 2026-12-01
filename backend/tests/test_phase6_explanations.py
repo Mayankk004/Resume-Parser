@@ -377,6 +377,72 @@ class TestPhase6ExplanationsAndScores(unittest.TestCase):
         self.assertFalse(resp.is_relative_scoring)
         self.assertIsNone(resp.results_note)
 
+    def test_checkpoint3_fixes_gpa_scale_yoe_and_no_false_role_match(self) -> None:
+        cand_10_scale = _make_resume(
+            1,
+            "Ten Scale",
+            skills={"Backend": ["Python", "FastAPI"]},
+            work_experience=[{"position": "Backend Developer", "duration": "2022 - Present", "description": "Built FastAPI services."}],
+            gpa="8.7",
+        )
+        cand_4_low = _make_resume(
+            2,
+            "Low Four Scale",
+            skills={"Backend": ["Python", "FastAPI"]},
+            work_experience=[{"position": "Backend Engineer", "duration": "2021 - Present", "description": "Built FastAPI services."}],
+            gpa="3.5/4.0",
+        )
+        bm25 = FieldWeightedBM25Index([(1, cand_10_scale), (2, cand_4_low)])
+        chunks = [
+            CandidateChunkScore(
+                resume_id=1,
+                score=0.80,
+                best_chunk_id=1,
+                best_chunk_type="experience",
+                best_chunk_snippet="Built FastAPI services.",
+                best_raw_similarity=0.72,
+                qualifying_chunk_count=1,
+                best_chunk_title="Backend Developer",
+            ),
+            CandidateChunkScore(
+                resume_id=2,
+                score=0.80,
+                best_chunk_id=2,
+                best_chunk_type="experience",
+                best_chunk_snippet="Built FastAPI services.",
+                best_raw_similarity=0.72,
+                qualifying_chunk_count=1,
+                best_chunk_title="Backend Engineer",
+            ),
+        ]
+
+        # 8.7/10 passes 8.5/10 directly on 10.0 scale; 3.5/4.0 fails 3.7/4.0 despite 3.40 linear norm
+        gpa_out = run_fused_search(
+            resumes=[cand_10_scale, cand_4_low],
+            prompt_text="Backend Python engineer with GPA above 3.7/4.0 or 8.5/10",
+            extracted_prompt_info={"skills": ["Python"], "work_experience": ["Backend Engineer"], "gpa": "3.7"},
+            bm25_index=bm25,
+            chunk_candidates=chunks,
+            to_response_fn=_to_resp,
+            top_k=5,
+            config=FusedConfig(as_of_date=date(2026, 12, 1)),
+        )
+        self.assertEqual([r.resume.id for r in gpa_out["results"]], [1])
+        self.assertTrue(any("8.7/10.0 >= 8.5/10.0" in m for m in gpa_out["results"][0].matched_must_haves))
+
+        # Generic developer<->engineer + 10 years experience yields 0 results for Kernel Developer
+        kernel_out = run_fused_search(
+            resumes=[cand_10_scale, cand_4_low],
+            prompt_text="rust kernel developer with 10 years experience",
+            extracted_prompt_info={"skills": ["Rust"], "work_experience": ["Kernel Developer"], "gpa": "0"},
+            bm25_index=bm25,
+            chunk_candidates=chunks,
+            to_response_fn=_to_resp,
+            top_k=5,
+            config=FusedConfig(as_of_date=date(2026, 12, 1)),
+        )
+        self.assertEqual(kernel_out["results"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

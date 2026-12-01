@@ -3,7 +3,7 @@
   "mode": "chunk",
   "eval_as_of_date": "2026-11-30",
   "recall_at_10_note": "Chunk-only retrieves top 100 section chunks by cosine similarity and aggregates per candidate.",
-  "generated_at": "2026-12-01T17:00:46.682602+00:00",
+  "generated_at": "2026-12-01T17:44:24.423097+00:00",
   "label_status": "approved",
   "corpus": {
     "synthetic_count": 35,

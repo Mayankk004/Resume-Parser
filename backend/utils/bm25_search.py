@@ -20,7 +20,7 @@ from utils.config_search import (
     BM25_OKAPI_K1,
     BM25_SKILLS_ONLY_MULTIPLIER,
 )
-from utils.normalizer import decompose_query_v2, normalize_skill_token
+from utils.normalizer import _COURSEWORK_TAG_RE, decompose_query_v2, normalize_skill_token
 from utils.tokenizer import tokenize_tech_text
 
 BM25_FIELDS: Tuple[str, ...] = ("projects", "experience", "titles", "skills", "education", "summary")
@@ -111,17 +111,31 @@ def extract_resume_fields_for_bm25(resume: Resume) -> Dict[str, str]:
     skills_parts: List[str] = []
     coursework_parts: List[str] = []
     raw_skills = resume.skills
+
+    def _route_skill_val(val: Any, is_coursework_cat: bool) -> None:
+        text = str(val or "").strip()
+        if not text:
+            return
+        if is_coursework_cat or _COURSEWORK_TAG_RE.search(text):
+            coursework_parts.append(text)
+        else:
+            skills_parts.append(text)
+
     if isinstance(raw_skills, dict):
         for cat, items in raw_skills.items():
-            target = coursework_parts if "coursework" in str(cat).lower() else skills_parts
+            cw_cat = "coursework" in str(cat).lower()
             if isinstance(items, list):
-                target.extend(str(x) for x in items if x)
+                for x in items:
+                    if x:
+                        _route_skill_val(x, cw_cat)
             elif items:
-                target.append(str(items))
+                _route_skill_val(items, cw_cat)
     elif isinstance(raw_skills, list):
-        skills_parts.extend(str(x) for x in raw_skills if x)
+        for x in raw_skills:
+            if x:
+                _route_skill_val(x, False)
     elif raw_skills:
-        skills_parts.append(str(raw_skills))
+        _route_skill_val(raw_skills, False)
 
     for cert in resume.certifications or []:
         if isinstance(cert, dict):

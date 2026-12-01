@@ -9,16 +9,70 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from models import Resume
 from schemas import ResumeResponse, SearchMatchItem
-from utils.config_search import get_search_mode, get_unknown_field_policy
+from utils.config_search import BM25_STOPWORDS, GENERIC_ROLE_WORDS, get_search_mode, get_unknown_field_policy
 from utils.normalizer import (
     SKILL_ALIASES,
+    _iter_skill_strings,
     compute_phase2_fields,
     decompose_query_v2,
+    evaluate_gpa_against_requirement,
     extract_canonical_skills_from_text,
     extract_evidenced_skills,
     normalize_skill_token,
 )
 from utils.parser_helpers import flatten_to_tokens
+
+_SPECIFIC_SINGLE_ROLE_DISCIPLINES: Set[str] = {
+    "backend", "frontend", "fullstack", "full-stack", "devops", "sre",
+    "kernel", "mobile", "ios", "android", "embedded", "firmware",
+    "security", "platform", "qa", "cloud",
+}
+
+
+def match_role_or_phrase_criterion(req_clean: str, target_pool: Set[str]) -> Tuple[Optional[bool], float]:
+    """Match a work_experience/project/certification phrase without false generic-role overlap.
+
+    Returns:
+      - (None, 0.0): requirement contains only generic role words (skip so it neither matches nor dilutes score).
+      - (True, weight): full or valid specific-discipline match.
+      - (False, partial): partial domain overlap (only >= 2 non-generic words) or 0.0 for no match.
+    """
+    norm_req = normalize_skill_token(req_clean)
+    lower_req = req_clean.strip().lower()
+    raw_words = [normalize_skill_token(w) for w in re.findall(r"[a-z0-9+#.]{2,}", lower_req)]
+    core_words = [
+        w for w in raw_words
+        if w and w not in GENERIC_ROLE_WORDS and w not in BM25_STOPWORDS
+    ]
+    if not core_words:
+        return None, 0.0
+
+    if lower_req in ("site reliability engineer", "site reliability") and "sre" in target_pool:
+        return True, 1.0
+    if lower_req == "sre" and (
+        "sre" in target_pool
+        or "site_reliability_engineer" in target_pool
+        or "site reliability engineer" in target_pool
+    ):
+        return True, 1.0
+
+    underscored = norm_req.replace(" ", "_")
+    if norm_req in target_pool or lower_req in target_pool or underscored in target_pool:
+        return True, 1.0
+
+    if len(core_words) == 1:
+        token = core_words[0]
+        if token in _SPECIFIC_SINGLE_ROLE_DISCIPLINES and token in target_pool:
+            return True, 0.85
+        return False, 0.0
+
+    hits = sum(1 for w in core_words if w in target_pool)
+    if hits >= len(core_words):
+        return True, 1.0
+    if hits >= 2:
+        frac = hits / len(core_words)
+        return False, 0.5 * frac
+    return False, 0.0
 
 
 def _resume_to_dict(resume: Resume) -> Dict[str, Any]:
@@ -33,36 +87,19 @@ def _resume_to_dict(resume: Resume) -> Dict[str, Any]:
 
 
 def _normalized_tokens(value: Any) -> Set[str]:
-    """Flatten tokens and expand any skill alias variants and title synonyms."""
+    """Flatten tokens and expand skill alias variants without conflating generic developer/engineer roles."""
     raw = flatten_to_tokens(value)
     out = set(raw)
-    role_synonyms = {
-        "developer": "engineer",
-        "engineer": "developer",
-        "swe": "software engineer",
-        "sde": "software engineer",
-    }
     for tok in raw:
         norm = normalize_skill_token(tok)
         if norm:
             out.add(norm)
-        if tok in role_synonyms:
-            out.add(role_synonyms[tok])
-        if "developer" in tok:
-            out.add(tok.replace("developer", "engineer"))
-        if "engineer" in tok:
-            out.add(tok.replace("engineer", "developer"))
     return out
 
 
 def _skills_non_coursework_tokens(skills_field: Any) -> Set[str]:
-    if isinstance(skills_field, dict):
-        filtered = {
-            k: v for k, v in skills_field.items()
-            if "coursework" not in str(k).lower()
-        }
-        return _normalized_tokens(filtered)
-    return _normalized_tokens(skills_field)
+    cleaned = list(_iter_skill_strings(skills_field, include_coursework=False))
+    return _normalized_tokens(cleaned)
 
 
 def get_resume_phase2_fields(
@@ -128,14 +165,20 @@ def evaluate_must_have_filters(
             why_excluded.append(f"years_of_experience {yoe:.1f}y < minimum {min_years:g}y")
 
     min_gpa = must.get("min_gpa_normalized")
+    min_gpa_by_scale = must.get("min_gpa_by_scale") or {}
     if min_gpa is not None:
         gpa_norm = p2.get("gpa_normalized")
+        cand_scale = p2.get("gpa_scale")
         if gpa_norm is None:
             unknown_fields.append("gpa_normalized")
             if unknown_policy == "exclude":
                 why_excluded.append(f"Unknown gpa_normalized (minimum required: {min_gpa:.2f}/4.0)")
-        elif gpa_norm < float(min_gpa):
-            why_excluded.append(f"gpa_normalized {gpa_norm:.2f}/4.0 < minimum {min_gpa:.2f}/4.0")
+        else:
+            gpa_ok, _, gpa_reason = evaluate_gpa_against_requirement(
+                gpa_norm, cand_scale, float(min_gpa), min_gpa_by_scale=min_gpa_by_scale
+            )
+            if not gpa_ok:
+                why_excluded.append(gpa_reason)
 
     return (len(why_excluded) == 0), why_excluded, unknown_fields, p2
 
@@ -221,22 +264,19 @@ def score_candidate_v2(
             req_clean = str(req).strip()
             if not req_clean:
                 continue
-            norm_req = normalize_skill_token(req_clean)
-            total_criteria += 1.0
-            if field_name == "projects" and not (resume.projects or []):
-                # Candidate has no listed projects at all -> 0 project credit
-                continue
             target_pool = project_tokens if field_name == "projects" else all_searchable_no_coursework
-            if norm_req in target_pool or req_clean.lower() in target_pool:
-                criteria_hits += 1.0
+            if field_name == "projects" and not (resume.projects or []):
+                total_criteria += 1.0
+                continue
+            is_full, weight = match_role_or_phrase_criterion(req_clean, target_pool)
+            if is_full is None:
+                continue
+            total_criteria += 1.0
+            criteria_hits += weight
+            if is_full:
+                norm_req = normalize_skill_token(req_clean)
                 if norm_req not in {c.lower() for c in matched_criteria}:
                     matched_criteria.append(req_clean)
-            else:
-                words = [normalize_skill_token(w) for w in re.findall(r"[a-z0-9+#.]{2,}", req_clean.lower())]
-                if len(words) >= 2:
-                    frac = sum(1 for w in words if w in target_pool) / len(words)
-                    if frac > 0:
-                        criteria_hits += 0.5 * frac
 
     # Normalized YoE scoring & unknown penalty
     target_yoe = must.get("min_years") if must.get("min_years") is not None else nice.get("min_years")
@@ -259,6 +299,11 @@ def score_candidate_v2(
         if must.get("min_gpa_normalized") is not None
         else nice.get("min_gpa_normalized")
     )
+    target_gpa_by_scale = (
+        must.get("min_gpa_by_scale")
+        if must.get("min_gpa_normalized") is not None
+        else nice.get("min_gpa_by_scale")
+    ) or {}
     gpa_penalty = 0.0
     gpa_tie_bonus = 0.0
     if target_gpa is not None:
@@ -270,16 +315,20 @@ def score_candidate_v2(
                 unknown_fields.append("gpa_normalized")
             gpa_penalty = 15.0
             matched_criteria.append("GPA: unknown/ambiguous scale (penalized)")
-        elif cand_gpa >= float(target_gpa):
-            criteria_hits += 1.0
-            gpa_tie_bonus = min(3.0, (cand_gpa - float(target_gpa)) * 4.0)
-            matched_criteria.append(f"GPA {cand_gpa:.2f}/4.0 ({cand_scale}) >= {float(target_gpa):.2f}")
+        else:
+            gpa_ok, excess_4, gpa_lbl = evaluate_gpa_against_requirement(
+                cand_gpa, cand_scale, float(target_gpa), min_gpa_by_scale=target_gpa_by_scale
+            )
+            if gpa_ok:
+                criteria_hits += 1.0
+                gpa_tie_bonus = min(3.0, max(0.0, excess_4) * 4.0)
+                matched_criteria.append(f"GPA {gpa_lbl}")
 
     # Direct normalized prompt overlap (using aliases so python3<->python, postgres<->postgresql)
     stop_words = {
-        "with", "and", "for", "the", "looking", "candidate", "developer", "engineer",
+        "with", "and", "for", "the", "looking", "candidate",
         "years", "year", "minimum", "required", "must", "experience", "using", "above", "equivalent",
-    }
+    } | set(GENERIC_ROLE_WORDS)
     prompt_words = {
         normalize_skill_token(w)
         for w in re.findall(r"[a-z0-9+#.]{2,}", (prompt_text or "").lower())

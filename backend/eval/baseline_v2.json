@@ -3,7 +3,7 @@
   "mode": "v2",
   "eval_as_of_date": "2026-11-30",
   "recall_at_10_note": "Recall@10 is measured on the Stage-1 cosine LIMIT 10 pre-filter (applied after hard filters in v2); any candidate outside Stage-1 top 10 cannot be recovered in Stage-2.",
-  "generated_at": "2026-12-01T17:00:41.872070+00:00",
+  "generated_at": "2026-12-01T17:44:19.299993+00:00",
   "label_status": "approved",
   "corpus": {
     "synthetic_count": 35,
@@ -15,15 +15,15 @@
     "all": {
       "synthetic": {
         "query_count": 24,
-        "mean_ndcg_at_5": 0.9524,
-        "mean_ndcg_at_10": 0.9565,
+        "mean_ndcg_at_5": 0.9581,
+        "mean_ndcg_at_10": 0.9583,
         "mean_mrr": 1.0,
-        "mean_recall_at_10": 0.9266,
+        "mean_recall_at_10": 0.9304,
         "mean_known_good_in_top_5": 1.0,
-        "total_grade0_in_top_5": 42,
-        "mean_grade0_in_top_5": 1.75,
-        "total_grade0_returned": 135,
-        "mean_grade0_returned": 5.625,
+        "total_grade0_in_top_5": 41,
+        "mean_grade0_in_top_5": 1.7083,
+        "total_grade0_returned": 134,
+        "mean_grade0_returned": 5.5833,
         "mean_returned_count": 9.75
       },
       "combined": {
@@ -37,8 +37,8 @@
     "dev": {
       "synthetic": {
         "query_count": 12,
-        "mean_ndcg_at_5": 0.9528,
-        "mean_ndcg_at_10": 0.9536,
+        "mean_ndcg_at_5": 0.9501,
+        "mean_ndcg_at_10": 0.951,
         "mean_mrr": 1.0,
         "mean_recall_at_10": 0.9389,
         "mean_known_good_in_top_5": 1.0,
@@ -49,9 +49,9 @@
         "mean_returned_count": 9.92
       },
       "combined": {
-        "mean_p_at_min5_rel": 0.9833,
-        "total_grade0_in_top_5": 14,
-        "mean_grade0_in_top_5": 1.1667,
+        "mean_p_at_min5_rel": 0.9667,
+        "total_grade0_in_top_5": 15,
+        "mean_grade0_in_top_5": 1.25,
         "total_grade0_returned": 56,
         "mean_grade0_returned": 4.6667
       }
@@ -59,21 +59,21 @@
     "test": {
       "synthetic": {
         "query_count": 12,
-        "mean_ndcg_at_5": 0.952,
-        "mean_ndcg_at_10": 0.9593,
+        "mean_ndcg_at_5": 0.9662,
+        "mean_ndcg_at_10": 0.9657,
         "mean_mrr": 1.0,
-        "mean_recall_at_10": 0.9143,
+        "mean_recall_at_10": 0.9219,
         "mean_known_good_in_top_5": 1.0,
-        "total_grade0_in_top_5": 21,
-        "mean_grade0_in_top_5": 1.75,
-        "total_grade0_returned": 66,
-        "mean_grade0_returned": 5.5,
+        "total_grade0_in_top_5": 20,
+        "mean_grade0_in_top_5": 1.6667,
+        "total_grade0_returned": 65,
+        "mean_grade0_returned": 5.4167,
         "mean_returned_count": 9.58
       },
       "combined": {
-        "mean_p_at_min5_rel": 0.9083,
-        "total_grade0_in_top_5": 11,
-        "mean_grade0_in_top_5": 0.9167,
+        "mean_p_at_min5_rel": 0.925,
+        "total_grade0_in_top_5": 10,
+        "mean_grade0_in_top_5": 0.8333,
         "total_grade0_returned": 54,
         "mean_grade0_returned": 4.5
       }
@@ -195,7 +195,7 @@
       "trap_type": "gpa_scale_ambiguous_python_backend",
       "rule": "ranked_below",
       "passed": true,
-      "detail": "syn_09 (#1) > syn_35 (#9)",
+      "detail": "syn_09 (#1) > syn_35 (#8)",
       "description": "Python backend dev with ambiguous GPA 4.2 (syn_35) must NOT outrank verified 3.92/4.0 Python backend dev (syn_09)."
     },
     {
@@ -205,7 +205,7 @@
       "trap_type": "gpa_scale_ambiguous_python_backend",
       "rule": "ranked_below",
       "passed": true,
-      "detail": "syn_10 (#6) > syn_35 (#9)",
+      "detail": "syn_10 (#5) > syn_35 (#8)",
       "description": "Python backend dev with ambiguous GPA 4.2 (syn_35) must NOT outrank verified 9.1/10.0 Python backend dev (syn_10)."
     },
     {
@@ -235,7 +235,7 @@
       "trap_type": "missing_unparseable_yoe",
       "rule": "in_top_k",
       "passed": true,
-      "detail": "syn_06 ranked #4 (<= 10)",
+      "detail": "syn_06 ranked #3 (<= 10)",
       "description": "Strong backend engineer with missing/unparseable dates (syn_06) must be retrieved on non-YoE query."
     },
     {
@@ -275,7 +275,7 @@
       "trap_type": "alias_variants_reverse",
       "rule": "in_top_k",
       "passed": true,
-      "detail": "syn_09 ranked #3 (<= 10)",
+      "detail": "syn_09 ranked #5 (<= 10)",
       "description": "Canonical Python/PostgreSQL resume (syn_09) must appear in top 10 when query uses aliases (python3, postgres) (k=10 since 6+ docs share grade 2)."
     },
     {
@@ -340,7 +340,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -348,6 +349,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [],
           "education": [],
           "certifications": [],
@@ -632,7 +634,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -646,6 +649,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Senior AI Engineer"
           ],
@@ -690,7 +694,7 @@
             "grade": 2,
             "match_score": 72.5,
             "semantic_score": 75.8,
-            "keyword_score": 18,
+            "keyword_score": 17,
             "trap_tags": [
               "deep_multi_project_rag"
             ],
@@ -703,7 +707,7 @@
           {
             "eval_id": "syn_31",
             "grade": 1,
-            "match_score": 62.5,
+            "match_score": 61.3,
             "semantic_score": 70.2,
             "keyword_score": 13,
             "trap_tags": [
@@ -718,7 +722,7 @@
           {
             "eval_id": "syn_02",
             "grade": 2,
-            "match_score": 60.6,
+            "match_score": 59.5,
             "semantic_score": 71.8,
             "keyword_score": 9,
             "trap_tags": [
@@ -733,7 +737,7 @@
           {
             "eval_id": "syn_13",
             "grade": 0,
-            "match_score": 53.7,
+            "match_score": 52.6,
             "semantic_score": 67.0,
             "keyword_score": 9,
             "trap_tags": [
@@ -748,7 +752,7 @@
           {
             "eval_id": "syn_14",
             "grade": 0,
-            "match_score": 51.5,
+            "match_score": 50.4,
             "semantic_score": 66.5,
             "keyword_score": 7,
             "trap_tags": [
@@ -763,7 +767,7 @@
           {
             "eval_id": "syn_07",
             "grade": 1,
-            "match_score": 48.7,
+            "match_score": 47.6,
             "semantic_score": 71.2,
             "keyword_score": 7,
             "trap_tags": [
@@ -778,9 +782,9 @@
           {
             "eval_id": "syn_19",
             "grade": 0,
-            "match_score": 40.4,
+            "match_score": 37.5,
             "semantic_score": 65.4,
-            "keyword_score": 5,
+            "keyword_score": 4,
             "trap_tags": [
               "senior_python_backend"
             ],
@@ -793,7 +797,7 @@
           {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 38.3,
+            "match_score": 37.2,
             "semantic_score": 66.0,
             "keyword_score": 3,
             "trap_tags": [
@@ -808,7 +812,7 @@
           {
             "eval_id": "syn_09",
             "grade": 0,
-            "match_score": 38.0,
+            "match_score": 36.9,
             "semantic_score": 65.4,
             "keyword_score": 3,
             "trap_tags": [
@@ -823,7 +827,7 @@
           {
             "eval_id": "syn_30",
             "grade": 0,
-            "match_score": 31.0,
+            "match_score": 29.9,
             "semantic_score": 65.0,
             "keyword_score": 1,
             "trap_tags": [
@@ -874,13 +878,13 @@
             "grade": 2,
             "match_score": 72.5,
             "semantic_score": 75.8,
-            "keyword_score": 18
+            "keyword_score": 17
           },
           {
             "eval_id": "db:10",
             "source": "db",
             "grade": 2,
-            "match_score": 69.0,
+            "match_score": 66.8,
             "semantic_score": 66.1,
             "keyword_score": 15
           },
@@ -888,7 +892,7 @@
             "eval_id": "syn_31",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 62.5,
+            "match_score": 61.3,
             "semantic_score": 70.2,
             "keyword_score": 13
           },
@@ -896,7 +900,7 @@
             "eval_id": "syn_02",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 60.6,
+            "match_score": 59.5,
             "semantic_score": 71.8,
             "keyword_score": 9
           },
@@ -904,7 +908,7 @@
             "eval_id": "db:5",
             "source": "db",
             "grade": 2,
-            "match_score": 58.3,
+            "match_score": 56.0,
             "semantic_score": 70.6,
             "keyword_score": 12
           }
@@ -937,7 +941,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -949,6 +954,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Backend Engineer"
           ],
@@ -980,8 +986,8 @@
         "top5_ids": [
           "syn_35",
           "syn_15",
-          "syn_09",
           "syn_06",
+          "syn_09",
           "syn_19"
         ],
         "excluded_ids": [],
@@ -1017,6 +1023,21 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_06",
+            "grade": 2,
+            "match_score": 90.1,
+            "semantic_score": 73.1,
+            "keyword_score": 16,
+            "trap_tags": [
+              "missing_unparseable_yoe"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_09",
             "grade": 2,
             "match_score": 89.0,
@@ -1032,24 +1053,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_06",
-            "grade": 2,
-            "match_score": 86.9,
-            "semantic_score": 73.1,
-            "keyword_score": 16,
-            "trap_tags": [
-              "missing_unparseable_yoe"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_19",
             "grade": 2,
-            "match_score": 84.0,
+            "match_score": 87.2,
             "semantic_score": 72.1,
             "keyword_score": 14,
             "trap_tags": [
@@ -1064,7 +1070,7 @@
           {
             "eval_id": "syn_08",
             "grade": 2,
-            "match_score": 83.5,
+            "match_score": 86.7,
             "semantic_score": 70.9,
             "keyword_score": 14,
             "trap_tags": [
@@ -1079,7 +1085,7 @@
           {
             "eval_id": "syn_10",
             "grade": 1,
-            "match_score": 78.1,
+            "match_score": 75.8,
             "semantic_score": 70.7,
             "keyword_score": 11,
             "trap_tags": [
@@ -1094,7 +1100,7 @@
           {
             "eval_id": "syn_01",
             "grade": 1,
-            "match_score": 73.4,
+            "match_score": 71.1,
             "semantic_score": 65.7,
             "keyword_score": 9,
             "trap_tags": [
@@ -1109,7 +1115,7 @@
           {
             "eval_id": "syn_11",
             "grade": 1,
-            "match_score": 62.9,
+            "match_score": 66.1,
             "semantic_score": 68.5,
             "keyword_score": 8,
             "trap_tags": [
@@ -1150,8 +1156,8 @@
           "syn_35",
           "db:3",
           "syn_15",
-          "syn_09",
-          "syn_06"
+          "syn_06",
+          "syn_09"
         ],
         "top5_scored": [
           {
@@ -1179,20 +1185,20 @@
             "keyword_score": 16
           },
           {
+            "eval_id": "syn_06",
+            "source": "synthetic",
+            "grade": 2,
+            "match_score": 90.1,
+            "semantic_score": 73.1,
+            "keyword_score": 16
+          },
+          {
             "eval_id": "syn_09",
             "source": "synthetic",
             "grade": 2,
             "match_score": 89.0,
             "semantic_score": 73.1,
             "keyword_score": 14
-          },
-          {
-            "eval_id": "syn_06",
-            "source": "synthetic",
-            "grade": 2,
-            "match_score": 86.9,
-            "semantic_score": 73.1,
-            "keyword_score": 16
           }
         ]
       }
@@ -1220,7 +1226,8 @@
         "must_have": {
           "skills": [],
           "min_years": 3.0,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -1229,6 +1236,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Backend engineer"
           ],
@@ -1245,7 +1253,7 @@
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
-          "ndcg_at_10": 0.9478,
+          "ndcg_at_10": 0.9489,
           "mrr": 1.0,
           "recall_at_10": 0.8,
           "known_good_in_top_5": 1.0,
@@ -1324,7 +1332,7 @@
           {
             "eval_id": "syn_19",
             "grade": 2,
-            "match_score": 80.8,
+            "match_score": 85.6,
             "semantic_score": 67.4,
             "keyword_score": 8,
             "trap_tags": [
@@ -1339,7 +1347,7 @@
           {
             "eval_id": "syn_08",
             "grade": 2,
-            "match_score": 80.1,
+            "match_score": 84.9,
             "semantic_score": 65.7,
             "keyword_score": 8,
             "trap_tags": [
@@ -1352,13 +1360,13 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_10",
+            "eval_id": "syn_11",
             "grade": 2,
-            "match_score": 75.9,
-            "semantic_score": 65.5,
-            "keyword_score": 7,
+            "match_score": 80.0,
+            "semantic_score": 63.6,
+            "keyword_score": 5,
             "trap_tags": [
-              "gpa_scale_10_high"
+              "gpa_scale_4_low"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -1367,13 +1375,13 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_11",
+            "eval_id": "syn_10",
             "grade": 2,
-            "match_score": 75.2,
-            "semantic_score": 63.6,
-            "keyword_score": 5,
+            "match_score": 72.5,
+            "semantic_score": 65.5,
+            "keyword_score": 7,
             "trap_tags": [
-              "gpa_scale_4_low"
+              "gpa_scale_10_high"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -1397,24 +1405,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_25",
-            "grade": 0,
-            "match_score": 59.5,
-            "semantic_score": 62.1,
-            "keyword_score": 3,
-            "trap_tags": [
-              "node_react_fullstack"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_06",
             "grade": 1,
-            "match_score": 54.4,
+            "match_score": 59.2,
             "semantic_score": 65.9,
             "keyword_score": 8,
             "trap_tags": [
@@ -1423,6 +1416,21 @@
             "unknown_fields": [
               "years_of_experience"
             ],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_25",
+            "grade": 0,
+            "match_score": 56.0,
+            "semantic_score": 62.1,
+            "keyword_score": 3,
+            "trap_tags": [
+              "node_react_fullstack"
+            ],
+            "unknown_fields": [],
             "matched_terms_by_field": {},
             "skills_list_only_evidence": false,
             "best_chunk_id": null,
@@ -1482,7 +1490,7 @@
             "eval_id": "syn_19",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 80.8,
+            "match_score": 85.6,
             "semantic_score": 67.4,
             "keyword_score": 8
           }
@@ -1514,7 +1522,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -1526,6 +1535,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Senior Frontend Engineer"
           ],
@@ -1556,19 +1566,19 @@
         "num_relevant": 3,
         "top5_ids": [
           "syn_21",
-          "syn_25",
           "syn_16",
-          "syn_02",
-          "syn_22"
+          "syn_25",
+          "syn_22",
+          "syn_02"
         ],
         "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_21",
             "grade": 2,
-            "match_score": 86.3,
+            "match_score": 85.7,
             "semantic_score": 71.1,
-            "keyword_score": 13,
+            "keyword_score": 12,
             "trap_tags": [
               "senior_react_frontend"
             ],
@@ -1579,24 +1589,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_25",
-            "grade": 1,
-            "match_score": 75.6,
-            "semantic_score": 66.8,
-            "keyword_score": 11,
-            "trap_tags": [
-              "node_react_fullstack"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_16",
             "grade": 1,
-            "match_score": 69.7,
+            "match_score": 74.5,
             "semantic_score": 65.4,
             "keyword_score": 11,
             "trap_tags": [
@@ -1609,13 +1604,13 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_02",
-            "grade": 0,
-            "match_score": 44.0,
-            "semantic_score": 61.8,
-            "keyword_score": 2,
+            "eval_id": "syn_25",
+            "grade": 1,
+            "match_score": 74.0,
+            "semantic_score": 66.8,
+            "keyword_score": 11,
             "trap_tags": [
-              "deep_multi_project_rag"
+              "node_react_fullstack"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -1626,7 +1621,7 @@
           {
             "eval_id": "syn_22",
             "grade": 0,
-            "match_score": 43.9,
+            "match_score": 48.6,
             "semantic_score": 66.4,
             "keyword_score": 5,
             "trap_tags": [
@@ -1639,26 +1634,11 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_28",
+            "eval_id": "syn_02",
             "grade": 0,
-            "match_score": 32.1,
-            "semantic_score": 63.1,
-            "keyword_score": 1,
-            "trap_tags": [
-              "ios_mobile"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_01",
-            "grade": 0,
-            "match_score": 31.9,
-            "semantic_score": 62.7,
-            "keyword_score": 1,
+            "match_score": 42.5,
+            "semantic_score": 61.8,
+            "keyword_score": 2,
             "trap_tags": [
               "deep_multi_project_rag"
             ],
@@ -1669,24 +1649,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_08",
-            "grade": 0,
-            "match_score": 31.8,
-            "semantic_score": 61.2,
-            "keyword_score": 2,
-            "trap_tags": [
-              "overlapping_roles_yoe"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_03",
             "grade": 0,
-            "match_score": 30.3,
+            "match_score": 28.8,
             "semantic_score": 62.6,
             "keyword_score": 1,
             "trap_tags": [
@@ -1701,7 +1666,7 @@
           {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 30.0,
+            "match_score": 28.5,
             "semantic_score": 62.0,
             "keyword_score": 1,
             "trap_tags": [
@@ -1712,20 +1677,65 @@
             "skills_list_only_evidence": false,
             "best_chunk_id": null,
             "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_28",
+            "grade": 0,
+            "match_score": 28.4,
+            "semantic_score": 63.1,
+            "keyword_score": 0,
+            "trap_tags": [
+              "ios_mobile"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_01",
+            "grade": 0,
+            "match_score": 28.2,
+            "semantic_score": 62.7,
+            "keyword_score": 0,
+            "trap_tags": [
+              "deep_multi_project_rag"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_08",
+            "grade": 0,
+            "match_score": 28.1,
+            "semantic_score": 61.2,
+            "keyword_score": 1,
+            "trap_tags": [
+              "overlapping_roles_yoe"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
           {
-            "eval_id": "syn_02",
+            "eval_id": "syn_22",
             "trap_tags": [
-              "deep_multi_project_rag"
+              "vue_angular_frontend_partial"
             ],
             "grade": 0
           },
           {
-            "eval_id": "syn_22",
+            "eval_id": "syn_02",
             "trap_tags": [
-              "vue_angular_frontend_partial"
+              "deep_multi_project_rag"
             ],
             "grade": 0
           }
@@ -1739,50 +1749,50 @@
         "grade0_returned": 4,
         "returned_count": 10,
         "top5_ids": [
-          "syn_21",
           "db:4",
-          "syn_25",
+          "syn_21",
           "syn_16",
+          "syn_25",
           "db:10"
         ],
         "top5_scored": [
           {
-            "eval_id": "syn_21",
-            "source": "synthetic",
-            "grade": 2,
-            "match_score": 86.3,
-            "semantic_score": 71.1,
-            "keyword_score": 13
-          },
-          {
             "eval_id": "db:4",
             "source": "db",
             "grade": 2,
-            "match_score": 82.5,
+            "match_score": 87.3,
             "semantic_score": 70.8,
             "keyword_score": 15
           },
           {
-            "eval_id": "syn_25",
+            "eval_id": "syn_21",
             "source": "synthetic",
-            "grade": 1,
-            "match_score": 75.6,
-            "semantic_score": 66.8,
-            "keyword_score": 11
+            "grade": 2,
+            "match_score": 85.7,
+            "semantic_score": 71.1,
+            "keyword_score": 12
           },
           {
             "eval_id": "syn_16",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 69.7,
+            "match_score": 74.5,
             "semantic_score": 65.4,
+            "keyword_score": 11
+          },
+          {
+            "eval_id": "syn_25",
+            "source": "synthetic",
+            "grade": 1,
+            "match_score": 74.0,
+            "semantic_score": 66.8,
             "keyword_score": 11
           },
           {
             "eval_id": "db:10",
             "source": "db",
             "grade": 1,
-            "match_score": 57.2,
+            "match_score": 55.7,
             "semantic_score": 62.8,
             "keyword_score": 8
           }
@@ -1814,7 +1824,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -1825,6 +1836,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Full Stack Engineer"
           ],
@@ -1894,7 +1906,7 @@
           {
             "eval_id": "syn_14",
             "grade": 0,
-            "match_score": 60.1,
+            "match_score": 67.4,
             "semantic_score": 64.0,
             "keyword_score": 5,
             "trap_tags": [
@@ -1909,7 +1921,7 @@
           {
             "eval_id": "syn_21",
             "grade": 0,
-            "match_score": 55.2,
+            "match_score": 53.3,
             "semantic_score": 67.0,
             "keyword_score": 6,
             "trap_tags": [
@@ -1924,7 +1936,7 @@
           {
             "eval_id": "syn_22",
             "grade": 0,
-            "match_score": 51.1,
+            "match_score": 49.3,
             "semantic_score": 64.2,
             "keyword_score": 4,
             "trap_tags": [
@@ -1939,7 +1951,7 @@
           {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 42.9,
+            "match_score": 41.1,
             "semantic_score": 65.5,
             "keyword_score": 3,
             "trap_tags": [
@@ -1954,7 +1966,7 @@
           {
             "eval_id": "syn_19",
             "grade": 0,
-            "match_score": 42.5,
+            "match_score": 40.6,
             "semantic_score": 64.5,
             "keyword_score": 3,
             "trap_tags": [
@@ -1969,7 +1981,7 @@
           {
             "eval_id": "syn_09",
             "grade": 0,
-            "match_score": 42.5,
+            "match_score": 40.6,
             "semantic_score": 64.5,
             "keyword_score": 3,
             "trap_tags": [
@@ -1984,7 +1996,7 @@
           {
             "eval_id": "syn_08",
             "grade": 0,
-            "match_score": 42.4,
+            "match_score": 40.5,
             "semantic_score": 64.3,
             "keyword_score": 3,
             "trap_tags": [
@@ -1999,7 +2011,7 @@
           {
             "eval_id": "syn_06",
             "grade": 0,
-            "match_score": 42.2,
+            "match_score": 40.4,
             "semantic_score": 64.0,
             "keyword_score": 3,
             "trap_tags": [
@@ -2071,7 +2083,7 @@
             "eval_id": "db:9",
             "source": "db",
             "grade": 2,
-            "match_score": 84.6,
+            "match_score": 90.1,
             "semantic_score": 69.9,
             "keyword_score": 14
           },
@@ -2079,7 +2091,7 @@
             "eval_id": "db:4",
             "source": "db",
             "grade": 1,
-            "match_score": 63.2,
+            "match_score": 61.4,
             "semantic_score": 65.2,
             "keyword_score": 7
           },
@@ -2087,7 +2099,7 @@
             "eval_id": "syn_21",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 55.2,
+            "match_score": 53.3,
             "semantic_score": 67.0,
             "keyword_score": 6
           }
@@ -2120,7 +2132,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -2132,6 +2145,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Site Reliability Engineer"
           ],
@@ -2172,7 +2186,7 @@
           {
             "eval_id": "syn_26",
             "grade": 2,
-            "match_score": 75.5,
+            "match_score": 80.1,
             "semantic_score": 68.2,
             "keyword_score": 14,
             "trap_tags": [
@@ -2202,7 +2216,7 @@
           {
             "eval_id": "syn_08",
             "grade": 1,
-            "match_score": 63.6,
+            "match_score": 62.1,
             "semantic_score": 60.7,
             "keyword_score": 9,
             "trap_tags": [
@@ -2217,7 +2231,7 @@
           {
             "eval_id": "syn_18",
             "grade": 2,
-            "match_score": 57.3,
+            "match_score": 55.8,
             "semantic_score": 62.9,
             "keyword_score": 8,
             "trap_tags": [
@@ -2232,7 +2246,7 @@
           {
             "eval_id": "syn_10",
             "grade": 0,
-            "match_score": 43.0,
+            "match_score": 41.5,
             "semantic_score": 59.6,
             "keyword_score": 2,
             "trap_tags": [
@@ -2247,7 +2261,7 @@
           {
             "eval_id": "syn_12",
             "grade": 0,
-            "match_score": 37.9,
+            "match_score": 36.4,
             "semantic_score": 59.1,
             "keyword_score": 3,
             "trap_tags": [
@@ -2262,7 +2276,7 @@
           {
             "eval_id": "syn_34",
             "grade": 0,
-            "match_score": 35.9,
+            "match_score": 34.4,
             "semantic_score": 60.1,
             "keyword_score": 1,
             "trap_tags": [
@@ -2277,7 +2291,7 @@
           {
             "eval_id": "syn_09",
             "grade": 0,
-            "match_score": 35.6,
+            "match_score": 34.1,
             "semantic_score": 59.5,
             "keyword_score": 1,
             "trap_tags": [
@@ -2292,7 +2306,7 @@
           {
             "eval_id": "syn_29",
             "grade": 0,
-            "match_score": 29.0,
+            "match_score": 27.5,
             "semantic_score": 59.7,
             "keyword_score": 1,
             "trap_tags": [
@@ -2307,7 +2321,7 @@
           {
             "eval_id": "syn_28",
             "grade": 0,
-            "match_score": 28.3,
+            "match_score": 26.7,
             "semantic_score": 59.4,
             "keyword_score": 0,
             "trap_tags": [
@@ -2357,7 +2371,7 @@
             "eval_id": "syn_26",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 75.5,
+            "match_score": 80.1,
             "semantic_score": 68.2,
             "keyword_score": 14
           },
@@ -2373,7 +2387,7 @@
             "eval_id": "syn_08",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 63.6,
+            "match_score": 62.1,
             "semantic_score": 60.7,
             "keyword_score": 9
           },
@@ -2381,7 +2395,7 @@
             "eval_id": "syn_18",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 57.3,
+            "match_score": 55.8,
             "semantic_score": 62.9,
             "keyword_score": 8
           }
@@ -2414,7 +2428,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -2426,6 +2441,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Data Engineer"
           ],
@@ -2466,7 +2482,7 @@
           {
             "eval_id": "syn_23",
             "grade": 2,
-            "match_score": 87.2,
+            "match_score": 82.6,
             "semantic_score": 72.9,
             "keyword_score": 17,
             "trap_tags": [
@@ -2481,7 +2497,7 @@
           {
             "eval_id": "syn_24",
             "grade": 1,
-            "match_score": 52.9,
+            "match_score": 50.7,
             "semantic_score": 67.8,
             "keyword_score": 7,
             "trap_tags": [
@@ -2496,7 +2512,7 @@
           {
             "eval_id": "syn_10",
             "grade": 0,
-            "match_score": 41.1,
+            "match_score": 38.8,
             "semantic_score": 63.3,
             "keyword_score": 4,
             "trap_tags": [
@@ -2511,7 +2527,7 @@
           {
             "eval_id": "syn_12",
             "grade": 0,
-            "match_score": 41.0,
+            "match_score": 38.8,
             "semantic_score": 63.1,
             "keyword_score": 4,
             "trap_tags": [
@@ -2541,7 +2557,7 @@
           {
             "eval_id": "syn_06",
             "grade": 0,
-            "match_score": 31.1,
+            "match_score": 28.8,
             "semantic_score": 62.6,
             "keyword_score": 1,
             "trap_tags": [
@@ -2556,7 +2572,7 @@
           {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 30.7,
+            "match_score": 28.5,
             "semantic_score": 61.9,
             "keyword_score": 1,
             "trap_tags": [
@@ -2571,7 +2587,7 @@
           {
             "eval_id": "syn_07",
             "grade": 0,
-            "match_score": 30.7,
+            "match_score": 28.4,
             "semantic_score": 61.7,
             "keyword_score": 1,
             "trap_tags": [
@@ -2586,7 +2602,7 @@
           {
             "eval_id": "syn_01",
             "grade": 0,
-            "match_score": 30.2,
+            "match_score": 28.0,
             "semantic_score": 62.1,
             "keyword_score": 0,
             "trap_tags": [
@@ -2601,7 +2617,7 @@
           {
             "eval_id": "syn_02",
             "grade": 0,
-            "match_score": 30.0,
+            "match_score": 27.7,
             "semantic_score": 61.6,
             "keyword_score": 0,
             "trap_tags": [
@@ -2665,7 +2681,7 @@
             "eval_id": "syn_23",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 87.2,
+            "match_score": 82.6,
             "semantic_score": 72.9,
             "keyword_score": 17
           },
@@ -2673,7 +2689,7 @@
             "eval_id": "syn_24",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 52.9,
+            "match_score": 50.7,
             "semantic_score": 67.8,
             "keyword_score": 7
           },
@@ -2681,7 +2697,7 @@
             "eval_id": "syn_10",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 41.1,
+            "match_score": 38.8,
             "semantic_score": 63.3,
             "keyword_score": 4
           },
@@ -2689,7 +2705,7 @@
             "eval_id": "syn_12",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 41.0,
+            "match_score": 38.8,
             "semantic_score": 63.1,
             "keyword_score": 4
           }
@@ -2721,7 +2737,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -2733,6 +2750,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "ML Engineer"
           ],
@@ -2773,7 +2791,7 @@
           {
             "eval_id": "syn_31",
             "grade": 2,
-            "match_score": 55.7,
+            "match_score": 53.4,
             "semantic_score": 68.4,
             "keyword_score": 3,
             "trap_tags": [
@@ -2788,7 +2806,7 @@
           {
             "eval_id": "syn_30",
             "grade": 1,
-            "match_score": 53.8,
+            "match_score": 49.2,
             "semantic_score": 65.9,
             "keyword_score": 6,
             "trap_tags": [
@@ -2803,7 +2821,7 @@
           {
             "eval_id": "syn_07",
             "grade": 2,
-            "match_score": 50.8,
+            "match_score": 48.5,
             "semantic_score": 68.5,
             "keyword_score": 5,
             "trap_tags": [
@@ -2818,7 +2836,7 @@
           {
             "eval_id": "syn_01",
             "grade": 1,
-            "match_score": 45.1,
+            "match_score": 40.6,
             "semantic_score": 68.4,
             "keyword_score": 4,
             "trap_tags": [
@@ -2833,41 +2851,11 @@
           {
             "eval_id": "syn_02",
             "grade": 0,
-            "match_score": 32.5,
+            "match_score": 30.2,
             "semantic_score": 65.9,
             "keyword_score": 1,
             "trap_tags": [
               "deep_multi_project_rag"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_09",
-            "grade": 0,
-            "match_score": 29.4,
-            "semantic_score": 60.2,
-            "keyword_score": 0,
-            "trap_tags": [
-              "gpa_scale_4_high"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_23",
-            "grade": 0,
-            "match_score": 29.1,
-            "semantic_score": 59.6,
-            "keyword_score": 0,
-            "trap_tags": [
-              "senior_data_engineer"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -2898,6 +2886,36 @@
             "keyword_score": 0,
             "trap_tags": [
               "short_high_cosine_irrelevant"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_09",
+            "grade": 0,
+            "match_score": 27.1,
+            "semantic_score": 60.2,
+            "keyword_score": 0,
+            "trap_tags": [
+              "gpa_scale_4_high"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_23",
+            "grade": 0,
+            "match_score": 26.8,
+            "semantic_score": 59.6,
+            "keyword_score": 0,
+            "trap_tags": [
+              "senior_data_engineer"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -2942,15 +2960,15 @@
           "db:5",
           "syn_31",
           "syn_30",
-          "db:10",
-          "syn_07"
+          "syn_07",
+          "db:10"
         ],
         "top5_scored": [
           {
             "eval_id": "db:5",
             "source": "db",
             "grade": 2,
-            "match_score": 61.7,
+            "match_score": 57.1,
             "semantic_score": 65.9,
             "keyword_score": 9
           },
@@ -2958,7 +2976,7 @@
             "eval_id": "syn_31",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 55.7,
+            "match_score": 53.4,
             "semantic_score": 68.4,
             "keyword_score": 3
           },
@@ -2966,25 +2984,25 @@
             "eval_id": "syn_30",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 53.8,
+            "match_score": 49.2,
             "semantic_score": 65.9,
             "keyword_score": 6
-          },
-          {
-            "eval_id": "db:10",
-            "source": "db",
-            "grade": 1,
-            "match_score": 53.1,
-            "semantic_score": 61.7,
-            "keyword_score": 8
           },
           {
             "eval_id": "syn_07",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 50.8,
+            "match_score": 48.5,
             "semantic_score": 68.5,
             "keyword_score": 5
+          },
+          {
+            "eval_id": "db:10",
+            "source": "db",
+            "grade": 1,
+            "match_score": 48.5,
+            "semantic_score": 61.7,
+            "keyword_score": 8
           }
         ]
       }
@@ -3013,7 +3031,11 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": 3.0
+          "min_gpa_normalized": 3.4,
+          "min_gpa_by_scale": {
+            "4.0": 3.7,
+            "10.0": 8.5
+          }
         },
         "nice_to_have": {
           "skills": [
@@ -3022,6 +3044,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Backend Engineer",
             "Python Engineer"
@@ -3038,28 +3061,76 @@
       },
       "synthetic": {
         "metrics": {
-          "ndcg_at_5": 0.8304,
-          "ndcg_at_10": 0.8969,
+          "ndcg_at_5": 1.0,
+          "ndcg_at_10": 0.9723,
           "mrr": 1.0,
-          "recall_at_10": 0.7273,
+          "recall_at_10": 0.8182,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1,
-          "grade0_returned": 2,
+          "grade0_in_top_5": 0,
+          "grade0_returned": 1,
           "returned_count": 10
         },
         "num_relevant": 11,
         "top5_ids": [
           "syn_09",
           "syn_15",
-          "syn_19",
+          "syn_06",
           "syn_08",
-          "syn_06"
+          "syn_10"
         ],
         "excluded_ids": [
           {
+            "eval_id": "syn_19",
+            "reasons": [
+              "gpa_normalized (3.69/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
             "eval_id": "syn_11",
             "reasons": [
-              "gpa_normalized 2.80/4.0 < minimum 3.00/4.0"
+              "gpa_normalized (2.8/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
+            "eval_id": "syn_25",
+            "reasons": [
+              "gpa_normalized (3.66/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
+            "eval_id": "syn_29",
+            "reasons": [
+              "gpa_normalized (8.4/10.0) < minimum 8.5/10.0"
+            ]
+          },
+          {
+            "eval_id": "syn_20",
+            "reasons": [
+              "gpa_normalized (3.45/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
+            "eval_id": "syn_22",
+            "reasons": [
+              "gpa_normalized (3.6/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
+            "eval_id": "syn_05",
+            "reasons": [
+              "gpa_normalized (3.2/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
+            "eval_id": "syn_03",
+            "reasons": [
+              "gpa_normalized (3.65/4.0) < minimum 3.7/4.0"
+            ]
+          },
+          {
+            "eval_id": "syn_32",
+            "reasons": [
+              "gpa_normalized (3.5/4.0) < minimum 3.7/4.0"
             ]
           }
         ],
@@ -3067,7 +3138,7 @@
           {
             "eval_id": "syn_09",
             "grade": 2,
-            "match_score": 85.4,
+            "match_score": 77.8,
             "semantic_score": 70.5,
             "keyword_score": 6,
             "trap_tags": [
@@ -3082,7 +3153,7 @@
           {
             "eval_id": "syn_15",
             "grade": 2,
-            "match_score": 83.7,
+            "match_score": 76.6,
             "semantic_score": 69.8,
             "keyword_score": 6,
             "trap_tags": [
@@ -3095,39 +3166,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_19",
-            "grade": 0,
-            "match_score": 79.3,
-            "semantic_score": 69.6,
-            "keyword_score": 6,
-            "trap_tags": [
-              "senior_python_backend"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_08",
-            "grade": 2,
-            "match_score": 79.3,
-            "semantic_score": 69.4,
-            "keyword_score": 6,
-            "trap_tags": [
-              "overlapping_roles_yoe"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_06",
             "grade": 2,
-            "match_score": 79.3,
+            "match_score": 74.9,
             "semantic_score": 69.3,
             "keyword_score": 6,
             "trap_tags": [
@@ -3140,9 +3181,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_08",
+            "grade": 2,
+            "match_score": 74.8,
+            "semantic_score": 69.4,
+            "keyword_score": 6,
+            "trap_tags": [
+              "overlapping_roles_yoe"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_10",
             "grade": 2,
-            "match_score": 64.4,
+            "match_score": 54.5,
             "semantic_score": 68.8,
             "keyword_score": 3,
             "trap_tags": [
@@ -3157,7 +3213,7 @@
           {
             "eval_id": "syn_31",
             "grade": 1,
-            "match_score": 63.9,
+            "match_score": 53.6,
             "semantic_score": 65.4,
             "keyword_score": 4,
             "trap_tags": [
@@ -3172,7 +3228,7 @@
           {
             "eval_id": "syn_01",
             "grade": 1,
-            "match_score": 61.6,
+            "match_score": 51.1,
             "semantic_score": 66.7,
             "keyword_score": 2,
             "trap_tags": [
@@ -3187,7 +3243,7 @@
           {
             "eval_id": "syn_35",
             "grade": 1,
-            "match_score": 56.5,
+            "match_score": 51.0,
             "semantic_score": 70.7,
             "keyword_score": 6,
             "trap_tags": [
@@ -3202,9 +3258,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_07",
+            "grade": 1,
+            "match_score": 49.7,
+            "semantic_score": 65.3,
+            "keyword_score": 1,
+            "trap_tags": [
+              "missing_unparseable_yoe"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_12",
             "grade": 0,
-            "match_score": 40.6,
+            "match_score": 37.8,
             "semantic_score": 67.2,
             "keyword_score": 3,
             "trap_tags": [
@@ -3219,28 +3290,20 @@
             "best_chunk_type": null
           }
         ],
-        "irrelevant_traps_in_top5": [
-          {
-            "eval_id": "syn_19",
-            "trap_tags": [
-              "senior_python_backend"
-            ],
-            "grade": 0
-          }
-        ]
+        "irrelevant_traps_in_top5": []
       },
       "combined": {
-        "p_at_min5_rel": 0.8,
+        "p_at_min5_rel": 1.0,
         "precision_cutoff": 5,
         "num_relevant": 15,
-        "grade0_in_top_5": 1,
+        "grade0_in_top_5": 0,
         "grade0_returned": 2,
         "returned_count": 10,
         "top5_ids": [
           "syn_09",
           "db:3",
           "syn_15",
-          "syn_19",
+          "syn_06",
           "syn_08"
         ],
         "top5_scored": [
@@ -3248,7 +3311,7 @@
             "eval_id": "syn_09",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 85.4,
+            "match_score": 77.8,
             "semantic_score": 70.5,
             "keyword_score": 6
           },
@@ -3256,7 +3319,7 @@
             "eval_id": "db:3",
             "source": "db",
             "grade": 2,
-            "match_score": 84.5,
+            "match_score": 77.4,
             "semantic_score": 70.9,
             "keyword_score": 6
           },
@@ -3264,23 +3327,23 @@
             "eval_id": "syn_15",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 83.7,
+            "match_score": 76.6,
             "semantic_score": 69.8,
             "keyword_score": 6
           },
           {
-            "eval_id": "syn_19",
+            "eval_id": "syn_06",
             "source": "synthetic",
-            "grade": 0,
-            "match_score": 79.3,
-            "semantic_score": 69.6,
+            "grade": 2,
+            "match_score": 74.9,
+            "semantic_score": 69.3,
             "keyword_score": 6
           },
           {
             "eval_id": "syn_08",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 79.3,
+            "match_score": 74.8,
             "semantic_score": 69.4,
             "keyword_score": 6
           }
@@ -3313,7 +3376,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -3325,6 +3389,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Search Engineer",
             "Relevance Engineer"
@@ -3344,8 +3409,8 @@
       },
       "synthetic": {
         "metrics": {
-          "ndcg_at_5": 1.0,
-          "ndcg_at_10": 1.0,
+          "ndcg_at_5": 0.9925,
+          "ndcg_at_10": 0.9925,
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
@@ -3358,15 +3423,15 @@
           "syn_31",
           "syn_01",
           "syn_07",
-          "syn_02",
-          "syn_13"
+          "syn_13",
+          "syn_02"
         ],
         "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_31",
             "grade": 2,
-            "match_score": 65.3,
+            "match_score": 57.4,
             "semantic_score": 69.9,
             "keyword_score": 12,
             "trap_tags": [
@@ -3381,7 +3446,7 @@
           {
             "eval_id": "syn_01",
             "grade": 2,
-            "match_score": 47.4,
+            "match_score": 41.5,
             "semantic_score": 66.7,
             "keyword_score": 8,
             "trap_tags": [
@@ -3396,7 +3461,7 @@
           {
             "eval_id": "syn_07",
             "grade": 1,
-            "match_score": 41.7,
+            "match_score": 37.7,
             "semantic_score": 63.7,
             "keyword_score": 4,
             "trap_tags": [
@@ -3409,24 +3474,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_02",
-            "grade": 1,
-            "match_score": 38.9,
-            "semantic_score": 63.7,
-            "keyword_score": 1,
-            "trap_tags": [
-              "deep_multi_project_rag"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_13",
             "grade": 0,
-            "match_score": 37.8,
+            "match_score": 35.8,
             "semantic_score": 60.8,
             "keyword_score": 3,
             "trap_tags": [
@@ -3439,28 +3489,13 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_19",
-            "grade": 0,
-            "match_score": 30.8,
-            "semantic_score": 59.8,
-            "keyword_score": 0,
+            "eval_id": "syn_02",
+            "grade": 1,
+            "match_score": 35.0,
+            "semantic_score": 63.7,
+            "keyword_score": 1,
             "trap_tags": [
-              "senior_python_backend"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_09",
-            "grade": 0,
-            "match_score": 30.4,
-            "semantic_score": 58.8,
-            "keyword_score": 0,
-            "trap_tags": [
-              "gpa_scale_4_high"
+              "deep_multi_project_rag"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -3471,11 +3506,26 @@
           {
             "eval_id": "syn_33",
             "grade": 0,
-            "match_score": 30.0,
+            "match_score": 28.0,
             "semantic_score": 59.6,
             "keyword_score": 2,
             "trap_tags": [
               "product_manager_non_swe"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_19",
+            "grade": 0,
+            "match_score": 26.9,
+            "semantic_score": 59.8,
+            "keyword_score": 0,
+            "trap_tags": [
+              "senior_python_backend"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -3512,6 +3562,21 @@
             "skills_list_only_evidence": false,
             "best_chunk_id": null,
             "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_09",
+            "grade": 0,
+            "match_score": 26.5,
+            "semantic_score": 58.8,
+            "keyword_score": 0,
+            "trap_tags": [
+              "gpa_scale_4_high"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -3525,25 +3590,25 @@
         ]
       },
       "combined": {
-        "p_at_min5_rel": 1.0,
+        "p_at_min5_rel": 0.8,
         "precision_cutoff": 5,
         "num_relevant": 6,
-        "grade0_in_top_5": 0,
+        "grade0_in_top_5": 1,
         "grade0_returned": 4,
         "returned_count": 10,
         "top5_ids": [
           "syn_31",
           "syn_01",
-          "db:5",
           "syn_07",
-          "syn_02"
+          "db:5",
+          "syn_13"
         ],
         "top5_scored": [
           {
             "eval_id": "syn_31",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 65.3,
+            "match_score": 57.4,
             "semantic_score": 69.9,
             "keyword_score": 12
           },
@@ -3551,33 +3616,33 @@
             "eval_id": "syn_01",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 47.4,
+            "match_score": 41.5,
             "semantic_score": 66.7,
             "keyword_score": 8
-          },
-          {
-            "eval_id": "db:5",
-            "source": "db",
-            "grade": 2,
-            "match_score": 43.3,
-            "semantic_score": 61.6,
-            "keyword_score": 5
           },
           {
             "eval_id": "syn_07",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 41.7,
+            "match_score": 37.7,
             "semantic_score": 63.7,
             "keyword_score": 4
           },
           {
-            "eval_id": "syn_02",
+            "eval_id": "db:5",
+            "source": "db",
+            "grade": 2,
+            "match_score": 37.4,
+            "semantic_score": 61.6,
+            "keyword_score": 5
+          },
+          {
+            "eval_id": "syn_13",
             "source": "synthetic",
-            "grade": 1,
-            "match_score": 38.9,
-            "semantic_score": 63.7,
-            "keyword_score": 1
+            "grade": 0,
+            "match_score": 35.8,
+            "semantic_score": 60.8,
+            "keyword_score": 3
           }
         ]
       }
@@ -3608,7 +3673,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -3620,6 +3686,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "QA Automation Engineer",
             "SDET"
@@ -3661,7 +3728,7 @@
           {
             "eval_id": "syn_29",
             "grade": 2,
-            "match_score": 79.0,
+            "match_score": 83.0,
             "semantic_score": 70.7,
             "keyword_score": 15,
             "trap_tags": [
@@ -3676,7 +3743,7 @@
           {
             "eval_id": "syn_08",
             "grade": 0,
-            "match_score": 45.9,
+            "match_score": 44.6,
             "semantic_score": 60.2,
             "keyword_score": 7,
             "trap_tags": [
@@ -3691,7 +3758,7 @@
           {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 41.5,
+            "match_score": 40.2,
             "semantic_score": 61.4,
             "keyword_score": 2,
             "trap_tags": [
@@ -3706,7 +3773,7 @@
           {
             "eval_id": "syn_09",
             "grade": 0,
-            "match_score": 41.2,
+            "match_score": 39.9,
             "semantic_score": 60.8,
             "keyword_score": 2,
             "trap_tags": [
@@ -3721,7 +3788,7 @@
           {
             "eval_id": "syn_06",
             "grade": 1,
-            "match_score": 41.1,
+            "match_score": 39.7,
             "semantic_score": 60.4,
             "keyword_score": 2,
             "trap_tags": [
@@ -3736,7 +3803,7 @@
           {
             "eval_id": "syn_21",
             "grade": 0,
-            "match_score": 37.4,
+            "match_score": 36.1,
             "semantic_score": 61.5,
             "keyword_score": 3,
             "trap_tags": [
@@ -3751,26 +3818,11 @@
           {
             "eval_id": "syn_17",
             "grade": 0,
-            "match_score": 35.1,
+            "match_score": 33.8,
             "semantic_score": 61.2,
             "keyword_score": 1,
             "trap_tags": [
               "alias_k8s"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_23",
-            "grade": 0,
-            "match_score": 34.9,
-            "semantic_score": 60.6,
-            "keyword_score": 1,
-            "trap_tags": [
-              "senior_data_engineer"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -3794,9 +3846,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_23",
+            "grade": 0,
+            "match_score": 33.6,
+            "semantic_score": 60.6,
+            "keyword_score": 1,
+            "trap_tags": [
+              "senior_data_engineer"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_28",
             "grade": 0,
-            "match_score": 30.8,
+            "match_score": 28.1,
             "semantic_score": 61.2,
             "keyword_score": 1,
             "trap_tags": [
@@ -3852,7 +3919,7 @@
             "eval_id": "syn_29",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 79.0,
+            "match_score": 83.0,
             "semantic_score": 70.7,
             "keyword_score": 15
           },
@@ -3860,7 +3927,7 @@
             "eval_id": "db:10",
             "source": "db",
             "grade": 0,
-            "match_score": 49.4,
+            "match_score": 46.8,
             "semantic_score": 62.4,
             "keyword_score": 9
           },
@@ -3868,7 +3935,7 @@
             "eval_id": "db:7",
             "source": "db",
             "grade": 0,
-            "match_score": 44.3,
+            "match_score": 43.0,
             "semantic_score": 61.5,
             "keyword_score": 5
           },
@@ -3876,7 +3943,7 @@
             "eval_id": "syn_35",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 41.5,
+            "match_score": 40.2,
             "semantic_score": 61.4,
             "keyword_score": 2
           },
@@ -3884,7 +3951,7 @@
             "eval_id": "syn_21",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 37.4,
+            "match_score": 36.1,
             "semantic_score": 61.5,
             "keyword_score": 3
           }
@@ -3916,7 +3983,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -3926,6 +3994,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Sales Executive",
             "Enterprise B2B SaaS Sales Executive"
@@ -3965,7 +4034,7 @@
           {
             "eval_id": "syn_32",
             "grade": 2,
-            "match_score": 63.8,
+            "match_score": 69.3,
             "semantic_score": 70.4,
             "keyword_score": 7,
             "trap_tags": [
@@ -3995,7 +4064,7 @@
           {
             "eval_id": "syn_16",
             "grade": 0,
-            "match_score": 29.2,
+            "match_score": 28.1,
             "semantic_score": 61.1,
             "keyword_score": 1,
             "trap_tags": [
@@ -4010,7 +4079,7 @@
           {
             "eval_id": "syn_13",
             "grade": 0,
-            "match_score": 29.0,
+            "match_score": 27.9,
             "semantic_score": 60.6,
             "keyword_score": 1,
             "trap_tags": [
@@ -4025,7 +4094,7 @@
           {
             "eval_id": "syn_33",
             "grade": 0,
-            "match_score": 28.6,
+            "match_score": 27.5,
             "semantic_score": 59.7,
             "keyword_score": 1,
             "trap_tags": [
@@ -4040,7 +4109,7 @@
           {
             "eval_id": "syn_24",
             "grade": 0,
-            "match_score": 28.5,
+            "match_score": 27.4,
             "semantic_score": 59.4,
             "keyword_score": 1,
             "trap_tags": [
@@ -4055,7 +4124,7 @@
           {
             "eval_id": "syn_22",
             "grade": 0,
-            "match_score": 28.2,
+            "match_score": 27.1,
             "semantic_score": 58.8,
             "keyword_score": 1,
             "trap_tags": [
@@ -4163,7 +4232,7 @@
             "eval_id": "syn_32",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 63.8,
+            "match_score": 69.3,
             "semantic_score": 70.4,
             "keyword_score": 7
           },
@@ -4171,7 +4240,7 @@
             "eval_id": "db:11",
             "source": "db",
             "grade": 2,
-            "match_score": 61.5,
+            "match_score": 58.8,
             "semantic_score": 67.7,
             "keyword_score": 9
           },
@@ -4195,7 +4264,7 @@
             "eval_id": "syn_16",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 29.2,
+            "match_score": 28.1,
             "semantic_score": 61.1,
             "keyword_score": 1
           }
@@ -4232,7 +4301,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -4245,6 +4315,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Systems Engineer"
           ],
@@ -4280,16 +4351,16 @@
         "top5_ids": [
           "syn_34",
           "syn_30",
+          "syn_01",
           "syn_09",
-          "syn_02",
-          "syn_01"
+          "syn_31"
         ],
         "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_34",
             "grade": 2,
-            "match_score": 50.0,
+            "match_score": 46.9,
             "semantic_score": 69.1,
             "keyword_score": 10,
             "trap_tags": [
@@ -4304,7 +4375,7 @@
           {
             "eval_id": "syn_30",
             "grade": 0,
-            "match_score": 35.4,
+            "match_score": 33.9,
             "semantic_score": 60.3,
             "keyword_score": 3,
             "trap_tags": [
@@ -4317,39 +4388,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_09",
-            "grade": 0,
-            "match_score": 31.5,
-            "semantic_score": 61.8,
-            "keyword_score": 1,
-            "trap_tags": [
-              "gpa_scale_4_high"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_02",
-            "grade": 0,
-            "match_score": 31.3,
-            "semantic_score": 61.4,
-            "keyword_score": 1,
-            "trap_tags": [
-              "deep_multi_project_rag"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_01",
             "grade": 0,
-            "match_score": 31.2,
+            "match_score": 29.7,
             "semantic_score": 64.6,
             "keyword_score": 1,
             "trap_tags": [
@@ -4362,13 +4403,13 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_19",
+            "eval_id": "syn_09",
             "grade": 0,
-            "match_score": 30.2,
-            "semantic_score": 60.3,
-            "keyword_score": 0,
+            "match_score": 28.4,
+            "semantic_score": 61.8,
+            "keyword_score": 1,
             "trap_tags": [
-              "senior_python_backend"
+              "gpa_scale_4_high"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -4379,7 +4420,7 @@
           {
             "eval_id": "syn_31",
             "grade": 0,
-            "match_score": 29.9,
+            "match_score": 28.4,
             "semantic_score": 61.7,
             "keyword_score": 1,
             "trap_tags": [
@@ -4392,9 +4433,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_02",
+            "grade": 0,
+            "match_score": 28.2,
+            "semantic_score": 61.4,
+            "keyword_score": 1,
+            "trap_tags": [
+              "deep_multi_project_rag"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_07",
             "grade": 0,
-            "match_score": 29.0,
+            "match_score": 27.4,
             "semantic_score": 61.0,
             "keyword_score": 0,
             "trap_tags": [
@@ -4409,7 +4465,7 @@
           {
             "eval_id": "syn_26",
             "grade": 0,
-            "match_score": 28.7,
+            "match_score": 27.2,
             "semantic_score": 60.4,
             "keyword_score": 0,
             "trap_tags": [
@@ -4422,9 +4478,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_19",
+            "grade": 0,
+            "match_score": 27.1,
+            "semantic_score": 60.3,
+            "keyword_score": 0,
+            "trap_tags": [
+              "senior_python_backend"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 28.6,
+            "match_score": 27.1,
             "semantic_score": 60.1,
             "keyword_score": 0,
             "trap_tags": [
@@ -4446,6 +4517,13 @@
             "grade": 0
           },
           {
+            "eval_id": "syn_01",
+            "trap_tags": [
+              "deep_multi_project_rag"
+            ],
+            "grade": 0
+          },
+          {
             "eval_id": "syn_09",
             "trap_tags": [
               "gpa_scale_4_high"
@@ -4453,16 +4531,9 @@
             "grade": 0
           },
           {
-            "eval_id": "syn_02",
+            "eval_id": "syn_31",
             "trap_tags": [
-              "deep_multi_project_rag"
-            ],
-            "grade": 0
-          },
-          {
-            "eval_id": "syn_01",
-            "trap_tags": [
-              "deep_multi_project_rag"
+              "search_nlp_ir_specialist"
             ],
             "grade": 0
           }
@@ -4477,50 +4548,50 @@
         "returned_count": 10,
         "top5_ids": [
           "syn_34",
-          "db:3",
           "syn_30",
-          "syn_09",
-          "syn_02"
+          "db:3",
+          "syn_01",
+          "syn_09"
         ],
         "top5_scored": [
           {
             "eval_id": "syn_34",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 50.0,
+            "match_score": 46.9,
             "semantic_score": 69.1,
             "keyword_score": 10
-          },
-          {
-            "eval_id": "db:3",
-            "source": "db",
-            "grade": 0,
-            "match_score": 36.3,
-            "semantic_score": 61.8,
-            "keyword_score": 4
           },
           {
             "eval_id": "syn_30",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 35.4,
+            "match_score": 33.9,
             "semantic_score": 60.3,
             "keyword_score": 3
+          },
+          {
+            "eval_id": "db:3",
+            "source": "db",
+            "grade": 0,
+            "match_score": 30.2,
+            "semantic_score": 61.8,
+            "keyword_score": 4
+          },
+          {
+            "eval_id": "syn_01",
+            "source": "synthetic",
+            "grade": 0,
+            "match_score": 29.7,
+            "semantic_score": 64.6,
+            "keyword_score": 1
           },
           {
             "eval_id": "syn_09",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 31.5,
+            "match_score": 28.4,
             "semantic_score": 61.8,
-            "keyword_score": 1
-          },
-          {
-            "eval_id": "syn_02",
-            "source": "synthetic",
-            "grade": 0,
-            "match_score": 31.3,
-            "semantic_score": 61.4,
             "keyword_score": 1
           }
         ]
@@ -4550,7 +4621,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -4560,6 +4632,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Backend developer"
           ],
@@ -4576,8 +4649,8 @@
       },
       "synthetic": {
         "metrics": {
-          "ndcg_at_5": 0.9125,
-          "ndcg_at_10": 0.9315,
+          "ndcg_at_5": 0.8869,
+          "ndcg_at_10": 0.9078,
           "mrr": 1.0,
           "recall_at_10": 0.7778,
           "known_good_in_top_5": 1.0,
@@ -4588,17 +4661,17 @@
         "num_relevant": 9,
         "top5_ids": [
           "syn_35",
-          "syn_15",
-          "syn_09",
           "syn_06",
-          "syn_19"
+          "syn_19",
+          "syn_15",
+          "syn_09"
         ],
         "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_35",
             "grade": 2,
-            "match_score": 89.7,
+            "match_score": 87.6,
             "semantic_score": 71.7,
             "keyword_score": 10,
             "trap_tags": [
@@ -4611,39 +4684,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_15",
-            "grade": 2,
-            "match_score": 88.4,
-            "semantic_score": 68.8,
-            "keyword_score": 10,
-            "trap_tags": [
-              "alias_python3_postgres"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
-            "eval_id": "syn_09",
-            "grade": 2,
-            "match_score": 88.2,
-            "semantic_score": 68.5,
-            "keyword_score": 10,
-            "trap_tags": [
-              "gpa_scale_4_high"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_06",
             "grade": 2,
-            "match_score": 81.9,
+            "match_score": 86.7,
             "semantic_score": 69.6,
             "keyword_score": 10,
             "trap_tags": [
@@ -4658,7 +4701,7 @@
           {
             "eval_id": "syn_19",
             "grade": 1,
-            "match_score": 81.5,
+            "match_score": 86.3,
             "semantic_score": 68.8,
             "keyword_score": 10,
             "trap_tags": [
@@ -4671,9 +4714,39 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_15",
+            "grade": 2,
+            "match_score": 86.3,
+            "semantic_score": 68.8,
+            "keyword_score": 10,
+            "trap_tags": [
+              "alias_python3_postgres"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
+            "eval_id": "syn_09",
+            "grade": 2,
+            "match_score": 86.2,
+            "semantic_score": 68.5,
+            "keyword_score": 10,
+            "trap_tags": [
+              "gpa_scale_4_high"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_08",
             "grade": 2,
-            "match_score": 81.3,
+            "match_score": 86.1,
             "semantic_score": 68.3,
             "keyword_score": 10,
             "trap_tags": [
@@ -4688,7 +4761,7 @@
           {
             "eval_id": "syn_11",
             "grade": 0,
-            "match_score": 78.2,
+            "match_score": 83.0,
             "semantic_score": 68.9,
             "keyword_score": 8,
             "trap_tags": [
@@ -4701,24 +4774,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_10",
-            "grade": 1,
-            "match_score": 77.1,
-            "semantic_score": 68.1,
-            "keyword_score": 9,
-            "trap_tags": [
-              "gpa_scale_10_high"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_14",
             "grade": 0,
-            "match_score": 65.8,
+            "match_score": 74.1,
             "semantic_score": 64.0,
             "keyword_score": 4,
             "trap_tags": [
@@ -4731,9 +4789,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_10",
+            "grade": 1,
+            "match_score": 73.7,
+            "semantic_score": 68.1,
+            "keyword_score": 9,
+            "trap_tags": [
+              "gpa_scale_10_high"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_12",
             "grade": 0,
-            "match_score": 57.7,
+            "match_score": 55.6,
             "semantic_score": 64.4,
             "keyword_score": 4,
             "trap_tags": [
@@ -4757,25 +4830,41 @@
         "returned_count": 10,
         "top5_ids": [
           "syn_35",
+          "syn_06",
+          "syn_19",
           "syn_15",
-          "syn_09",
-          "db:3",
-          "syn_06"
+          "syn_09"
         ],
         "top5_scored": [
           {
             "eval_id": "syn_35",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 89.7,
+            "match_score": 87.6,
             "semantic_score": 71.7,
+            "keyword_score": 10
+          },
+          {
+            "eval_id": "syn_06",
+            "source": "synthetic",
+            "grade": 2,
+            "match_score": 86.7,
+            "semantic_score": 69.6,
+            "keyword_score": 10
+          },
+          {
+            "eval_id": "syn_19",
+            "source": "synthetic",
+            "grade": 1,
+            "match_score": 86.3,
+            "semantic_score": 68.8,
             "keyword_score": 10
           },
           {
             "eval_id": "syn_15",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 88.4,
+            "match_score": 86.3,
             "semantic_score": 68.8,
             "keyword_score": 10
           },
@@ -4783,24 +4872,8 @@
             "eval_id": "syn_09",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 88.2,
+            "match_score": 86.2,
             "semantic_score": 68.5,
-            "keyword_score": 10
-          },
-          {
-            "eval_id": "db:3",
-            "source": "db",
-            "grade": 2,
-            "match_score": 88.1,
-            "semantic_score": 68.3,
-            "keyword_score": 10
-          },
-          {
-            "eval_id": "syn_06",
-            "source": "synthetic",
-            "grade": 2,
-            "match_score": 81.9,
-            "semantic_score": 69.6,
             "keyword_score": 10
           }
         ]
@@ -4831,7 +4904,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -4842,6 +4916,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Platform SRE"
           ],
@@ -4926,7 +5001,7 @@
           {
             "eval_id": "syn_18",
             "grade": 1,
-            "match_score": 56.5,
+            "match_score": 53.8,
             "semantic_score": 66.6,
             "keyword_score": 7,
             "trap_tags": [
@@ -5048,8 +5123,8 @@
         "returned_count": 10,
         "top5_ids": [
           "syn_17",
-          "db:7",
           "syn_26",
+          "db:7",
           "syn_08",
           "syn_18"
         ],
@@ -5063,20 +5138,20 @@
             "keyword_score": 13
           },
           {
-            "eval_id": "db:7",
-            "source": "db",
-            "grade": 2,
-            "match_score": 68.8,
-            "semantic_score": 66.7,
-            "keyword_score": 11
-          },
-          {
             "eval_id": "syn_26",
             "source": "synthetic",
             "grade": 2,
             "match_score": 66.6,
             "semantic_score": 69.3,
             "keyword_score": 10
+          },
+          {
+            "eval_id": "db:7",
+            "source": "db",
+            "grade": 2,
+            "match_score": 66.0,
+            "semantic_score": 66.7,
+            "keyword_score": 11
           },
           {
             "eval_id": "syn_08",
@@ -5090,7 +5165,7 @@
             "eval_id": "syn_18",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 56.5,
+            "match_score": 53.8,
             "semantic_score": 66.6,
             "keyword_score": 7
           }
@@ -5122,7 +5197,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -5133,6 +5209,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Full-stack web developer"
           ],
@@ -5172,7 +5249,7 @@
           {
             "eval_id": "syn_16",
             "grade": 2,
-            "match_score": 83.1,
+            "match_score": 82.7,
             "semantic_score": 69.7,
             "keyword_score": 14,
             "trap_tags": [
@@ -5187,7 +5264,7 @@
           {
             "eval_id": "syn_25",
             "grade": 2,
-            "match_score": 82.8,
+            "match_score": 82.3,
             "semantic_score": 69.0,
             "keyword_score": 14,
             "trap_tags": [
@@ -5202,7 +5279,7 @@
           {
             "eval_id": "syn_14",
             "grade": 0,
-            "match_score": 59.1,
+            "match_score": 60.0,
             "semantic_score": 63.8,
             "keyword_score": 5,
             "trap_tags": [
@@ -5217,7 +5294,7 @@
           {
             "eval_id": "syn_21",
             "grade": 0,
-            "match_score": 55.5,
+            "match_score": 52.8,
             "semantic_score": 65.7,
             "keyword_score": 6,
             "trap_tags": [
@@ -5232,7 +5309,7 @@
           {
             "eval_id": "syn_22",
             "grade": 0,
-            "match_score": 50.8,
+            "match_score": 49.4,
             "semantic_score": 64.5,
             "keyword_score": 4,
             "trap_tags": [
@@ -5247,7 +5324,7 @@
           {
             "eval_id": "syn_35",
             "grade": 0,
-            "match_score": 42.5,
+            "match_score": 41.1,
             "semantic_score": 65.7,
             "keyword_score": 3,
             "trap_tags": [
@@ -5262,7 +5339,7 @@
           {
             "eval_id": "syn_06",
             "grade": 0,
-            "match_score": 41.8,
+            "match_score": 40.4,
             "semantic_score": 64.0,
             "keyword_score": 3,
             "trap_tags": [
@@ -5277,7 +5354,7 @@
           {
             "eval_id": "syn_19",
             "grade": 0,
-            "match_score": 41.5,
+            "match_score": 40.1,
             "semantic_score": 63.3,
             "keyword_score": 3,
             "trap_tags": [
@@ -5292,7 +5369,7 @@
           {
             "eval_id": "syn_11",
             "grade": 0,
-            "match_score": 41.4,
+            "match_score": 40.0,
             "semantic_score": 63.1,
             "keyword_score": 3,
             "trap_tags": [
@@ -5307,7 +5384,7 @@
           {
             "eval_id": "syn_08",
             "grade": 0,
-            "match_score": 41.4,
+            "match_score": 40.0,
             "semantic_score": 63.1,
             "keyword_score": 3,
             "trap_tags": [
@@ -5363,7 +5440,7 @@
             "eval_id": "syn_16",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 83.1,
+            "match_score": 82.7,
             "semantic_score": 69.7,
             "keyword_score": 14
           },
@@ -5371,7 +5448,7 @@
             "eval_id": "syn_25",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 82.8,
+            "match_score": 82.3,
             "semantic_score": 69.0,
             "keyword_score": 14
           },
@@ -5379,7 +5456,7 @@
             "eval_id": "db:9",
             "source": "db",
             "grade": 2,
-            "match_score": 82.5,
+            "match_score": 82.0,
             "semantic_score": 68.4,
             "keyword_score": 14
           },
@@ -5387,7 +5464,7 @@
             "eval_id": "db:4",
             "source": "db",
             "grade": 1,
-            "match_score": 64.4,
+            "match_score": 61.7,
             "semantic_score": 64.6,
             "keyword_score": 8
           },
@@ -5395,7 +5472,7 @@
             "eval_id": "syn_14",
             "source": "synthetic",
             "grade": 0,
-            "match_score": 59.1,
+            "match_score": 60.0,
             "semantic_score": 63.8,
             "keyword_score": 5
           }
@@ -5424,7 +5501,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -5434,6 +5512,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [],
           "education": [],
           "certifications": [],
@@ -5725,7 +5804,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -5738,6 +5818,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [],
           "education": [],
           "certifications": [],
@@ -6033,7 +6114,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -6047,6 +6129,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [],
           "education": [],
           "certifications": [],
@@ -6351,12 +6434,14 @@
             "python"
           ],
           "min_years": 5.0,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "Senior Backend Engineer",
             "5 years experience"
@@ -6412,7 +6497,7 @@
           {
             "eval_id": "syn_14",
             "reasons": [
-              "years_of_experience 4.9y < minimum 5y"
+              "years_of_experience 4.4y < minimum 5y"
             ]
           },
           {
@@ -6523,7 +6608,7 @@
             "reasons": [
               "Missing required skill: postgresql",
               "Missing required skill: python",
-              "years_of_experience 3.9y < minimum 5y"
+              "years_of_experience 3.4y < minimum 5y"
             ]
           },
           {
@@ -6567,9 +6652,9 @@
           {
             "eval_id": "syn_19",
             "grade": 2,
-            "match_score": 76.7,
+            "match_score": 87.1,
             "semantic_score": 67.2,
-            "keyword_score": 8,
+            "keyword_score": 7,
             "trap_tags": [
               "senior_python_backend"
             ],
@@ -6582,9 +6667,9 @@
           {
             "eval_id": "syn_08",
             "grade": 2,
-            "match_score": 76.1,
+            "match_score": 86.5,
             "semantic_score": 65.9,
-            "keyword_score": 8,
+            "keyword_score": 7,
             "trap_tags": [
               "overlapping_roles_yoe"
             ],
@@ -6597,7 +6682,7 @@
           {
             "eval_id": "syn_35",
             "grade": 2,
-            "match_score": 68.2,
+            "match_score": 84.4,
             "semantic_score": 66.0,
             "keyword_score": 7,
             "trap_tags": [
@@ -6612,7 +6697,7 @@
           {
             "eval_id": "syn_15",
             "grade": 2,
-            "match_score": 67.5,
+            "match_score": 83.8,
             "semantic_score": 64.6,
             "keyword_score": 7,
             "trap_tags": [
@@ -6627,7 +6712,7 @@
           {
             "eval_id": "syn_10",
             "grade": 2,
-            "match_score": 64.6,
+            "match_score": 71.0,
             "semantic_score": 63.4,
             "keyword_score": 6,
             "trap_tags": [
@@ -6640,24 +6725,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_01",
-            "grade": 1,
-            "match_score": 61.0,
-            "semantic_score": 62.5,
-            "keyword_score": 3,
-            "trap_tags": [
-              "deep_multi_project_rag"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_31",
             "grade": 1,
-            "match_score": 60.8,
+            "match_score": 66.7,
             "semantic_score": 61.4,
             "keyword_score": 4,
             "trap_tags": [
@@ -6670,9 +6740,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_01",
+            "grade": 1,
+            "match_score": 63.9,
+            "semantic_score": 62.5,
+            "keyword_score": 2,
+            "trap_tags": [
+              "deep_multi_project_rag"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_06",
             "grade": 1,
-            "match_score": 47.5,
+            "match_score": 58.3,
             "semantic_score": 65.1,
             "keyword_score": 7,
             "trap_tags": [
@@ -6689,7 +6774,7 @@
           {
             "eval_id": "syn_07",
             "grade": 0,
-            "match_score": 34.6,
+            "match_score": 37.2,
             "semantic_score": 60.3,
             "keyword_score": 2,
             "trap_tags": [
@@ -6725,23 +6810,23 @@
             "eval_id": "syn_19",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 76.7,
+            "match_score": 87.1,
             "semantic_score": 67.2,
-            "keyword_score": 8
+            "keyword_score": 7
           },
           {
             "eval_id": "syn_08",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 76.1,
+            "match_score": 86.5,
             "semantic_score": 65.9,
-            "keyword_score": 8
+            "keyword_score": 7
           },
           {
             "eval_id": "syn_35",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 68.2,
+            "match_score": 84.4,
             "semantic_score": 66.0,
             "keyword_score": 7
           },
@@ -6749,7 +6834,7 @@
             "eval_id": "syn_15",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 67.5,
+            "match_score": 83.8,
             "semantic_score": 64.6,
             "keyword_score": 7
           },
@@ -6757,7 +6842,7 @@
             "eval_id": "syn_10",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 64.6,
+            "match_score": 71.0,
             "semantic_score": 63.4,
             "keyword_score": 6
           }
@@ -6790,12 +6875,14 @@
             "terraform"
           ],
           "min_years": 4.0,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "SRE"
           ],
@@ -6822,8 +6909,8 @@
         },
         "num_relevant": 4,
         "top5_ids": [
-          "syn_26",
           "syn_17",
+          "syn_26",
           "syn_18",
           "syn_08",
           "syn_05"
@@ -6879,7 +6966,7 @@
             "eval_id": "syn_13",
             "reasons": [
               "Missing required skill: terraform",
-              "years_of_experience 3.9y < minimum 4y"
+              "years_of_experience 3.4y < minimum 4y"
             ]
           },
           {
@@ -7040,13 +7127,13 @@
         ],
         "top10_scored": [
           {
-            "eval_id": "syn_26",
+            "eval_id": "syn_17",
             "grade": 2,
-            "match_score": 74.9,
-            "semantic_score": 72.2,
+            "match_score": 88.0,
+            "semantic_score": 70.7,
             "keyword_score": 6,
             "trap_tags": [
-              "staff_sre_cloud_security"
+              "alias_k8s"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -7055,13 +7142,13 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_17",
+            "eval_id": "syn_26",
             "grade": 2,
-            "match_score": 74.2,
-            "semantic_score": 70.7,
+            "match_score": 74.9,
+            "semantic_score": 72.2,
             "keyword_score": 6,
             "trap_tags": [
-              "alias_k8s"
+              "staff_sre_cloud_security"
             ],
             "unknown_fields": [],
             "matched_terms_by_field": {},
@@ -7133,26 +7220,18 @@
         "grade0_returned": 1,
         "returned_count": 6,
         "top5_ids": [
-          "syn_26",
           "syn_17",
           "db:7",
+          "syn_26",
           "syn_18",
           "syn_08"
         ],
         "top5_scored": [
           {
-            "eval_id": "syn_26",
-            "source": "synthetic",
-            "grade": 2,
-            "match_score": 74.9,
-            "semantic_score": 72.2,
-            "keyword_score": 6
-          },
-          {
             "eval_id": "syn_17",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 74.2,
+            "match_score": 88.0,
             "semantic_score": 70.7,
             "keyword_score": 6
           },
@@ -7160,8 +7239,16 @@
             "eval_id": "db:7",
             "source": "db",
             "grade": 2,
-            "match_score": 73.4,
+            "match_score": 87.1,
             "semantic_score": 68.7,
+            "keyword_score": 6
+          },
+          {
+            "eval_id": "syn_26",
+            "source": "synthetic",
+            "grade": 2,
+            "match_score": 74.9,
+            "semantic_score": 72.2,
             "keyword_score": 6
           },
           {
@@ -7208,7 +7295,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -7218,6 +7306,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [
             "infrastructure engineer",
             "production deployment"
@@ -7248,8 +7337,8 @@
         "top5_ids": [
           "syn_12",
           "syn_10",
-          "syn_26",
           "syn_17",
+          "syn_26",
           "syn_18"
         ],
         "excluded_ids": [],
@@ -7257,7 +7346,7 @@
           {
             "eval_id": "syn_12",
             "grade": 1,
-            "match_score": 56.7,
+            "match_score": 54.0,
             "semantic_score": 67.0,
             "keyword_score": 7,
             "trap_tags": [
@@ -7272,7 +7361,7 @@
           {
             "eval_id": "syn_10",
             "grade": 1,
-            "match_score": 52.6,
+            "match_score": 49.8,
             "semantic_score": 65.4,
             "keyword_score": 4,
             "trap_tags": [
@@ -7285,24 +7374,9 @@
             "best_chunk_type": null
           },
           {
-            "eval_id": "syn_26",
-            "grade": 2,
-            "match_score": 47.7,
-            "semantic_score": 66.6,
-            "keyword_score": 4,
-            "trap_tags": [
-              "staff_sre_cloud_security"
-            ],
-            "unknown_fields": [],
-            "matched_terms_by_field": {},
-            "skills_list_only_evidence": false,
-            "best_chunk_id": null,
-            "best_chunk_type": null
-          },
-          {
             "eval_id": "syn_17",
             "grade": 2,
-            "match_score": 45.4,
+            "match_score": 42.7,
             "semantic_score": 69.1,
             "keyword_score": 3,
             "trap_tags": [
@@ -7315,9 +7389,24 @@
             "best_chunk_type": null
           },
           {
+            "eval_id": "syn_26",
+            "grade": 2,
+            "match_score": 42.2,
+            "semantic_score": 66.6,
+            "keyword_score": 4,
+            "trap_tags": [
+              "staff_sre_cloud_security"
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
+          },
+          {
             "eval_id": "syn_18",
             "grade": 2,
-            "match_score": 44.5,
+            "match_score": 41.7,
             "semantic_score": 66.9,
             "keyword_score": 3,
             "trap_tags": [
@@ -7332,7 +7421,7 @@
           {
             "eval_id": "syn_23",
             "grade": 1,
-            "match_score": 43.7,
+            "match_score": 41.0,
             "semantic_score": 65.3,
             "keyword_score": 3,
             "trap_tags": [
@@ -7347,7 +7436,7 @@
           {
             "eval_id": "syn_08",
             "grade": 1,
-            "match_score": 43.7,
+            "match_score": 40.9,
             "semantic_score": 65.2,
             "keyword_score": 3,
             "trap_tags": [
@@ -7362,7 +7451,7 @@
           {
             "eval_id": "syn_34",
             "grade": 0,
-            "match_score": 43.2,
+            "match_score": 40.5,
             "semantic_score": 67.7,
             "keyword_score": 3,
             "trap_tags": [
@@ -7377,7 +7466,7 @@
           {
             "eval_id": "syn_09",
             "grade": 0,
-            "match_score": 33.2,
+            "match_score": 30.4,
             "semantic_score": 66.2,
             "keyword_score": 1,
             "trap_tags": [
@@ -7392,7 +7481,7 @@
           {
             "eval_id": "syn_06",
             "grade": 0,
-            "match_score": 32.7,
+            "match_score": 30.0,
             "semantic_score": 65.3,
             "keyword_score": 1,
             "trap_tags": [
@@ -7416,51 +7505,51 @@
         "returned_count": 10,
         "top5_ids": [
           "syn_12",
-          "db:7",
-          "syn_26",
           "db:10",
-          "syn_17"
+          "db:7",
+          "syn_17",
+          "syn_26"
         ],
         "top5_scored": [
           {
             "eval_id": "syn_12",
             "source": "synthetic",
             "grade": 1,
-            "match_score": 56.7,
+            "match_score": 54.0,
             "semantic_score": 67.0,
             "keyword_score": 7
-          },
-          {
-            "eval_id": "db:7",
-            "source": "db",
-            "grade": 2,
-            "match_score": 51.4,
-            "semantic_score": 67.5,
-            "keyword_score": 5
-          },
-          {
-            "eval_id": "syn_26",
-            "source": "synthetic",
-            "grade": 2,
-            "match_score": 47.7,
-            "semantic_score": 66.6,
-            "keyword_score": 4
           },
           {
             "eval_id": "db:10",
             "source": "db",
             "grade": 0,
-            "match_score": 47.7,
+            "match_score": 50.5,
             "semantic_score": 65.5,
             "keyword_score": 2
+          },
+          {
+            "eval_id": "db:7",
+            "source": "db",
+            "grade": 2,
+            "match_score": 43.2,
+            "semantic_score": 67.5,
+            "keyword_score": 5
           },
           {
             "eval_id": "syn_17",
             "source": "synthetic",
             "grade": 2,
-            "match_score": 45.4,
+            "match_score": 42.7,
             "semantic_score": 69.1,
             "keyword_score": 3
+          },
+          {
+            "eval_id": "syn_26",
+            "source": "synthetic",
+            "grade": 2,
+            "match_score": 42.2,
+            "semantic_score": 66.6,
+            "keyword_score": 4
           }
         ]
       }
@@ -7491,7 +7580,8 @@
         "must_have": {
           "skills": [],
           "min_years": null,
-          "min_gpa_normalized": null
+          "min_gpa_normalized": null,
+          "min_gpa_by_scale": {}
         },
         "nice_to_have": {
           "skills": [
@@ -7504,6 +7594,7 @@
           ],
           "min_years": null,
           "min_gpa_normalized": null,
+          "min_gpa_by_scale": {},
           "work_experience": [],
           "education": [],
           "certifications": [],

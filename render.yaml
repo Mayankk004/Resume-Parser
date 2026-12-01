@@ -14,6 +14,10 @@ services:
         value: "*"
       - key: ALLOWED_ORIGINS
         value: "https://resume-parser-ai-five.vercel.app,http://localhost:3000"
+      - key: SEARCH_MODE
+        value: "fused"
+      - key: UNKNOWN_FIELD_POLICY
+        value: "include_with_penalty"
       - key: AWS_REGION
         value: "us-east-2"
       - key: NEON_STORAGE_BUCKET

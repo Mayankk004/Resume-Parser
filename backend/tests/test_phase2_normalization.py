@@ -3,8 +3,10 @@
 from datetime import date
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import sys
 import unittest
+from unittest.mock import patch
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
@@ -172,6 +174,125 @@ class TestQueryClassificationAndPolicies(unittest.TestCase):
         )
         self.assertIsNone(excl35)
         self.assertIn("gpa_normalized", item35.unknown_fields)
+
+    def test_per_scale_gpa_comparison_avoids_linear_conversion_penalty(self) -> None:
+        q_gpa = decompose_query_v2(
+            "Backend Python engineer with strong GPA above 3.7/4.0 or 8.5/10 equivalent",
+            {"skills": ["Python"], "gpa": "3.7"},
+        )
+        self.assertEqual(q_gpa["must_have"]["min_gpa_by_scale"], {"4.0": 3.7, "10.0": 8.5})
+
+        cand_87_10 = Resume(
+            id=901,
+            name="Ten Scale",
+            email="ten@example.com",
+            skills={"Languages": ["Python"]},
+            work_experience=[],
+            education=[],
+            certifications=[],
+            projects=[],
+            gpa="8.7",
+            model_type="gemini",
+            status="completed",
+            gpa_normalized=3.48,
+            gpa_scale="10.0",
+            canonical_skills=["python"],
+        )
+        ok_10, why_10, _, _ = evaluate_must_have_filters(cand_87_10, q_gpa, as_of_date=AS_OF)
+        self.assertTrue(ok_10, why_10)
+
+        cand_35_4 = Resume(
+            id=902,
+            name="Low Four",
+            email="four@example.com",
+            skills={"Languages": ["Python"]},
+            work_experience=[],
+            education=[],
+            certifications=[],
+            projects=[],
+            gpa="3.5",
+            model_type="gemini",
+            status="completed",
+            gpa_normalized=3.5,
+            gpa_scale="4.0",
+            canonical_skills=["python"],
+        )
+        ok_4, why_4, _, _ = evaluate_must_have_filters(cand_35_4, q_gpa, as_of_date=AS_OF)
+        self.assertFalse(ok_4)
+        self.assertTrue(any("3.5/4.0" in r for r in why_4))
+
+    def test_yoe_phrasings_become_must_have(self) -> None:
+        for prompt_text, expected in (
+            ("need a backend guy who knows fastapi and postgres, 3+ yrs", 3.0),
+            ("Python developer 4 yrs", 4.0),
+            ("rust kernel developer with 10 years experience", 10.0),
+            ("Backend engineer with 6 years of experience", 6.0),
+        ):
+            parsed = decompose_query_v2(prompt_text, {"skills": [], "gpa": "0"})
+            self.assertEqual(parsed["must_have"]["min_years"], expected, prompt_text)
+
+    def test_coursework_items_and_bare_prose_express_excluded(self) -> None:
+        sales_mgr = {
+            "skills": {"Languages": ["Python", "Java (coursework)"], "Tools": ["Salesforce", "Authentication (JWT, 2FA)"]},
+            "work_experience": [
+                {"position": "Sales Manager", "description": "Managed client accounts with express delivery commitments."}
+            ],
+            "projects": [],
+            "certifications": [],
+        }
+        skills_sales = extract_canonical_skills(sales_mgr)
+        self.assertIn("python", skills_sales)
+        self.assertIn("authentication (jwt, 2fa)", skills_sales)
+        self.assertNotIn("2fa)", skills_sales)
+        self.assertNotIn("java", skills_sales)
+        self.assertNotIn("express", skills_sales)
+
+        js_eng = {
+            "skills": {"Web": ["Node.js", "TypeScript"]},
+            "work_experience": [{"position": "Backend Engineer", "description": "Built REST APIs using Express and Node.js"}],
+            "projects": [],
+            "certifications": [],
+        }
+        self.assertIn("express", extract_canonical_skills(js_eng))
+
+    def test_year_only_dates_use_conservative_midyear_estimate(self) -> None:
+        self.assertEqual(
+            compute_years_of_experience([{"dates": "2022 - Present"}], as_of_date=date(2026, 12, 1)),
+            4.5,
+        )
+        self.assertEqual(
+            compute_years_of_experience([{"dates": "2022 - 2023"}], as_of_date=date(2026, 12, 1)),
+            1.0,
+        )
+
+    def test_gemini_query_decomposition_temperature_zero_and_cached(self) -> None:
+        from utils.gemini_finder import clear_query_decomposition_cache, extract_prompt_info
+
+        clear_query_decomposition_cache()
+        calls = []
+
+        class _FakeModels:
+            def generate_content(self, model, contents, config):
+                calls.append({"model": model, "temperature": config.temperature})
+                payload = json.dumps({
+                    "skills": ["Python", "FastAPI"],
+                    "work_experience": ["Backend"],
+                    "education": [],
+                    "certifications": [],
+                    "projects": [],
+                    "min_gpa": "0",
+                })
+                return SimpleNamespace(parsed=None, text=payload)
+
+        fake_client = SimpleNamespace(models=_FakeModels())
+        with patch("utils.gemini_finder._get_genai_client", return_value=fake_client):
+            first = extract_prompt_info("  Need a Backend Python dev  ")
+            second = extract_prompt_info("need a backend python dev")
+
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]["temperature"], 0)
+        self.assertEqual(first, second)
+        self.assertEqual(first["skills"], ["Python", "FastAPI"])
 
 
 if __name__ == "__main__":

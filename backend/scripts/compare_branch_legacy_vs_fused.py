@@ -58,7 +58,7 @@ def _run_legacy_top5(db_resumes: List[Resume], query_emb: List[float], extracted
     return scored[:5]
 
 
-def compare_branch(database_url: str, top_k: int = 5) -> None:
+def compare_branch(database_url: str, queries: List[str], top_k: int = 5) -> None:
     engine = create_engine(_normalize_pg_url(database_url), pool_pre_ping=True)
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -77,8 +77,8 @@ def compare_branch(database_url: str, top_k: int = 5) -> None:
         print(f"Completed resumes on branch: {len(all_resumes)}\n")
         bm25_idx = FieldWeightedBM25Index([(r.id, r) for r in all_resumes])
 
-        for idx, query in enumerate(SAMPLE_QUERIES, start=1):
-            print("=" * 90)
+        for idx, query in enumerate(queries, start=1):
+            print("=" * 96)
             print(f"[Query {idx}] {query}")
             q_emb = generate_query_embedding(query)
             extracted = extract_prompt_info(query)
@@ -112,20 +112,39 @@ def compare_branch(database_url: str, top_k: int = 5) -> None:
             print("  LEGACY (Top 5 of Stage-1 LIMIT 10):")
             for rank, item in enumerate(legacy_items, start=1):
                 print(
-                    f"    #{rank} id={item.resume.id:<3} score={item.match_score:>5.1f} "
-                    f"sem={item.semantic_score:>5.1f} kw={item.keyword_score} "
-                    f"matched={item.matched_skills[:4]}"
+                    f"    #{rank} id={item.resume.id:<3} score={item.match_score:>5.1f}% "
+                    f"sem={item.semantic_score:>5.1f}% kw={item.keyword_score} "
+                    f"matched={item.matched_skills[:5]} missing={item.missing_skills[:4]}"
                 )
 
-            print(f"  FUSED (top_k={top_k}, excluded={len(fused_out['excluded_candidates'])}):")
-            for rank, item in enumerate(fused_out["results"], start=1):
+            f_results = fused_out["results"]
+            f_note = (
+                "Showing only candidates with relevant evidence"
+                if 0 < len(f_results) < top_k
+                else ("No results passed filters/evidence cutoff" if len(f_results) == 0 else None)
+            )
+            print(
+                f"  FUSED (returned={len(f_results)}/{top_k}, excluded={len(fused_out['excluded_candidates'])}"
+                + (f", note={f_note!r}" if f_note else "")
+                + "):"
+            )
+            for rank, item in enumerate(f_results, start=1):
+                bc = item.best_chunk or {}
                 print(
-                    f"    #{rank} id={item.resume.id:<3} score={item.match_score:>5.1f} "
-                    f"rrf={item.rrf_score:.5f} bm25_r={item.bm25_rank} chk_r={item.chunk_rank} "
-                    f"best_chunk={item.best_chunk_type}({item.best_chunk_raw_similarity}) "
-                    f"fields={list(item.matched_terms_by_field.keys())} unknown={item.unknown_fields}"
+                    f"    #{rank} id={item.resume.id:<3} band={item.score_band:<6} rel={item.relative_score:>5.1f} "
+                    f"bm25={item.bm25_score:.2f}(r={item.bm25_rank}) chk_r={item.chunk_rank} "
+                    f"best_chunk={bc.get('type')}:{bc.get('title')}"
                 )
-        print("=" * 90)
+                print(
+                    f"       why={item.why_matched}"
+                )
+                print(
+                    f"       matched={item.matched_skills[:6]} missing={item.missing_skills[:4]} flags={item.flags}"
+                )
+            if not f_results:
+                for excl in fused_out["excluded_candidates"][:5]:
+                    print(f"       excluded id={excl['id']} ({excl.get('stage')}): {excl.get('reasons')}")
+        print("=" * 96)
 
 
 def main() -> None:
@@ -136,10 +155,12 @@ def main() -> None:
         help="Neon branch PostgreSQL connection string (falls back to BRANCH_DATABASE_URL).",
     )
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--query", action="append", default=[], help="Repeatable query string to evaluate.")
     args = parser.parse_args()
     if not args.database_url:
         raise SystemExit("Pass --database-url or set BRANCH_DATABASE_URL.")
-    compare_branch(args.database_url, top_k=args.top_k)
+    queries = args.query if args.query else SAMPLE_QUERIES
+    compare_branch(args.database_url, queries=queries, top_k=args.top_k)
 
 
 if __name__ == "__main__":

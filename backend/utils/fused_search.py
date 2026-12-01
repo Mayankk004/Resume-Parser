@@ -28,6 +28,7 @@ from utils.config_search import (
 )
 from utils.normalizer import (
     decompose_query_v2,
+    evaluate_gpa_against_requirement,
     extract_evidenced_skills,
     normalize_skill_token,
 )
@@ -37,6 +38,7 @@ from utils.search_v2 import (
     _skills_non_coursework_tokens,
     evaluate_must_have_filters,
     get_resume_phase2_fields,
+    match_role_or_phrase_criterion,
 )
 
 NON_SKILLS_BM25_FIELDS: Tuple[str, ...] = ("projects", "experience", "titles", "education", "summary")
@@ -173,25 +175,25 @@ def compute_nice_to_have_details(
             req_clean = str(req).strip()
             if not req_clean:
                 continue
-            norm_req = normalize_skill_token(req_clean)
-            nice_total += 1.0
-            if field_name == "projects" and not (resume.projects or []):
-                continue
             target_pool = project_tokens if field_name == "projects" else all_searchable_no_coursework
-            if norm_req in target_pool or req_clean.lower() in target_pool:
-                nice_hits += 1.0
+            if field_name == "projects" and not (resume.projects or []):
+                nice_total += 1.0
+                continue
+            is_full, weight = match_role_or_phrase_criterion(req_clean, target_pool)
+            if is_full is None:
+                continue
+            nice_total += 1.0
+            nice_hits += weight
+            if is_full:
                 if req_clean not in matched_criteria:
                     matched_criteria.append(req_clean)
-                if req_clean not in matched_nice_to_haves:
-                    matched_nice_to_haves.append(f"{field_name}: {req_clean}")
-            else:
-                words = [normalize_skill_token(w) for w in re.findall(r"[a-z0-9+#.]{2,}", req_clean.lower())]
-                if len(words) >= 2:
-                    frac = sum(1 for w in words if w in target_pool) / len(words)
-                    if frac > 0:
-                        nice_hits += 0.5 * frac
-                        if frac >= 0.5:
-                            matched_nice_to_haves.append(f"{field_name}: {req_clean}")
+                lbl = f"{field_name}: {req_clean}"
+                if lbl not in matched_nice_to_haves:
+                    matched_nice_to_haves.append(lbl)
+            elif weight >= 0.45:
+                lbl = f"{field_name}: {req_clean}"
+                if lbl not in matched_nice_to_haves:
+                    matched_nice_to_haves.append(lbl)
 
     target_yoe = must.get("min_years") if must.get("min_years") is not None else nice.get("min_years")
     if target_yoe is not None:
@@ -215,6 +217,11 @@ def compute_nice_to_have_details(
         if must.get("min_gpa_normalized") is not None
         else nice.get("min_gpa_normalized")
     )
+    target_gpa_by_scale = (
+        must.get("min_gpa_by_scale")
+        if must.get("min_gpa_normalized") is not None
+        else nice.get("min_gpa_by_scale")
+    ) or {}
     if target_gpa is not None:
         cand_gpa = p2.get("gpa_normalized")
         cand_scale = p2.get("gpa_scale")
@@ -223,15 +230,18 @@ def compute_nice_to_have_details(
             if "gpa_normalized" not in unknown_fields:
                 unknown_fields.append("gpa_normalized")
             matched_criteria.append("GPA: unknown/ambiguous scale (penalized)")
-        elif cand_gpa >= float(target_gpa):
-            excess = max(0.0, cand_gpa - float(target_gpa))
-            nice_hits += min(1.0, 0.75 + 0.5 * excess)
-            gpa_lbl = f"GPA {cand_gpa:.2f}/4.0 ({cand_scale}) >= {float(target_gpa):.2f}"
-            matched_criteria.append(gpa_lbl)
-            if must.get("min_gpa_normalized") is not None:
-                matched_must_haves.append(gpa_lbl)
-            else:
-                matched_nice_to_haves.append(gpa_lbl)
+        else:
+            gpa_ok, excess_4, gpa_cmp = evaluate_gpa_against_requirement(
+                cand_gpa, cand_scale, float(target_gpa), min_gpa_by_scale=target_gpa_by_scale
+            )
+            if gpa_ok:
+                nice_hits += min(1.0, 0.75 + 0.5 * max(0.0, excess_4))
+                gpa_lbl = f"GPA {gpa_cmp}"
+                matched_criteria.append(gpa_lbl)
+                if must.get("min_gpa_normalized") is not None:
+                    matched_must_haves.append(gpa_lbl)
+                else:
+                    matched_nice_to_haves.append(gpa_lbl)
 
     nice_ratio = (nice_hits / nice_total) if nice_total > 0 else 0.0
 
