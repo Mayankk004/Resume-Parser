@@ -129,6 +129,18 @@ function CandidateProfile({ resume, matchMeta = null }) {
   const matchedSkills = matchMeta?.matched_skills || [];
   const missingSkills = matchMeta?.missing_skills || [];
   const matchedCriteria = matchMeta?.matched_criteria || [];
+  const isRelative = Boolean(
+    matchMeta?.is_relative_scoring || matchMeta?.score_band || matchMeta?.relative_score != null
+  );
+  const scoreBand = matchMeta?.score_band || "Good";
+  const relativeScore = matchMeta?.relative_score ?? matchMeta?.match_score;
+  const bandClass =
+    scoreBand === "Strong" ? "badge-green" : scoreBand === "Good" ? "badge-blue" : "badge-amber";
+  const topTerms = matchMeta?.top_matching_terms || [];
+  const bestChunk = matchMeta?.best_chunk || null;
+  const flags = matchMeta?.flags || [];
+  const matchedMustHaves = matchMeta?.matched_must_haves || [];
+  const matchedNiceToHaves = matchMeta?.matched_nice_to_haves || [];
 
   return (
     <div className="card">
@@ -138,11 +150,21 @@ function CandidateProfile({ resume, matchMeta = null }) {
             <h2 style={{ margin: 0, fontSize: "1.45rem", fontWeight: 700 }}>
               {resume.name || "Unknown Candidate"}
             </h2>
-            {matchMeta && (
-              <span className="badge badge-green mono">
-                {matchMeta.match_score}% Match
-              </span>
-            )}
+            {matchMeta &&
+              (isRelative ? (
+                <>
+                  <span className={`badge ${bandClass} mono`}>
+                    {scoreBand} · {relativeScore}/100
+                  </span>
+                  <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+                    {matchMeta.score_label || "Relative to this search"}
+                  </span>
+                </>
+              ) : (
+                <span className="badge badge-green mono">
+                  {matchMeta.match_score}% Match
+                </span>
+              ))}
           </div>
 
           <div
@@ -199,10 +221,46 @@ function CandidateProfile({ resume, matchMeta = null }) {
           className="alert alert-info"
           style={{ marginTop: 0, marginBottom: 22, flexDirection: "column", gap: 10 }}
         >
-          <div style={{ fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
-            <Sparkles size={15} />
-            Match Breakdown ({matchMeta.semantic_score}% semantic similarity)
-          </div>
+          {isRelative ? (
+            <>
+              <div style={{ fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  <Sparkles size={15} />
+                  Why this matched
+                </span>
+                <span style={{ fontSize: "0.78rem", color: "var(--text-secondary)", fontWeight: 500 }}>
+                  {scoreBand} ({relativeScore}/100, relative to this search)
+                </span>
+              </div>
+
+              {matchMeta.why_matched && (
+                <div style={{ fontSize: "0.86rem", color: "var(--text-primary)" }}>
+                  {matchMeta.why_matched}
+                </div>
+              )}
+
+              {bestChunk && bestChunk.snippet && (
+                <div style={{ fontSize: "0.82rem", color: "var(--text-secondary)", background: "rgba(255,255,255,0.65)", padding: "8px 10px", borderRadius: 6 }}>
+                  <strong>Best evidence ({bestChunk.type}: {bestChunk.title}):</strong> {bestChunk.snippet}
+                </div>
+              )}
+
+              {flags.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                  {flags.map((flag, i) => (
+                    <span className="badge badge-amber" key={i}>
+                      <AlertCircle size={12} /> {flag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <div style={{ fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+              <Sparkles size={15} />
+              Match Breakdown ({matchMeta.semantic_score}% semantic similarity)
+            </div>
+          )}
 
           {matchedSkills.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
@@ -230,7 +288,27 @@ function CandidateProfile({ resume, matchMeta = null }) {
             </div>
           )}
 
-          {matchedSkills.length === 0 && matchedCriteria.length > 0 && (
+          {isRelative && (matchedMustHaves.length > 0 || matchedNiceToHaves.length > 0 || topTerms.length > 0) && (
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+              {matchedMustHaves.map((item, i) => (
+                <span className="badge badge-blue" key={`mh-${i}`}>
+                  Required: {item}
+                </span>
+              ))}
+              {matchedNiceToHaves.map((item, i) => (
+                <span className="badge badge-slate" key={`nh-${i}`}>
+                  Preferred: {item}
+                </span>
+              ))}
+              {topTerms.slice(0, 5).map((entry, i) => (
+                <span className="badge badge-slate" key={`tm-${i}`}>
+                  {entry.term} ({(entry.sections || []).join(", ")})
+                </span>
+              ))}
+            </div>
+          )}
+
+          {!isRelative && matchedSkills.length === 0 && matchedCriteria.length > 0 && (
             <div className="skill-tags">
               {matchedCriteria.map((crit, i) => (
                 <span className="badge badge-blue" key={i}>

@@ -109,8 +109,9 @@
 | q_11 | dev | `syn_07` | **1** | 1: Dense + BM25 PyTorch retrieval pipeline reporting MRR (0.84), lacks Elasticsearch/OpenSearch & nDCG |
 | q_11 | dev | `db:3` | **2** | 2: Demo seed: Backend Eng (Python/FastAPI/PostgreSQL/AWS/Redis, GPA 8.7, ~4y), Semantic Doc Search pgvector HNSW RAG project |
 | q_11 | dev | `db:5` | **2** | 2: Demo seed: ML Eng (PyTorch/NLP/RAG/LangChain/FastAPI/Docker, GPA 3.9, ~3y), Clinical QA Hybrid RAG & Biomedical NER |
-| **q_12**: `QA Automation Engineer or SDET with Playwright, Pytest, CI/CD, and Docker` | `test` | — | — | *Dedicated SDET syn_29 is grade 2; syn_06, syn_21, and db:10 re-graded to 0 because each lacks QA/SDET role and core Playwright+Pytest pairing (< half of core requirements).* |
+| **q_12**: `QA Automation Engineer or SDET with Playwright, Pytest, CI/CD, and Docker` | `test` | — | — | *Dedicated SDET syn_29 is grade 2; syn_06 restored to grade 1 (Pytest + Docker meets ~half of core requirements); syn_21 and db:10 graded 0 (< half).* |
 | q_12 | test | `syn_29` | **2** | 2: Senior SDET / QA Automation Engineer (Aug 2020 - Present), GPA=8.4, projects=[LoadPulse Runner] [qa_sdet] |
+| q_12 | test | `syn_06` | **1** | 1: Backend engineer with Pytest + Docker testing stack (~half of core Playwright/Pytest/CI/CD/Docker requirements) |
 | **q_13**: `Enterprise B2B SaaS Sales Executive with Salesforce and HubSpot experience` | `dev` | — | — | *Non-engineering domain control checking whether sales queries accurately isolate syn_32 and db:11.* |
 | q_13 | dev | `syn_32` | **2** | 2: Enterprise Account Executive (Jan 2020 - Present), GPA=3.5, no projects [sales_non_eng] |
 | q_13 | dev | `db:11` | **2** | 2: Demo seed: Senior Inside Sales & Account Manager (Salesforce/HubSpot/B2B Sales, GPA 3.7, ~5y), Account Expansion Playbook |

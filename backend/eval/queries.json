@@ -234,9 +234,10 @@
       "query": "QA Automation Engineer or SDET with Playwright, Pytest, CI/CD, and Docker",
       "category": "jd_qa_sdet",
       "label_status": "approved",
-      "notes": "Dedicated SDET syn_29 is grade 2; syn_06, syn_21, and db:10 re-graded to 0 because each lacks QA/SDET role and core Playwright+Pytest pairing (< half of core requirements).",
+      "notes": "Dedicated SDET syn_29 is grade 2; syn_06 restored to grade 1 (Pytest + Docker meets ~half of core requirements); syn_21 and db:10 graded 0 (< half).",
       "synthetic_labels": {
-        "syn_29": 2
+        "syn_29": 2,
+        "syn_06": 1
       },
       "combined_db_labels": {}
     },

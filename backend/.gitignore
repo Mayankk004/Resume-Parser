@@ -38,6 +38,7 @@ log/
 *.sqlite3
 *.db
 *.sql
+!migrations/*.sql
 
 # Unit test / coverage reports
 htmlcov/

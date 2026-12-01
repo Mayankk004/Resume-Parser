@@ -69,6 +69,18 @@ function SearchResult() {
 
   const results = searchResponse?.results || [];
   const activeMatch = results[selectedIndex] || null;
+  const isRelativeResponse = Boolean(searchResponse?.is_relative_scoring);
+  const fewerThanRequested = Boolean(
+    results.length > 0 &&
+      (searchResponse?.results_note ||
+        (searchResponse?.requested_top_k && results.length < searchResponse.requested_top_k))
+  );
+
+  const getBandBadgeClass = (band) => {
+    if (band === "Strong") return "badge-green";
+    if (band === "Good") return "badge-blue";
+    return "badge-amber";
+  };
 
   return (
     <div>
@@ -108,31 +120,53 @@ function SearchResult() {
       ) : (
         <div className="results-layout">
           <div className="card card-compact">
-            <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: 12, color: "var(--text-secondary)" }}>
+            <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: fewerThanRequested ? 4 : 12, color: "var(--text-secondary)" }}>
               RANKED MATCHES ({results.length})
             </div>
+            {fewerThanRequested && (
+              <div className="candidate-meta" style={{ fontSize: "0.78rem", marginBottom: 10 }}>
+                {searchResponse?.results_note || "Showing only candidates with relevant evidence"}
+              </div>
+            )}
             <div className="rank-list">
-              {results.map((item, idx) => (
-                <button
-                  type="button"
-                  key={item.resume.id}
-                  onClick={() => setSelectedIndex(idx)}
-                  className={`rank-item ${selectedIndex === idx ? "active" : ""}`}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                    <span style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--text-primary)" }}>
-                      #{idx + 1} {item.resume.name}
-                    </span>
-                    <span className="badge badge-green mono">{item.match_score}%</span>
-                  </div>
-                  <div className="candidate-meta" style={{ marginTop: 4 }}>
-                    {item.resume.email || item.resume.file_name || "Candidate"}
-                  </div>
-                  <div className="candidate-meta" style={{ marginTop: 4, fontSize: "0.78rem" }}>
-                    Semantic: {item.semantic_score}% · Matched skills: {item.matched_skills?.length || 0}
-                  </div>
-                </button>
-              ))}
+              {results.map((item, idx) => {
+                const itemRelative = Boolean(isRelativeResponse || item.score_band || item.relative_score != null);
+                const bandClass = itemRelative ? getBandBadgeClass(item.score_band) : "badge-green";
+                return (
+                  <button
+                    type="button"
+                    key={item.resume.id}
+                    onClick={() => setSelectedIndex(idx)}
+                    className={`rank-item ${selectedIndex === idx ? "active" : ""}`}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <span style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--text-primary)" }}>
+                        #{idx + 1} {item.resume.name}
+                      </span>
+                      {itemRelative ? (
+                        <span className={`badge ${bandClass} mono`} title="Relative to this search">
+                          {item.score_band || "Good"} · {item.relative_score ?? item.match_score}
+                        </span>
+                      ) : (
+                        <span className="badge badge-green mono">{item.match_score}%</span>
+                      )}
+                    </div>
+                    <div className="candidate-meta" style={{ marginTop: 4 }}>
+                      {item.resume.email || item.resume.file_name || "Candidate"}
+                    </div>
+                    {itemRelative ? (
+                      <div className="candidate-meta" style={{ marginTop: 4, fontSize: "0.78rem" }}>
+                        {item.why_matched ||
+                          (item.best_chunk?.title ? `${item.best_chunk.type}: ${item.best_chunk.title}` : `Matched skills: ${item.matched_skills?.length || 0}`)}
+                      </div>
+                    ) : (
+                      <div className="candidate-meta" style={{ marginTop: 4, fontSize: "0.78rem" }}>
+                        Semantic: {item.semantic_score}% · Matched skills: {item.matched_skills?.length || 0}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -146,6 +180,17 @@ function SearchResult() {
                     matched_skills: activeMatch.matched_skills,
                     missing_skills: activeMatch.missing_skills,
                     matched_criteria: activeMatch.matched_criteria,
+                    is_relative_scoring: Boolean(isRelativeResponse || activeMatch.score_band || activeMatch.relative_score != null),
+                    relative_score: activeMatch.relative_score,
+                    score_band: activeMatch.score_band,
+                    score_label: activeMatch.score_label,
+                    why_matched: activeMatch.why_matched,
+                    matched_must_haves: activeMatch.matched_must_haves,
+                    matched_nice_to_haves: activeMatch.matched_nice_to_haves,
+                    top_matching_terms: activeMatch.top_matching_terms,
+                    best_chunk: activeMatch.best_chunk,
+                    applied_filters: activeMatch.applied_filters,
+                    flags: activeMatch.flags,
                   }
                 : null
             }

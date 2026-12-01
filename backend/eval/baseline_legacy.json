@@ -1,31 +1,37 @@
 {
   "pipeline": "legacy_v1_whole_resume_cosine_limit10_plus_gemini_prompt",
+  "mode": "legacy",
   "eval_as_of_date": "2026-11-30",
-  "recall_at_10_note": "Recall@10 is measured on the legacy two-stage pipeline whose Stage-1 SQL pre-filter enforces LIMIT 10 by whole-resume cosine distance; any candidate outside Stage-1 top 10 cannot be recovered in Stage-2.",
-  "generated_at": "2026-11-30T16:10:22.819920+00:00",
+  "recall_at_10_note": "Recall@10 is measured on the Stage-1 cosine LIMIT 10 pre-filter; any candidate outside Stage-1 top 10 cannot be recovered in Stage-2.",
+  "generated_at": "2026-12-01T17:00:35.264790+00:00",
   "label_status": "approved",
   "corpus": {
     "synthetic_count": 35,
     "db_count": 8,
     "combined_count": 43,
-    "doc_embedding_cache_misses": 1
+    "doc_embedding_cache_misses": 0
   },
   "summary": {
     "all": {
       "synthetic": {
         "query_count": 24,
-        "mean_ndcg_at_5": 0.9383,
-        "mean_ndcg_at_10": 0.95,
+        "mean_ndcg_at_5": 0.936,
+        "mean_ndcg_at_10": 0.9477,
         "mean_mrr": 1.0,
         "mean_recall_at_10": 0.9228,
         "mean_known_good_in_top_5": 1.0,
-        "total_grade0_in_top_5": 43,
-        "mean_grade0_in_top_5": 1.7917
+        "total_grade0_in_top_5": 42,
+        "mean_grade0_in_top_5": 1.75,
+        "total_grade0_returned": 142,
+        "mean_grade0_returned": 5.9167,
+        "mean_returned_count": 10.0
       },
       "combined": {
-        "mean_p_at_min5_rel": 0.9583,
+        "mean_p_at_min5_rel": 0.9375,
         "total_grade0_in_top_5": 26,
-        "mean_grade0_in_top_5": 1.0833
+        "mean_grade0_in_top_5": 1.0833,
+        "total_grade0_returned": 115,
+        "mean_grade0_returned": 4.7917
       }
     },
     "dev": {
@@ -37,29 +43,39 @@
         "mean_recall_at_10": 0.9389,
         "mean_known_good_in_top_5": 1.0,
         "total_grade0_in_top_5": 23,
-        "mean_grade0_in_top_5": 1.9167
+        "mean_grade0_in_top_5": 1.9167,
+        "total_grade0_returned": 70,
+        "mean_grade0_returned": 5.8333,
+        "mean_returned_count": 10.0
       },
       "combined": {
         "mean_p_at_min5_rel": 0.95,
         "total_grade0_in_top_5": 16,
-        "mean_grade0_in_top_5": 1.3333
+        "mean_grade0_in_top_5": 1.3333,
+        "total_grade0_returned": 57,
+        "mean_grade0_returned": 4.75
       }
     },
     "test": {
       "synthetic": {
         "query_count": 12,
-        "mean_ndcg_at_5": 0.956,
-        "mean_ndcg_at_10": 0.9526,
+        "mean_ndcg_at_5": 0.9514,
+        "mean_ndcg_at_10": 0.9479,
         "mean_mrr": 1.0,
         "mean_recall_at_10": 0.9067,
         "mean_known_good_in_top_5": 1.0,
-        "total_grade0_in_top_5": 20,
-        "mean_grade0_in_top_5": 1.6667
+        "total_grade0_in_top_5": 19,
+        "mean_grade0_in_top_5": 1.5833,
+        "total_grade0_returned": 72,
+        "mean_grade0_returned": 6.0,
+        "mean_returned_count": 10.0
       },
       "combined": {
-        "mean_p_at_min5_rel": 0.9667,
+        "mean_p_at_min5_rel": 0.925,
         "total_grade0_in_top_5": 10,
-        "mean_grade0_in_top_5": 0.8333
+        "mean_grade0_in_top_5": 0.8333,
+        "total_grade0_returned": 58,
+        "mean_grade0_returned": 4.8333
       }
     },
     "trap_assertions": {
@@ -320,6 +336,7 @@
         ],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.792,
@@ -327,7 +344,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.6,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 2
+          "grade0_in_top_5": 2,
+          "grade0_returned": 7,
+          "returned_count": 10
         },
         "num_relevant": 5,
         "top5_ids": [
@@ -337,6 +356,7 @@
           "syn_33",
           "syn_05"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_01",
@@ -346,7 +366,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -356,7 +381,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -366,7 +396,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_33",
@@ -376,7 +411,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "product_manager_non_swe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -386,7 +426,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -396,7 +441,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -406,7 +456,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_25",
@@ -416,7 +471,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "node_react_fullstack"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_15",
@@ -426,7 +486,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "alias_python3_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -436,7 +501,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -461,6 +531,8 @@
         "precision_cutoff": 5,
         "num_relevant": 8,
         "grade0_in_top_5": 1,
+        "grade0_returned": 5,
+        "returned_count": 10,
         "top5_ids": [
           "syn_01",
           "syn_02",
@@ -533,6 +605,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -540,7 +613,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 6,
+          "returned_count": 10
         },
         "num_relevant": 4,
         "top5_ids": [
@@ -550,6 +625,7 @@
           "syn_07",
           "syn_14"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_01",
@@ -559,7 +635,12 @@
             "keyword_score": 13,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -569,7 +650,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_31",
@@ -579,7 +665,12 @@
             "keyword_score": 9,
             "trap_tags": [
               "search_nlp_ir_specialist"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -589,7 +680,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -599,7 +695,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -609,7 +710,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -619,7 +725,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -629,7 +740,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -639,7 +755,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_30",
@@ -649,7 +770,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "cv_ml_no_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -667,6 +793,8 @@
         "precision_cutoff": 5,
         "num_relevant": 7,
         "grade0_in_top_5": 0,
+        "grade0_returned": 3,
+        "returned_count": 10,
         "top5_ids": [
           "syn_01",
           "syn_02",
@@ -740,6 +868,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -747,7 +876,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 0
+          "grade0_in_top_5": 0,
+          "grade0_returned": 1,
+          "returned_count": 10
         },
         "num_relevant": 9,
         "top5_ids": [
@@ -757,6 +888,7 @@
           "syn_19",
           "syn_08"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_35",
@@ -766,7 +898,12 @@
             "keyword_score": 12,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -776,7 +913,12 @@
             "keyword_score": 12,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -786,7 +928,12 @@
             "keyword_score": 11,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -796,7 +943,12 @@
             "keyword_score": 11,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -806,7 +958,12 @@
             "keyword_score": 11,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -816,7 +973,12 @@
             "keyword_score": 10,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -826,7 +988,12 @@
             "keyword_score": 10,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_15",
@@ -836,7 +1003,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "alias_python3_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -846,7 +1018,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -856,7 +1033,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": []
@@ -866,6 +1048,8 @@
         "precision_cutoff": 5,
         "num_relevant": 12,
         "grade0_in_top_5": 0,
+        "grade0_returned": 0,
+        "returned_count": 10,
         "top5_ids": [
           "syn_35",
           "syn_09",
@@ -936,6 +1120,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.9026,
@@ -943,7 +1128,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.8,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 0
+          "grade0_in_top_5": 0,
+          "grade0_returned": 2,
+          "returned_count": 10
         },
         "num_relevant": 10,
         "top5_ids": [
@@ -953,6 +1140,7 @@
           "syn_06",
           "syn_08"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_09",
@@ -962,7 +1150,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -972,7 +1165,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -982,7 +1180,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -992,7 +1195,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -1002,7 +1210,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -1012,7 +1225,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -1022,7 +1240,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -1032,7 +1255,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_15",
@@ -1042,7 +1270,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "alias_python3_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_25",
@@ -1052,7 +1285,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "node_react_fullstack"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": []
@@ -1062,6 +1300,8 @@
         "precision_cutoff": 5,
         "num_relevant": 13,
         "grade0_in_top_5": 0,
+        "grade0_returned": 1,
+        "returned_count": 10,
         "top5_ids": [
           "db:3",
           "syn_09",
@@ -1134,6 +1374,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -1141,7 +1382,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 2
+          "grade0_in_top_5": 2,
+          "grade0_returned": 7,
+          "returned_count": 10
         },
         "num_relevant": 3,
         "top5_ids": [
@@ -1151,6 +1394,7 @@
           "syn_02",
           "syn_22"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_21",
@@ -1160,7 +1404,12 @@
             "keyword_score": 13,
             "trap_tags": [
               "senior_react_frontend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_25",
@@ -1170,7 +1419,12 @@
             "keyword_score": 10,
             "trap_tags": [
               "node_react_fullstack"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_16",
@@ -1180,7 +1434,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "alias_nodejs_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -1190,7 +1449,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_22",
@@ -1200,7 +1464,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "vue_angular_frontend_partial"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_28",
@@ -1210,7 +1479,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "ios_mobile"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -1220,7 +1494,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_03",
@@ -1230,7 +1509,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "one_line_rag_mention"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -1240,7 +1524,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -1250,7 +1539,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -1275,6 +1569,8 @@
         "precision_cutoff": 5,
         "num_relevant": 6,
         "grade0_in_top_5": 0,
+        "grade0_returned": 4,
+        "returned_count": 10,
         "top5_ids": [
           "syn_21",
           "db:4",
@@ -1347,6 +1643,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.9197,
@@ -1354,7 +1651,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 3
+          "grade0_in_top_5": 3,
+          "grade0_returned": 8,
+          "returned_count": 10
         },
         "num_relevant": 2,
         "top5_ids": [
@@ -1364,6 +1663,7 @@
           "syn_21",
           "syn_22"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_25",
@@ -1373,7 +1673,12 @@
             "keyword_score": 11,
             "trap_tags": [
               "node_react_fullstack"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -1383,7 +1688,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_16",
@@ -1393,7 +1703,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "alias_nodejs_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_21",
@@ -1403,7 +1718,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "senior_react_frontend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_22",
@@ -1413,7 +1733,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "vue_angular_frontend_partial"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -1423,7 +1748,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -1433,7 +1763,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -1443,7 +1778,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -1453,7 +1793,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -1463,7 +1808,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -1495,6 +1845,8 @@
         "precision_cutoff": 5,
         "num_relevant": 5,
         "grade0_in_top_5": 1,
+        "grade0_returned": 6,
+        "returned_count": 10,
         "top5_ids": [
           "syn_25",
           "db:9",
@@ -1568,6 +1920,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.9797,
@@ -1575,7 +1928,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 6,
+          "returned_count": 10
         },
         "num_relevant": 4,
         "top5_ids": [
@@ -1585,6 +1940,7 @@
           "syn_18",
           "syn_10"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_26",
@@ -1594,7 +1950,12 @@
             "keyword_score": 10,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_17",
@@ -1604,7 +1965,12 @@
             "keyword_score": 9,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -1614,7 +1980,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -1624,7 +1995,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -1634,7 +2010,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_34",
@@ -1644,7 +2025,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -1654,7 +2040,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -1664,7 +2055,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_29",
@@ -1674,7 +2070,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "qa_sdet"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_28",
@@ -1684,7 +2085,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "ios_mobile"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -1702,6 +2108,8 @@
         "precision_cutoff": 5,
         "num_relevant": 5,
         "grade0_in_top_5": 0,
+        "grade0_returned": 5,
+        "returned_count": 10,
         "top5_ids": [
           "db:7",
           "syn_26",
@@ -1775,6 +2183,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -1782,7 +2191,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 3
+          "grade0_in_top_5": 3,
+          "grade0_returned": 8,
+          "returned_count": 10
         },
         "num_relevant": 2,
         "top5_ids": [
@@ -1792,6 +2203,7 @@
           "syn_10",
           "syn_12"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_23",
@@ -1801,7 +2213,12 @@
             "keyword_score": 13,
             "trap_tags": [
               "senior_data_engineer"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_24",
@@ -1811,7 +2228,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "analytics_bi_partial"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -1821,7 +2243,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -1831,7 +2258,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -1841,7 +2273,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -1851,7 +2288,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -1861,7 +2303,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -1871,7 +2318,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -1881,7 +2333,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -1891,7 +2348,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -1923,6 +2385,8 @@
         "precision_cutoff": 3,
         "num_relevant": 3,
         "grade0_in_top_5": 2,
+        "grade0_returned": 7,
+        "returned_count": 10,
         "top5_ids": [
           "db:8",
           "syn_23",
@@ -1995,6 +2459,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.9925,
@@ -2002,7 +2467,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 6,
+          "returned_count": 10
         },
         "num_relevant": 4,
         "top5_ids": [
@@ -2012,6 +2479,7 @@
           "syn_05",
           "syn_01"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_31",
@@ -2021,7 +2489,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "search_nlp_ir_specialist"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -2031,7 +2504,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_30",
@@ -2041,7 +2519,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "cv_ml_no_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -2051,7 +2534,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -2061,7 +2549,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -2071,7 +2564,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -2081,7 +2579,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -2091,7 +2594,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -2101,7 +2609,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_23",
@@ -2111,7 +2624,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "senior_data_engineer"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -2129,6 +2647,8 @@
         "precision_cutoff": 5,
         "num_relevant": 6,
         "grade0_in_top_5": 0,
+        "grade0_returned": 4,
+        "returned_count": 10,
         "top5_ids": [
           "syn_31",
           "syn_07",
@@ -2200,6 +2720,7 @@
         "projects": [],
         "gpa": "3.7"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.7739,
@@ -2207,7 +2728,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.6364,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 0
+          "grade0_in_top_5": 0,
+          "grade0_returned": 3,
+          "returned_count": 10
         },
         "num_relevant": 11,
         "top5_ids": [
@@ -2217,6 +2740,7 @@
           "syn_08",
           "syn_06"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_35",
@@ -2226,7 +2750,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -2236,7 +2765,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_15",
@@ -2246,7 +2780,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "alias_python3_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -2256,7 +2795,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -2266,7 +2810,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -2276,7 +2825,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -2286,7 +2840,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -2296,7 +2855,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -2306,7 +2870,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -2316,7 +2885,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": []
@@ -2326,6 +2900,8 @@
         "precision_cutoff": 5,
         "num_relevant": 15,
         "grade0_in_top_5": 0,
+        "grade0_returned": 2,
+        "returned_count": 10,
         "top5_ids": [
           "db:3",
           "syn_35",
@@ -2399,6 +2975,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -2406,7 +2983,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 6,
+          "returned_count": 10
         },
         "num_relevant": 4,
         "top5_ids": [
@@ -2416,6 +2995,7 @@
           "syn_02",
           "syn_13"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_31",
@@ -2425,7 +3005,12 @@
             "keyword_score": 10,
             "trap_tags": [
               "search_nlp_ir_specialist"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -2435,7 +3020,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -2445,7 +3035,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -2455,7 +3050,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -2465,7 +3065,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -2475,7 +3080,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_33",
@@ -2485,7 +3095,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "product_manager_non_swe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -2495,7 +3110,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -2505,7 +3125,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -2515,7 +3140,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -2533,6 +3163,8 @@
         "precision_cutoff": 5,
         "num_relevant": 6,
         "grade0_in_top_5": 0,
+        "grade0_returned": 4,
+        "returned_count": 10,
         "top5_ids": [
           "syn_31",
           "syn_01",
@@ -2606,16 +3238,19 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
-          "ndcg_at_5": 1.0,
-          "ndcg_at_10": 1.0,
+          "ndcg_at_5": 0.9448,
+          "ndcg_at_10": 0.9448,
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 4
+          "grade0_in_top_5": 3,
+          "grade0_returned": 8,
+          "returned_count": 10
         },
-        "num_relevant": 1,
+        "num_relevant": 2,
         "top5_ids": [
           "syn_29",
           "syn_35",
@@ -2623,6 +3258,7 @@
           "syn_06",
           "syn_21"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_29",
@@ -2632,7 +3268,12 @@
             "keyword_score": 11,
             "trap_tags": [
               "qa_sdet"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -2642,7 +3283,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -2652,17 +3298,27 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
-            "grade": 0,
+            "grade": 1,
             "match_score": 46.9,
             "semantic_score": 60.4,
             "keyword_score": 4,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_21",
@@ -2672,7 +3328,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "senior_react_frontend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_17",
@@ -2682,7 +3343,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -2692,7 +3358,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_23",
@@ -2702,7 +3373,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "senior_data_engineer"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -2712,7 +3388,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_28",
@@ -2722,7 +3403,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "ios_mobile"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -2741,13 +3427,6 @@
             "grade": 0
           },
           {
-            "eval_id": "syn_06",
-            "trap_tags": [
-              "missing_unparseable_yoe"
-            ],
-            "grade": 0
-          },
-          {
             "eval_id": "syn_21",
             "trap_tags": [
               "senior_react_frontend"
@@ -2757,10 +3436,12 @@
         ]
       },
       "combined": {
-        "p_at_min5_rel": 1.0,
-        "precision_cutoff": 1,
-        "num_relevant": 1,
+        "p_at_min5_rel": 0.5,
+        "precision_cutoff": 2,
+        "num_relevant": 2,
         "grade0_in_top_5": 4,
+        "grade0_returned": 9,
+        "returned_count": 10,
         "top5_ids": [
           "syn_29",
           "db:10",
@@ -2833,6 +3514,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -2840,7 +3522,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 4
+          "grade0_in_top_5": 4,
+          "grade0_returned": 9,
+          "returned_count": 10
         },
         "num_relevant": 1,
         "top5_ids": [
@@ -2850,6 +3534,7 @@
           "syn_13",
           "syn_33"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_32",
@@ -2859,7 +3544,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "sales_non_eng"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -2869,7 +3559,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_16",
@@ -2879,7 +3574,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "alias_nodejs_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -2889,7 +3589,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_33",
@@ -2899,7 +3604,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "product_manager_non_swe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_24",
@@ -2909,7 +3619,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "analytics_bi_partial"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -2919,7 +3634,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -2929,7 +3649,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_22",
@@ -2939,7 +3664,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "vue_angular_frontend_partial"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_17",
@@ -2949,7 +3679,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -2988,6 +3723,8 @@
         "precision_cutoff": 2,
         "num_relevant": 2,
         "grade0_in_top_5": 3,
+        "grade0_returned": 8,
+        "returned_count": 10,
         "top5_ids": [
           "syn_32",
           "db:11",
@@ -3065,6 +3802,7 @@
         ],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -3072,7 +3810,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 4
+          "grade0_in_top_5": 4,
+          "grade0_returned": 9,
+          "returned_count": 10
         },
         "num_relevant": 1,
         "top5_ids": [
@@ -3082,6 +3822,7 @@
           "syn_09",
           "syn_31"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_34",
@@ -3091,7 +3832,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_30",
@@ -3101,7 +3847,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "cv_ml_no_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -3111,7 +3862,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -3121,7 +3877,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_31",
@@ -3131,7 +3892,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "search_nlp_ir_specialist"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -3141,7 +3907,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -3151,7 +3922,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_26",
@@ -3161,7 +3937,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -3171,7 +3952,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -3181,7 +3967,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -3220,6 +4011,8 @@
         "precision_cutoff": 1,
         "num_relevant": 1,
         "grade0_in_top_5": 4,
+        "grade0_returned": 9,
+        "returned_count": 10,
         "top5_ids": [
           "syn_34",
           "syn_30",
@@ -3291,6 +4084,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.8688,
@@ -3298,7 +4092,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.7778,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 3,
+          "returned_count": 10
         },
         "num_relevant": 9,
         "top5_ids": [
@@ -3308,6 +4104,7 @@
           "syn_06",
           "syn_11"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_15",
@@ -3317,7 +4114,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "alias_python3_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -3327,7 +4129,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -3337,7 +4144,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -3347,7 +4159,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -3357,7 +4174,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -3367,7 +4189,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -3377,7 +4204,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -3387,7 +4219,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -3397,7 +4234,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -3407,7 +4249,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -3425,6 +4272,8 @@
         "precision_cutoff": 5,
         "num_relevant": 12,
         "grade0_in_top_5": 1,
+        "grade0_returned": 1,
+        "returned_count": 10,
         "top5_ids": [
           "syn_15",
           "syn_08",
@@ -3497,6 +4346,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -3504,7 +4354,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 6,
+          "returned_count": 10
         },
         "num_relevant": 4,
         "top5_ids": [
@@ -3514,6 +4366,7 @@
           "syn_08",
           "syn_14"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_17",
@@ -3523,7 +4376,12 @@
             "keyword_score": 9,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_26",
@@ -3533,7 +4391,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -3543,7 +4406,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -3553,7 +4421,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -3563,7 +4436,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -3573,7 +4451,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -3583,7 +4466,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -3593,7 +4481,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_29",
@@ -3603,7 +4496,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "qa_sdet"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_34",
@@ -3613,7 +4511,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -3631,6 +4534,8 @@
         "precision_cutoff": 5,
         "num_relevant": 5,
         "grade0_in_top_5": 0,
+        "grade0_returned": 5,
+        "returned_count": 10,
         "top5_ids": [
           "syn_17",
           "syn_26",
@@ -3703,6 +4608,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.9073,
@@ -3710,7 +4616,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.6667,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 3
+          "grade0_in_top_5": 3,
+          "grade0_returned": 8,
+          "returned_count": 10
         },
         "num_relevant": 3,
         "top5_ids": [
@@ -3720,6 +4628,7 @@
           "syn_14",
           "syn_22"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_16",
@@ -3729,7 +4638,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "alias_nodejs_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_25",
@@ -3739,7 +4653,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "node_react_fullstack"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_21",
@@ -3749,7 +4668,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "senior_react_frontend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -3759,7 +4683,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_22",
@@ -3769,7 +4698,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "vue_angular_frontend_partial"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -3779,7 +4713,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -3789,7 +4728,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -3799,7 +4743,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -3809,7 +4758,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -3819,7 +4773,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -3851,6 +4810,8 @@
         "precision_cutoff": 5,
         "num_relevant": 6,
         "grade0_in_top_5": 1,
+        "grade0_returned": 6,
+        "returned_count": 10,
         "top5_ids": [
           "syn_16",
           "syn_25",
@@ -3920,6 +4881,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -3927,7 +4889,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 3
+          "grade0_in_top_5": 3,
+          "grade0_returned": 8,
+          "returned_count": 10
         },
         "num_relevant": 2,
         "top5_ids": [
@@ -3937,6 +4901,7 @@
           "syn_31",
           "syn_07"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_01",
@@ -3946,7 +4911,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -3956,7 +4926,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_34",
@@ -3966,7 +4941,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_31",
@@ -3976,7 +4956,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "search_nlp_ir_specialist"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -3986,7 +4971,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -3996,7 +4986,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_19",
@@ -4006,7 +5001,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_05",
@@ -4016,7 +5016,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "keyword_stuffed_skills_no_evidence"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -4026,7 +5031,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_25",
@@ -4036,7 +5046,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "node_react_fullstack"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -4068,6 +5083,8 @@
         "precision_cutoff": 3,
         "num_relevant": 3,
         "grade0_in_top_5": 2,
+        "grade0_returned": 7,
+        "returned_count": 10,
         "top5_ids": [
           "syn_01",
           "syn_02",
@@ -4140,6 +5157,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -4147,7 +5165,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 3
+          "grade0_in_top_5": 3,
+          "grade0_returned": 8,
+          "returned_count": 10
         },
         "num_relevant": 2,
         "top5_ids": [
@@ -4157,6 +5177,7 @@
           "syn_29",
           "syn_13"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_17",
@@ -4166,7 +5187,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_26",
@@ -4176,7 +5202,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -4186,7 +5217,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_29",
@@ -4196,7 +5232,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "qa_sdet"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_13",
@@ -4206,7 +5247,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_34",
@@ -4216,7 +5262,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -4226,7 +5277,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -4236,7 +5292,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_30",
@@ -4246,7 +5307,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "cv_ml_no_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_16",
@@ -4256,7 +5322,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "alias_nodejs_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -4288,6 +5359,8 @@
         "precision_cutoff": 3,
         "num_relevant": 3,
         "grade0_in_top_5": 2,
+        "grade0_returned": 7,
+        "returned_count": 10,
         "top5_ids": [
           "syn_17",
           "syn_26",
@@ -4361,6 +5434,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -4368,7 +5442,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 4
+          "grade0_in_top_5": 4,
+          "grade0_returned": 9,
+          "returned_count": 10
         },
         "num_relevant": 1,
         "top5_ids": [
@@ -4378,6 +5454,7 @@
           "syn_17",
           "syn_26"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_34",
@@ -4387,7 +5464,12 @@
             "keyword_score": 11,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -4397,7 +5479,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -4407,7 +5494,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_17",
@@ -4417,7 +5509,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_26",
@@ -4427,7 +5524,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -4437,7 +5539,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -4447,7 +5554,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -4457,7 +5569,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -4467,7 +5584,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -4477,7 +5599,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -4516,6 +5643,8 @@
         "precision_cutoff": 1,
         "num_relevant": 1,
         "grade0_in_top_5": 4,
+        "grade0_returned": 9,
+        "returned_count": 10,
         "top5_ids": [
           "syn_34",
           "syn_09",
@@ -4587,6 +5716,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.7995,
@@ -4594,7 +5724,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.8889,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 0
+          "grade0_in_top_5": 0,
+          "grade0_returned": 2,
+          "returned_count": 10
         },
         "num_relevant": 9,
         "top5_ids": [
@@ -4604,6 +5736,7 @@
           "syn_35",
           "syn_06"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_19",
@@ -4613,7 +5746,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "senior_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -4623,7 +5761,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -4633,7 +5776,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -4643,7 +5791,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -4653,7 +5806,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -4663,7 +5821,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_01",
@@ -4673,7 +5836,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -4683,7 +5851,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -4693,7 +5866,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_15",
@@ -4703,7 +5881,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "alias_python3_postgres"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": []
@@ -4713,6 +5896,8 @@
         "precision_cutoff": 5,
         "num_relevant": 10,
         "grade0_in_top_5": 0,
+        "grade0_returned": 2,
+        "returned_count": 10,
         "top5_ids": [
           "syn_19",
           "syn_08",
@@ -4783,6 +5968,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 1.0,
@@ -4790,7 +5976,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 6,
+          "returned_count": 10
         },
         "num_relevant": 4,
         "top5_ids": [
@@ -4800,6 +5988,7 @@
           "syn_18",
           "syn_34"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_26",
@@ -4809,7 +5998,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_17",
@@ -4819,7 +6013,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -4829,7 +6028,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -4839,7 +6043,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_34",
@@ -4849,7 +6058,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -4859,7 +6073,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_12",
@@ -4869,7 +6088,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_29",
@@ -4879,7 +6103,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "qa_sdet"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -4889,7 +6118,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -4899,7 +6133,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -4917,6 +6156,8 @@
         "precision_cutoff": 5,
         "num_relevant": 5,
         "grade0_in_top_5": 0,
+        "grade0_returned": 5,
+        "returned_count": 10,
         "top5_ids": [
           "syn_26",
           "syn_17",
@@ -4989,6 +6230,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.5952,
@@ -4996,7 +6238,9 @@
           "mrr": 1.0,
           "recall_at_10": 1.0,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 1
+          "grade0_in_top_5": 1,
+          "grade0_returned": 3,
+          "returned_count": 10
         },
         "num_relevant": 7,
         "top5_ids": [
@@ -5006,6 +6250,7 @@
           "syn_34",
           "syn_26"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_12",
@@ -5015,7 +6260,12 @@
             "keyword_score": 5,
             "trap_tags": [
               "gpa_scale_ambiguous"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -5025,7 +6275,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_17",
@@ -5035,7 +6290,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "alias_k8s"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_34",
@@ -5045,7 +6305,12 @@
             "keyword_score": 4,
             "trap_tags": [
               "rust_cpp_systems"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_26",
@@ -5055,7 +6320,12 @@
             "keyword_score": 3,
             "trap_tags": [
               "staff_sre_cloud_security"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_23",
@@ -5065,7 +6335,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "senior_data_engineer"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_08",
@@ -5075,7 +6350,12 @@
             "keyword_score": 2,
             "trap_tags": [
               "overlapping_roles_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_18",
@@ -5085,7 +6365,12 @@
             "keyword_score": 0,
             "trap_tags": [
               "alias_k8s_python3"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -5095,7 +6380,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -5105,7 +6395,12 @@
             "keyword_score": 1,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": [
@@ -5123,6 +6418,8 @@
         "precision_cutoff": 5,
         "num_relevant": 9,
         "grade0_in_top_5": 1,
+        "grade0_returned": 4,
+        "returned_count": 10,
         "top5_ids": [
           "syn_12",
           "syn_17",
@@ -5196,6 +6493,7 @@
         "projects": [],
         "gpa": "0"
       },
+      "query_classification": null,
       "synthetic": {
         "metrics": {
           "ndcg_at_5": 0.9891,
@@ -5203,7 +6501,9 @@
           "mrr": 1.0,
           "recall_at_10": 0.7778,
           "known_good_in_top_5": 1.0,
-          "grade0_in_top_5": 0
+          "grade0_in_top_5": 0,
+          "grade0_returned": 3,
+          "returned_count": 10
         },
         "num_relevant": 9,
         "top5_ids": [
@@ -5213,6 +6513,7 @@
           "syn_35",
           "syn_07"
         ],
+        "excluded_ids": [],
         "top10_scored": [
           {
             "eval_id": "syn_01",
@@ -5222,7 +6523,12 @@
             "keyword_score": 8,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_31",
@@ -5232,7 +6538,12 @@
             "keyword_score": 9,
             "trap_tags": [
               "search_nlp_ir_specialist"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_02",
@@ -5242,7 +6553,12 @@
             "keyword_score": 9,
             "trap_tags": [
               "deep_multi_project_rag"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_35",
@@ -5252,7 +6568,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "gpa_scale_ambiguous_python_backend"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_07",
@@ -5262,7 +6583,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_06",
@@ -5272,7 +6598,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "missing_unparseable_yoe"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_11",
@@ -5282,7 +6613,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "gpa_scale_4_low"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_09",
@@ -5292,7 +6628,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "gpa_scale_4_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_10",
@@ -5302,7 +6643,12 @@
             "keyword_score": 7,
             "trap_tags": [
               "gpa_scale_10_high"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           },
           {
             "eval_id": "syn_14",
@@ -5312,7 +6658,12 @@
             "keyword_score": 6,
             "trap_tags": [
               "short_high_cosine_irrelevant"
-            ]
+            ],
+            "unknown_fields": [],
+            "matched_terms_by_field": {},
+            "skills_list_only_evidence": false,
+            "best_chunk_id": null,
+            "best_chunk_type": null
           }
         ],
         "irrelevant_traps_in_top5": []
@@ -5322,6 +6673,8 @@
         "precision_cutoff": 5,
         "num_relevant": 13,
         "grade0_in_top_5": 0,
+        "grade0_returned": 2,
+        "returned_count": 10,
         "top5_ids": [
           "syn_01",
           "syn_31",

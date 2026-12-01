@@ -64,6 +64,7 @@ PAIR_REASONS: Dict[tuple[str, str], str] = {
     ("q_10", "db:8"): "1: GPA 8.6/10.0 Data Engineer using Python/PostgreSQL (Data Eng role rather than Backend)",
     ("q_11", "syn_02"): "1: Production pgvector/LangGraph RAG systems with query rewriting, lacks BM25/Elasticsearch/nDCG",
     ("q_11", "syn_07"): "1: Dense + BM25 PyTorch retrieval pipeline reporting MRR (0.84), lacks Elasticsearch/OpenSearch & nDCG",
+    ("q_12", "syn_06"): "1: Backend engineer with Pytest + Docker testing stack (~half of core Playwright/Pytest/CI/CD/Docker requirements)",
     ("q_15", "syn_01"): "1: Python/FastAPI/PostgreSQL production RAG backend (AI/RAG primary focus)",
     ("q_15", "syn_10"): "1: Python/FastAPI/PostgreSQL/Kafka settlement backend engineer",
     ("q_15", "syn_19"): "1: Senior Python/Django/FastAPI/PostgreSQL backend engineer",

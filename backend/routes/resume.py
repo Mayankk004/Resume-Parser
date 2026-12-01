@@ -9,10 +9,11 @@ import uuid
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Request, UploadFile, status
-from sqlalchemy.orm import Session
+from sqlalchemy import inspect as sa_inspect, or_
+from sqlalchemy.orm import Session, load_only
 
 from database import DB_BACKEND, SessionLocal, get_db
-from models import Resume
+from models import Resume, ResumeChunk
 from rate_limiter import limiter
 from schemas import (
     BatchFileStatus,
@@ -22,11 +23,27 @@ from schemas import (
     SearchRequest,
     SearchResponse,
 )
+from utils.bm25_search import bm25_result_to_match_item, get_bm25_registry, invalidate_bm25_index
+from utils.chunk_search import (
+    chunk_result_to_match_item,
+    has_resume_chunk_table,
+    search_chunks_pg,
+    sync_resume_chunks_on_upsert,
+)
+from utils.config_search import (
+    CHUNK_MIN_SIMILARITY,
+    FUSED_CHUNK_TOP_N,
+    get_search_mode,
+    get_unknown_field_policy,
+)
 from utils.embeddings import generate_document_embedding, generate_query_embedding
+from utils.fused_search import FusedConfig, run_fused_search
 from utils.gemini_finder import extract_prompt_info
 from utils.gemini_parser import extract_resume_from_pdf_bytes
+from utils.normalizer import compute_phase2_fields, decompose_query_v2
 from utils.parser_helpers import flatten_to_tokens, parse_gpa
 from utils.realtime import is_realtime_configured, seal_live_query
+from utils.search_v2 import evaluate_must_have_filters, score_candidate_v2
 from utils.storage import (
     delete_pdf_from_storage,
     get_bucket_name,
@@ -49,6 +66,43 @@ LIVE_RESUMES_SQL = (
 
 _BATCH_LOCK = threading.Lock()
 _BATCH_JOBS: Dict[str, List[Dict[str, Any]]] = {}
+
+_LEGACY_RESUME_COLS = (
+    Resume.id,
+    Resume.name,
+    Resume.email,
+    Resume.phone_number,
+    Resume.skills,
+    Resume.work_experience,
+    Resume.education,
+    Resume.certifications,
+    Resume.projects,
+    Resume.gpa,
+    Resume.model_type,
+    Resume.status,
+    Resume.error_message,
+    Resume.file_name,
+    Resume.storage_key,
+    Resume.embedding,
+    Resume.created_at,
+)
+
+
+def _has_phase2_columns(db: Session) -> bool:
+    """Detect whether additive Phase 2 columns exist in the active DB schema."""
+    try:
+        bind = db.get_bind()
+        cols = {col["name"] for col in sa_inspect(bind).get_columns(Resume.__tablename__)}
+        return {"years_of_experience", "gpa_normalized", "gpa_scale", "canonical_skills"}.issubset(cols)
+    except Exception:
+        return False
+
+
+def _resume_query(db: Session):
+    """Build a Resume query that never fails if additive Phase 2 columns aren't migrated yet."""
+    if _has_phase2_columns(db):
+        return db.query(Resume)
+    return db.query(Resume).options(load_only(*_LEGACY_RESUME_COLS))
 
 
 def _format_item(item: Any) -> str:
@@ -95,7 +149,34 @@ def prepare_resume_text(data: dict) -> str:
 
 
 def _to_resume_response(resume: Resume) -> ResumeResponse:
-    resp = ResumeResponse.model_validate(resume)
+    state = sa_inspect(resume, raiseerr=False)
+    if state is not None and state.unloaded:
+        data = {
+            "id": resume.id,
+            "name": resume.name,
+            "email": resume.email,
+            "phone_number": resume.phone_number,
+            "skills": resume.skills,
+            "work_experience": resume.work_experience,
+            "education": resume.education,
+            "certifications": resume.certifications,
+            "projects": resume.projects,
+            "gpa": resume.gpa,
+            "years_of_experience": None if "years_of_experience" in state.unloaded else resume.years_of_experience,
+            "gpa_normalized": None if "gpa_normalized" in state.unloaded else resume.gpa_normalized,
+            "gpa_scale": None if "gpa_scale" in state.unloaded else resume.gpa_scale,
+            "canonical_skills": [] if "canonical_skills" in state.unloaded else (resume.canonical_skills or []),
+            "model_type": resume.model_type,
+            "status": resume.status,
+            "error_message": resume.error_message,
+            "file_name": resume.file_name,
+            "storage_key": resume.storage_key,
+            "created_at": resume.created_at,
+        }
+        resp = ResumeResponse(**data)
+    else:
+        resp = ResumeResponse.model_validate(resume)
+
     if resume.storage_key and is_storage_configured():
         try:
             resp.pdf_url = get_presigned_pdf_url(resume.storage_key)
@@ -133,11 +214,13 @@ def upsert_resume_with_embedding(
     embedding: List[float],
     storage_key: Optional[str] = None,
 ) -> Resume:
-    """Atomically upsert structured resume, Object Storage key, and 768-dim embedding."""
+    """Atomically upsert structured resume, Object Storage key, Phase 2 fields, and 768-dim embedding."""
     parsed_email = extracted.get("email")
+    phase2 = compute_phase2_fields(extracted)
+    has_p2 = _has_phase2_columns(db)
     existing: Optional[Resume] = None
     if parsed_email:
-        existing = db.query(Resume).filter(Resume.email == parsed_email).first()
+        existing = _resume_query(db).filter(Resume.email == parsed_email).first()
 
     if existing:
         old_key = existing.storage_key
@@ -149,6 +232,11 @@ def upsert_resume_with_embedding(
         existing.certifications = extracted.get("certifications") or []
         existing.projects = extracted.get("projects") or []
         existing.gpa = extracted.get("gpa") or "0"
+        if has_p2:
+            existing.years_of_experience = phase2["years_of_experience"]
+            existing.gpa_normalized = phase2["gpa_normalized"]
+            existing.gpa_scale = phase2["gpa_scale"]
+            existing.canonical_skills = phase2["canonical_skills"]
         existing.model_type = extracted.get("model_type", "gemini")
         existing.status = "completed"
         existing.error_message = None
@@ -158,11 +246,13 @@ def upsert_resume_with_embedding(
         existing.embedding = embedding
         db.commit()
         db.refresh(existing)
+        invalidate_bm25_index()
+        sync_resume_chunks_on_upsert(db, existing.id, extracted)
         if storage_key and old_key and old_key != storage_key:
             delete_pdf_from_storage(old_key)
         return existing
 
-    resume_obj = Resume(
+    create_kwargs: Dict[str, Any] = dict(
         name=extracted.get("name") or "Unknown Candidate",
         email=parsed_email,
         phone_number=extracted.get("phone_number"),
@@ -179,9 +269,14 @@ def upsert_resume_with_embedding(
         storage_key=storage_key,
         embedding=embedding,
     )
+    if has_p2:
+        create_kwargs.update(phase2)
+    resume_obj = Resume(**create_kwargs)
     db.add(resume_obj)
     db.commit()
     db.refresh(resume_obj)
+    invalidate_bm25_index()
+    sync_resume_chunks_on_upsert(db, resume_obj.id, extracted)
     return resume_obj
 
 
@@ -276,13 +371,13 @@ def seal_resumes_live_query():
 @router.get("/resumes/", response_model=List[ResumeResponse])
 def list_resumes(db: Session = Depends(get_db)):
     """List all parsed resumes ordered by newest first."""
-    rows = db.query(Resume).order_by(Resume.id.desc()).all()
-    return [ResumeResponse.model_validate(row) for row in rows]
+    rows = _resume_query(db).order_by(Resume.id.desc()).all()
+    return [_to_resume_response(row) for row in rows]
 
 
 def get_resume_by_id(db: Session, resume_id: int) -> Optional[Resume]:
     """Fetch a single resume record from the database by ID."""
-    return db.query(Resume).filter(Resume.id == resume_id).first()
+    return _resume_query(db).filter(Resume.id == resume_id).first()
 
 
 @router.get("/resume/{resume_id}", response_model=ResumeResponse)
@@ -307,8 +402,11 @@ def delete_resume(resume_id: int, db: Session = Depends(get_db)):
             detail="Resume not found",
         )
     storage_key = resume.storage_key
+    if has_resume_chunk_table(db):
+        db.query(ResumeChunk).filter(ResumeChunk.resume_id == resume_id).delete(synchronize_session=False)
     db.delete(resume)
     db.commit()
+    invalidate_bm25_index()
     if storage_key:
         delete_pdf_from_storage(storage_key)
     return {"status": "deleted", "id": resume_id}
@@ -494,11 +592,14 @@ async def process_resume_search_rag(
     payload: SearchRequest,
     db: Session = Depends(get_db),
 ):
-    """Search candidates using PostgreSQL pgvector cosine distance + Gemini criteria re-ranking."""
-    total_completed = db.query(Resume).filter(Resume.status == "completed").count()
+    """Search candidates using legacy or Phase 2 (v2) pipeline depending on SEARCH_MODE."""
+    search_mode = get_search_mode()
+    unknown_policy = get_unknown_field_policy()
+    total_completed = db.query(Resume.id).filter(Resume.status == "completed").count()
     if total_completed == 0:
         return SearchResponse(
             query=payload.user_prompt,
+            search_mode=search_mode,
             extracted_criteria={},
             total_candidates=0,
             results=[],
@@ -506,53 +607,223 @@ async def process_resume_search_rag(
         )
 
     query_embedding = _with_rate_limit_backoff(generate_query_embedding, payload.user_prompt)
+    extracted_prompt_info = extract_prompt_info(payload.user_prompt)
 
-    candidate_pairs: List[Tuple[Resume, float]] = []
+    if search_mode == "legacy":
+        candidate_pairs: List[Tuple[Resume, float]] = []
+        if DB_BACKEND == "postgresql":
+            distance_col = Resume.embedding.cosine_distance(query_embedding).label("distance")
+            rows = (
+                _resume_query(db)
+                .add_columns(distance_col)
+                .filter(Resume.status == "completed", Resume.embedding.isnot(None))
+                .order_by(distance_col)
+                .limit(10)
+                .all()
+            )
+            candidate_pairs = [(res, max(0.0, 1.0 - float(dist))) for res, dist in rows]
+        else:
+            rows = (
+                _resume_query(db)
+                .filter(Resume.status == "completed", Resume.embedding.isnot(None))
+                .all()
+            )
+            scored_py = [
+                (res, max(0.0, 1.0 - _cosine_distance_py(list(res.embedding), query_embedding)))
+                for res in rows
+            ]
+            scored_py.sort(key=lambda pair: pair[1], reverse=True)
+            candidate_pairs = scored_py[:10]
+
+        ranked = [
+            _score_candidate(
+                resume=res,
+                extracted_prompt_info=extracted_prompt_info,
+                semantic_similarity=sim,
+                prompt_text=payload.user_prompt,
+            )
+            for res, sim in candidate_pairs
+        ]
+        ranked.sort(
+            key=lambda item: (item.match_score, item.semantic_score, item.keyword_score),
+            reverse=True,
+        )
+        top_results = ranked[: min(payload.top_k, 5)]
+        return SearchResponse(
+            query=payload.user_prompt,
+            search_mode="legacy",
+            extracted_criteria=extracted_prompt_info,
+            total_candidates=total_completed,
+            results=top_results,
+            message=None if top_results else "No matching candidates with embeddings found.",
+        )
+
+    if search_mode == "bm25":
+        if DB_BACKEND != "postgresql":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="BM25 / v2 mode requires PostgreSQL; SQLite stays on SEARCH_MODE=legacy.",
+            )
+        bm25_idx = get_bm25_registry().get_index(db, _resume_query)
+        scored_bm25 = bm25_idx.search(
+            payload.user_prompt,
+            extracted_prompt_info=extracted_prompt_info,
+            top_k=min(payload.top_k, 10),
+        )
+        top_results = [
+            bm25_result_to_match_item(item, _to_resume_response)
+            for item in scored_bm25[: min(payload.top_k, 5)]
+        ]
+        return SearchResponse(
+            query=payload.user_prompt,
+            search_mode="bm25",
+            extracted_criteria=extracted_prompt_info,
+            total_candidates=total_completed,
+            results=top_results,
+            message=None if top_results else "No matching candidates found via BM25.",
+        )
+
+    if search_mode == "chunk":
+        if DB_BACKEND != "postgresql":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Chunk search mode requires PostgreSQL; SQLite stays on SEARCH_MODE=legacy.",
+            )
+        chunk_cands = search_chunks_pg(db, query_embedding)
+        top_cands = chunk_cands[: min(payload.top_k, 5)]
+        res_by_id = {
+            r.id: r
+            for r in _resume_query(db).filter(Resume.id.in_([c.resume_id for c in top_cands])).all()
+        } if top_cands else {}
+        top_results = [
+            chunk_result_to_match_item(cand, res_by_id[cand.resume_id], _to_resume_response)
+            for cand in top_cands
+            if cand.resume_id in res_by_id
+        ]
+        return SearchResponse(
+            query=payload.user_prompt,
+            search_mode="chunk",
+            extracted_criteria=extracted_prompt_info,
+            total_candidates=total_completed,
+            results=top_results,
+            message=None if top_results else "No matching candidate chunks found above similarity threshold.",
+        )
+
+    if search_mode == "fused":
+        if DB_BACKEND != "postgresql":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Fused search mode requires PostgreSQL; SQLite stays on SEARCH_MODE=legacy.",
+            )
+        query_classification = decompose_query_v2(payload.user_prompt, extracted_prompt_info)
+        query_classification["unknown_field_policy"] = unknown_policy
+
+        bm25_idx = get_bm25_registry().get_index(db, _resume_query)
+        all_resumes = [doc.resume for doc in bm25_idx.docs]
+        eligible_ids = [
+            res.id for res in all_resumes
+            if evaluate_must_have_filters(res, query_classification, unknown_policy=unknown_policy)[0]
+        ]
+        chunk_cands = search_chunks_pg(
+            db,
+            query_embedding,
+            chunk_limit=max(FUSED_CHUNK_TOP_N * 6, 300),
+            min_similarity=CHUNK_MIN_SIMILARITY,
+            eligible_resume_ids=eligible_ids,
+        )
+        fused_out = run_fused_search(
+            resumes=all_resumes,
+            prompt_text=payload.user_prompt,
+            extracted_prompt_info=extracted_prompt_info,
+            bm25_index=bm25_idx,
+            chunk_candidates=chunk_cands,
+            to_response_fn=_to_resume_response,
+            top_k=payload.top_k,
+            config=FusedConfig(unknown_policy=unknown_policy),
+            query_classification=query_classification,
+        )
+        top_results = fused_out["results"]
+        results_note = (
+            "Showing only candidates with relevant evidence"
+            if 0 < len(top_results) < payload.top_k
+            else None
+        )
+        return SearchResponse(
+            query=payload.user_prompt,
+            search_mode="fused",
+            extracted_criteria=extracted_prompt_info,
+            query_classification=fused_out["query_classification"],
+            excluded_candidates=fused_out["excluded_candidates"],
+            total_candidates=total_completed,
+            requested_top_k=payload.top_k,
+            is_relative_scoring=True,
+            results_note=results_note,
+            results=top_results,
+            message=None if top_results else "No matching candidates met required criteria and evidence threshold.",
+        )
+
+    # Phase 2 v2 path: query classification + structured filters BEFORE top-10 cap + evidenced scoring
+    if DB_BACKEND != "postgresql":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="v2 search mode requires PostgreSQL; SQLite stays on SEARCH_MODE=legacy.",
+        )
+    query_classification = decompose_query_v2(payload.user_prompt, extracted_prompt_info)
+    query_classification["unknown_field_policy"] = unknown_policy
+
+    all_pairs: List[Tuple[Resume, float]] = []
     if DB_BACKEND == "postgresql":
         distance_col = Resume.embedding.cosine_distance(query_embedding).label("distance")
         rows = (
-            db.query(Resume, distance_col)
+            _resume_query(db)
+            .add_columns(distance_col)
             .filter(Resume.status == "completed", Resume.embedding.isnot(None))
             .order_by(distance_col)
-            .limit(10)
             .all()
         )
-        candidate_pairs = [(res, max(0.0, 1.0 - float(dist))) for res, dist in rows]
+        all_pairs = [(res, max(0.0, 1.0 - float(dist))) for res, dist in rows]
     else:
         rows = (
-            db.query(Resume)
+            _resume_query(db)
             .filter(Resume.status == "completed", Resume.embedding.isnot(None))
             .all()
         )
-        scored_py = [
+        all_pairs = [
             (res, max(0.0, 1.0 - _cosine_distance_py(list(res.embedding), query_embedding)))
             for res in rows
         ]
-        scored_py.sort(key=lambda pair: pair[1], reverse=True)
-        candidate_pairs = scored_py[:10]
+        all_pairs.sort(key=lambda pair: pair[1], reverse=True)
 
-    extracted_prompt_info = extract_prompt_info(payload.user_prompt)
-
-    ranked = [
-        _score_candidate(
+    eligible_scored: List[SearchMatchItem] = []
+    excluded_candidates: List[Dict[str, Any]] = []
+    for res, sim in all_pairs:
+        match_item, excl = score_candidate_v2(
             resume=res,
             extracted_prompt_info=extracted_prompt_info,
             semantic_similarity=sim,
             prompt_text=payload.user_prompt,
+            to_response_fn=_to_resume_response,
+            query_classification=query_classification,
+            unknown_policy=unknown_policy,
         )
-        for res, sim in candidate_pairs
-    ]
+        if excl is not None:
+            excluded_candidates.append(excl)
+        elif match_item is not None and len(eligible_scored) < 10:
+            eligible_scored.append(match_item)
 
-    ranked.sort(
+    eligible_scored.sort(
         key=lambda item: (item.match_score, item.semantic_score, item.keyword_score),
         reverse=True,
     )
 
-    top_results = ranked[: min(payload.top_k, 5)]
+    top_results = eligible_scored[: min(payload.top_k, 5)]
     return SearchResponse(
         query=payload.user_prompt,
+        search_mode="v2",
         extracted_criteria=extracted_prompt_info,
+        query_classification=query_classification,
+        excluded_candidates=excluded_candidates,
         total_candidates=total_completed,
         results=top_results,
-        message=None if top_results else "No matching candidates with embeddings found.",
+        message=None if top_results else "No matching candidates satisfy the required criteria.",
     )

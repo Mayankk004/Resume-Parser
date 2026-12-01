@@ -69,3 +69,8 @@
 - Reframed `trap_q10_ambiguous_gpa_not_top5` -> `trap_q10_role_mismatch_syn12_not_top5` (`trap_type: role_mismatch_not_python_backend`) for `syn_12` (Java role mismatch, not GPA).
 - Added ambiguous-GPA assertions on `q_10` for `syn_35` (`gpa="4.2"`): `trap_q10_ambiguous_gpa_syn35_below_syn09` and `trap_q10_ambiguous_gpa_syn35_below_syn10`.
 - Synchronized `split` fields on assertions matching `q_07` and `q_19` (`test`).
+
+## 6. Post-`eval-v1` Correction
+- Restored `q_12` / `syn_06` from `0` -> **`1`**: Pytest + Docker meets roughly half of the core `Playwright, Pytest, CI/CD, and Docker` requirements (`QA Automation Engineer or SDET`).
+- Updated `eval/queries.json` and `eval/label_review.md` accordingly (`eval-v1` tag kept local / unpushed).
+
