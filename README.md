@@ -1,86 +1,90 @@
 # ResumeParserAI
 
-ResumeParserAI is an intelligent resume parsing and retrieval system that uses **LLMs**, **OCR models**, and **vector embeddings** to process and search for ideal candidates based on user prompts. The system features a **FastAPI** backend, **React.js** frontend, **PostgreSQL** for structured data, and a **Vector DB** for semantic search.
+**ResumeParserAI** is a full-stack AI resume parsing and hybrid retrieval platform powered by **Google Gemini**, **Neon PostgreSQL (`pgvector` HNSW + Object Storage + Realtime)**, **FastAPI**, and **React**. Recruiters can batch-upload PDF resumes, track live processing updates, and search candidates in plain natural language with evidence-backed explanations.
 
-## 🚀 Key Features
+- **Live Frontend (Vercel):** https://resume-parser-ai-five.vercel.app
+- **Live API (Render):** https://resume-parser-backend-mk20.onrender.com
+- **Migration & Rollout Runbook:** [docs/RUNBOOK_V2.md](docs/RUNBOOK_V2.md)
 
-- **LLM-Powered Resume Parsing**: Parses resumes using **GPT + Pumice (pumdf)** and **Mistral OCR**, extracting structured data (name, skills, experience, etc.) from raw PDFs.
-- **Vectorization & Embedding**: Extracted content is converted to embeddings using **OpenAI/GPT embedding models**, and stored in a **Vector DB** (e.g., Chroma/Weaviate/Pinecone).
-- **Prompt-Based Candidate Search**: Users can enter a prompt describing their ideal candidate, and the system performs **semantic similarity search** using cosine similarity + keyword overlap.
-- **Frontend Search Interface**: Built using React.js, allowing users to upload PDFs and search for matching candidates via prompt queries.
-- **PostgreSQL Storage**: Structured metadata (e.g. candidate name, email, experience) is stored in PostgreSQL for relational queries.
-- **Performance Comparison**: Compared **Mistral OCR** vs **GPT + Pumice** on accuracy, extraction time, and consistency across various resume formats.
+---
 
-## 🧱 Tech Stack
+## Key Features
 
-- **Backend**: FastAPI, Python, PyPDF2, LangChain, GPT APIs, Mistral OCR
-- **Frontend**: React.js, Axios
-- **Database**: PostgreSQL + Vector DB (Chroma/Pinecone)
-- **DevOps**: Docker, GitHub Actions
-- **Embedding Models**: OpenAI (text-embedding-ada-002) / GPT-4
+- **Multimodal PDF Parsing & Batch Ingestion:** Uploads up to **10 PDFs per batch** asynchronously (`BackgroundTasks`) via Google **Gemini Structured Outputs** (or **PyMuPDF** heuristic fallback) and stores source PDFs in **Neon S3-compatible Object Storage** with presigned download links.
+- **Deterministic Candidate Normalization (Zero LLM Cost):** Computes canonical skill sets (`191` aliases → `124` canonical skills while excluding coursework tags and out-of-context prose), non-overlapping **years of experience**, and scale-aware **GPA normalization** (`4.0` / `10.0` / `100.0`, flagging ambiguous scales).
+- **Hybrid BM25 + Section-Chunked `pgvector` Search (`SEARCH_MODE=fused`):**
+  - Splits each resume into granular chunks (`project`, `experience`, `skills`, `education`, `summary`) embedded with **`gemini-embedding-001` (768 dims)** and indexed in PostgreSQL (`resume_chunk` HNSW cosine index).
+  - Applies deterministic hard filters (`must_have` skills, minimum years of experience, per-scale GPA bounds) **across all candidates before ranking** (eliminating single-vector top-10 bottlenecks).
+  - Fuses **field-weighted `BM25Okapi`** (`projects` / `titles` / `experience` >5x `skills`, corroboration bonuses, skills-only penalties) with **section-chunk similarity** via **weighted Reciprocal Rank Fusion (RRF)** (`k=60`).
+  - Drops weak/skills-only buzzword matches via minimum-evidence (`>= 0.62` chunk similarity or non-skills lexical proof) and signal-spread cutoffs—returning `0` results when no candidate qualifies.
+- **Explainable Recruiter UI & Realtime Live Status:** Displays relative `0–100` ranking scores, evidence-gated **`Strong` / `Good` / `Fair`** bands, matched/missing skills, strongest matching chunk snippet, and unknown-field warnings, synced over **Neon Realtime WebSockets** (`@neon/realtime`).
+- **One-Flag Rollback:** Keeps `Resume.embedding` intact and `DEFAULT_SEARCH_MODE="legacy"` in code so `SEARCH_MODE=legacy` restores v1 behavior with zero schema changes.
 
-## ⚙️ Setup & Installation
+---
 
-### 🐳 Prerequisites
-- Python 3.9+
-- Node.js + npm
-- Docker
-- PostgreSQL
-- Vector DB (Chroma, Weaviate, or Pinecone)
+## Search Modes & Eval Benchmark
 
-### 🛠️ Backend Setup
+Evaluated across **24 labeled queries** (`12` dev / `12` test) and **35 synthetic trap resumes + live DB** (`eval-v1`):
 
+| Metric | v1 (`legacy`) | v2 (`fused` — Production) |
+| :--- | :---: | :---: |
+| **Mean NDCG@5** | `0.9360` | **`0.9748`** |
+| **Mean NDCG@10** | `0.9477` | **`0.9707`** |
+| **Mean Recall@10** | `0.9228` | **`0.9471`** |
+| **Adversarial Trap Assertions** | `17 / 23` | **`23 / 23`** |
+| **Irrelevant (`grade=0`) Returned / Query** | `5.92` (`4.79` combined) | **`4.50` (`3.42` combined)** |
+
+Supported `SEARCH_MODE` values: `legacy` (default in code), `v2`, `bm25`, `chunk`, `fused` (active in `render.yaml`).
+
+---
+
+## Tech Stack
+
+- **Backend:** FastAPI (`v3.0.0`), Python 3.11+, SQLAlchemy, `rank-bm25`, PyMuPDF (`fitz`), `slowapi`, `boto3`
+- **AI & Embeddings:** Google `google-genai` (`gemini-3.5-flash-lite` structured parsing & `temp=0` cached query decomposition, `gemini-embedding-001` 768-dim L2-normalized vectors)
+- **Database & Storage:** Neon PostgreSQL + `pgvector` (HNSW `vector_cosine_ops` + GIN on `canonical_skills`), Neon Object Storage, Neon Realtime
+- **Frontend:** React 19, React Router v7, Axios, `@neon/realtime-react`, Lucide Icons
+- **Deployment & Tests:** Docker, Render (`render.yaml`), Vercel (`frontend/`), Python `unittest` (`46` tests), Jest (`3` tests)
+
+---
+
+## Local Setup & Commands
+
+### Prerequisites
+- Python 3.11+ & Node.js 18+
+- Neon PostgreSQL database with `pgvector` (or local SQLite fallback in `legacy` mode)
+- Google Gemini API key (`GEMINI_API_KEY`)
+
+### 1. Backend
 ```bash
-git clone https://github.com/yourusername/resume-parser-ai.git
-cd resume-parser-ai/backend
-uvicorn main:app --reload
+git clone https://github.com/Mayankk004/Resume-Parser.git
+cd Resume-Parser/backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # Fill DATABASE_URL, DATABASE_URL_UNPOOLED, GEMINI_API_KEY, etc.
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### 💻 Frontend Setup
-
+### 2. Migrations, Backfills & Eval (Fused Mode)
+See [docs/RUNBOOK_V2.md](docs/RUNBOOK_V2.md) for branch-first migration, backfill, and rollback commands:
 ```bash
-cd ../frontend
+python backend/scripts/migrate_phase2.py --action up --database-url "$DATABASE_URL_UNPOOLED"
+python backend/scripts/backfill_phase2.py --database-url "$DATABASE_URL_UNPOOLED"
+python backend/scripts/migrate_phase4.py --action up --database-url "$DATABASE_URL_UNPOOLED"
+python backend/scripts/backfill_phase4.py --database-url "$DATABASE_URL_UNPOOLED"
+```
+
+### 3. Frontend
+```bash
+cd frontend
+npm install
 npm start
 ```
 
-
-## 📈 Pipeline Overview
-
-1. **Resume Upload** (Frontend)
-2. **Text Extraction** (Mistral OCR / GPT + Pumice)
-3. **Data Parsing** (Extract name, email, skills, etc.)
-4. **Vectorization** using GPT embeddings
-5. **Store** vector in Vector DB, metadata in PostgreSQL
-6. **Query Interface**: Accepts prompt input (e.g., “5+ years React developer with ML background”)
-7. **Search & Scoring**: Performs cosine similarity + keyword relevance
-8. **Result Display**: Returns top matching candidates to the user
-
-## 🧪 Benchmark: Mistral OCR vs GPT + Pumice
-
-| Method              | Accuracy | Extraction Time (Avg) | Strengths                  |
-|---------------------|----------|------------------------|----------------------------|
-| GPT + Pumice        | 92%      | ~1.6s per resume       | Context-aware parsing, clean JSON output |
-| Mistral OCR         | 83%      | ~0.9s per resume       | Faster on raw scanned PDFs |
-
-> GPT + Pumice yielded higher accuracy for clean PDF resumes with rich text, while Mistral was better suited for low-quality or scanned documents.
-
-## 📊 Real-World Use Case
-
-This system is ideal for **HR recruiters**, **job portals**, and **internal hiring tools**, allowing them to semantically search large pools of resumes using natural language rather than boolean keyword filters.
-
-## ✨ Future Enhancements
-
-- Multi-language resume support  
-- Fine-tuning a custom LLM for better entity extraction  
-- Admin dashboard for batch uploads and analytics  
-- Integration with job portals and email parsing
-
-## 🙏 Acknowledgments
-
-- OpenAI GPT  
-- Mistral AI  
-- FastAPI  
-- Pumice  
-- LangChain  
-- Chroma / Pinecone  
-- PostgreSQL
+### 4. Tests & Offline Eval
+```bash
+python -m unittest discover -s backend/tests -p "test_*.py" -v
+cd frontend && npm test -- --watchAll=false
+python backend/eval/run_eval.py --mode fused
+```
